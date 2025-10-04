@@ -1,4 +1,9 @@
 /**
+ * Node modules
+ */
+import bcrypt from "bcrypt";
+
+/**
  * Custom modules
  */
 import { createToken } from "../lib/jwt.js";
@@ -24,16 +29,29 @@ export const login = async (req, res) => {
       });
     }
 
-    const query = "select * from users where student_code = ? and birthday = ?";
-    const [row] = await dbPool.query(query, [studentCode, birthday]);
+    const query = "select * from users where student_code = ?";
+    const [rows] = await dbPool.query(query, [studentCode]);
 
-    if (row.length === 0) {
+    if (rows.length === 0) {
       return res.status(401).json({
         message: "수험번호 및 생년월일이 맞는 지 다시 확인해주세요.",
       });
     }
 
-    const { student_id } = row[0];
+    const { student_id, birthday: hasedBirthday, role } = rows[0];
+
+    const isMatch = await bcrypt.compare(birthday, hasedBirthday);
+    if (!isMatch) {
+      return res.status(401).json({
+        message: "수험번호 및 생년월일이 맞는 지 다시 확인해주세요.",
+      });
+    }
+
+    if (role !== 'student') {
+      return res.status(401).json({
+        message: "권한 오류입니다. 나중에 다시 시도해주세요.",
+      });
+    }
 
     const token = createToken(student_id);
 

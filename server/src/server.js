@@ -13,11 +13,13 @@ import cookieParser from "cookie-parser";
 import { config } from "./config/index.js";
 import { router } from "./routes/index.js";
 import { connectToDatabase } from "./lib/mysql.js";
+import { logger } from "./lib/winston.js";
+import { socketAuthMiddleware } from "./middlewares/socket-auth-middleware.js";
 
 const app = express();
 
 const server = createServer(app);
-const io = new Server(server);
+export const io = new Server(server);
 
 // Configure cors origin
 const corsOption = {
@@ -31,6 +33,7 @@ const corsOption = {
         new Error(`CORS error: ${origin} is not allowed by CORS`),
         false
       );
+      logger.error(`CORS error: ${origin} is not allowed by CORS`);
     }
   },
 };
@@ -49,6 +52,8 @@ app.use(cookieParser());
   try {
     await connectToDatabase();
 
+    io.use(socketAuthMiddleware);
+
     io.on("connection", (socket) => {
       console.log(`Socket connnected: ${socket.id}`);
     });
@@ -59,16 +64,24 @@ app.use(cookieParser());
       console.log(`Server listening: http://localhost:${config.PORT}`);
     });
   } catch (err) {
-    console.error(`Server error: ${err}`);
+    logger.error(`Server error: ${err}`);
   }
 })();
 
 const handleServerShutdown = () => {
   // database disconnecting
 
-  console.log("Server shutdown");
+  logger.info("Server shutdown");
   process.exit(0);
 };
 
 process.on("SIGINT", handleServerShutdown);
 process.on("SIGTERM", handleServerShutdown);
+
+process.on("uncaughtException", (err) => {
+  logger.error(`Uncaught exception: ${err.stack || err}`);
+});
+
+process.on("unhandledRejection", (reason) => {
+  logger.error(`Unhandled rejection: ${reason}`);
+});

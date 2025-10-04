@@ -16,6 +16,8 @@ export const createToken = (userId) => {
 
   const expiresInSec = Math.floor(expiresInMs / 1000);
 
+  getUserId();
+
   return jwt.sign({ userId }, config.JWT_SECRET, {
     expiresIn: expiresInSec,
     issuer: "cbtModerator",

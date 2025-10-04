@@ -28,6 +28,6 @@ export const connectToDatabase = async () => {
     connection.release();
   } catch (err) {
     if (err instanceof Error) throw err;
-    console.error("Database connection failed", err);
+    logger.error("Database connection failed", err);
   }
 };
