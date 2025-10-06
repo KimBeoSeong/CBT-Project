@@ -5,10 +5,16 @@ import jwt from "jsonwebtoken";
 import { config } from "../config/index.js";
 
 /**
- * @param {string} userId
+ * @typedef {Object} AuthPayload
+ * @property {string} id
+ * @property {string} role
+ */
+
+/**
+ * @param {AuthPayload} payload
  * @returns {string}
  */
-export const createToken = (userId) => {
+export const generateToken = (payload) => {
   const now = Date.now();
   const expiresInMs = config.CBT_END_TIME.getTime() - now;
 
@@ -16,9 +22,7 @@ export const createToken = (userId) => {
 
   const expiresInSec = Math.floor(expiresInMs / 1000);
 
-  getUserId();
-
-  return jwt.sign({ userId }, config.JWT_SECRET, {
+  return jwt.sign(payload, config.JWT_SECRET, {
     expiresIn: expiresInSec,
     issuer: "cbtModerator",
   });

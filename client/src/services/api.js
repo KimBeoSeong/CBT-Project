@@ -21,3 +21,15 @@ export const api = ky.create({
     ],
   },
 });
+
+export const http = api.extend({
+  hooks: {
+    beforeRequest: [
+      (request) => {
+        const token = localStorage.getItem('token');
+        if (!token) return;
+        request.headers.set('Authorization', `Bearer ${token}`);
+      },
+    ],
+  },
+});

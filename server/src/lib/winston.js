@@ -61,8 +61,9 @@ if (config.NODE_ENV === "production") {
       labels: { app: "cbt-server", env: config.NODE_ENV },
       format: fileFormat,
       json: true,
+      replaceTimestamp: true,
       onConnectionError: (err) =>
-        logger.error("Loki connection error:", err.message),
+        logger.error("Loki connection error:", err),
     })
   );
 }

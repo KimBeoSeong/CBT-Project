@@ -14,7 +14,7 @@ import { config } from "./config/index.js";
 import { router } from "./routes/index.js";
 import { connectToDatabase } from "./lib/mysql.js";
 import { logger } from "./lib/winston.js";
-import { socketAuthMiddleware } from "./middlewares/socket-auth-middleware.js";
+import { socketMiddleware } from "./middlewares/socket.middleware.js";
 
 const app = express();
 
@@ -52,7 +52,7 @@ app.use(cookieParser());
   try {
     await connectToDatabase();
 
-    io.use(socketAuthMiddleware);
+    io.use(socketMiddleware);
 
     io.on("connection", (socket) => {
       console.log(`Socket connnected: ${socket.id}`);
@@ -61,7 +61,7 @@ app.use(cookieParser());
     app.use("/", router);
 
     server.listen(config.PORT, () => {
-      console.log(`Server listening: http://localhost:${config.PORT}`);
+      logger.info(`Server listening: http://localhost:${config.PORT}`);
     });
   } catch (err) {
     logger.error(`Server error: ${err}`);

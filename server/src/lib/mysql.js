@@ -7,6 +7,7 @@ import { createPool } from "mysql2/promise";
  * Custom modules
  */
 import { config } from "../config/index.js";
+import { logger } from "./winston.js";
 
 const dbConfig = {
   host: config.DB_HOST,
@@ -24,7 +25,7 @@ export const dbPool = createPool(dbConfig);
 export const connectToDatabase = async () => {
   try {
     const connection = await dbPool.getConnection();
-    console.log("Database has been connected successfully:", dbConfig);
+    logger.info("Database has been connected successfully:", dbConfig);
     connection.release();
   } catch (err) {
     if (err instanceof Error) throw err;
