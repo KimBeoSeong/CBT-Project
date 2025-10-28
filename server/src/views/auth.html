@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>이메일 본인인증</title>
-</head>
-<body>
+  </head>
+  <body>
     <h1>이메일 본인인증</h1>
-</body>
+    <form id="email-form">
+      <label for="email">이메일</label>
+      <input type="email" name="email" />
+      <button type="submit">이메일 인증</button>
+    </form>
+    <script src="/public/js/send-email.js"></script>
+  </body>
 </html>

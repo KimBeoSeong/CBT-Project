@@ -10,6 +10,8 @@ export const config = {
   PORT: process.env.PORT || 8080,
   NODE_ENV: process.env.NODE_ENV || "development",
 
+  COOKIE_SECRET: process.env.COOKIE_SECRET,
+
   DB_HOST: process.env.DB_HOST,
   DB_USER: process.env.DB_USER,
   DB_PASS: process.env.DB_PASS,
@@ -24,4 +26,8 @@ export const config = {
   REDIS_PORT: process.env.REDIS_PORT,
   REDIS_USER: process.env.REDIS_USER,
   REDIS_PASS: process.env.REDIS_PASS,
+
+  NODEMAILER_USER: process.env.NODEMAILER_USER,
+  NODEMAILER_PASS: process.env.NODEMAILER_PASS,
+  NODEMAILER_SERV: process.env.NODEMAILER_SERV,
 };

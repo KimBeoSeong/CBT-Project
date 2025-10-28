@@ -22,6 +22,10 @@ router.get("/admin", (req, res) => {
   res.render("admin");
 });
 
+router.get("/auth", (req, res) => {
+  res.render("auth");
+});
+
 router.get('/examConfig', (req, res) => {
     res.render('examConfigViews');
 });

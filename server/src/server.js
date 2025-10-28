@@ -4,9 +4,9 @@
 import express from "express";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
-import cors from "cors";
 import cookieParser from "cookie-parser";
 import nunjucks from 'nunjucks';
+import path from "node:path";
 
 /**
  * Custom modules
@@ -15,8 +15,8 @@ import { config } from "./config/index.js";
 import { router } from "./routes/index.js";
 import { connectToDatabase } from "./libs/mysql.js";
 import { logger } from "./libs/winston.js";
-import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { connectRedis } from "./libs/redis.js";
 
 const app = express();
 
@@ -33,7 +33,7 @@ nunjucks.configure(path.join(__dirname, 'views'), {
   autoescape: true,
 });
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.use('/public', express.static(path.join(__dirname, 'public')));
 
 const server = createServer(app);
 export const io = new Server(server);
@@ -41,14 +41,18 @@ export const io = new Server(server);
 // Use requested json parsing
 app.use(express.json());
 
-app.use(cookieParser());
+app.use(cookieParser(config.COOKIE_SECRET));
 
 /**
- * 서버 진입점
+ * 서버 진입점 IIFE 함수 선언을 통해 서버 시작 시 최초로 1회만 동작
  */
 (async () => {
   try {
+    // MySQL 데이터베이스 연결
     await connectToDatabase();
+
+    // Redis 메모리 데이터베이스 연결
+    connectRedis();
 
     app.use("/", router);
 
