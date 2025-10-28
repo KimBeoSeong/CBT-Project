@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const router = Router();
 
-router.get('/', (req, res) => {
+router.get('/admin', (req, res) => {
   res.render('admin');
 });
 
