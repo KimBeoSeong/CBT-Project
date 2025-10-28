@@ -1,15 +1,6 @@
-/**
- * Node modules
- */
 import { Router } from "express";
 
-/**
- * Custom modules
- */
-import { login } from "../controllers/auth/login.js";
-import { authMiddleware } from "../middlewares/auth.middleware.js";
-
-const router = Router();
+export const router = Router();
 
 router.get("/health", (req, res) => {
   res.json({
@@ -19,9 +10,3 @@ router.get("/health", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
-
-router.post("/login", login);
-
-router.use("/exam", authMiddleware);
-
-export { router };

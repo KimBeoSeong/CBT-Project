@@ -18,7 +18,7 @@ export const config = {
 
   JWT_SECRET: process.env.JWT_SECRET,
   LOG_LEVEL: process.env.LOG_LEVEL || 'info',
-  LOKI_URL: 'http://localhost:3100',
+  LOKI_URL: process.env.LOKI_URL,
   CBT_END_TIME: add(new Date(), { hours: 1 }),
   
   REDIS_HOST: process.env.REDIS_HOST,

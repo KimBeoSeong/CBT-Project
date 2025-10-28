@@ -6,8 +6,14 @@
     "dev": "nodemon"
   },
   "type": "module",
-  "exports": {
-    ".": "./index.js"
+  "imports": {
+    "#config/*": "./src/config/*",
+    "#controllers/*": "./src/controllers/*",
+    "#data/*": "./src/data/*",
+    "#lib/*": "./src/lib/*",
+    "#middlewares/*": "./src/middlewares/*",
+    "#routes/*": "./src/routes/*",
+    "#services/*": "./src/services"
   },
   "keywords": [],
   "author": "",
@@ -23,6 +29,7 @@
     "ioredis": "^5.8.0",
     "jsonwebtoken": "^9.0.2",
     "mysql2": "^3.15.1",
+    "nodemon": "^3.1.10",
     "socket.io": "^4.8.1",
     "winston": "^3.18.3",
     "winston-daily-rotate-file": "^5.0.0",

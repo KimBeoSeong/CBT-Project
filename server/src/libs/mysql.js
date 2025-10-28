@@ -20,11 +20,11 @@ const dbConfig = {
   queueLimit: 0,
 };
 
-export const dbPool = createPool(dbConfig);
+export const pool = createPool(dbConfig);
 
 export const connectToDatabase = async () => {
   try {
-    const connection = await dbPool.getConnection();
+    const connection = await pool.getConnection();
     logger.info("Database has been connected successfully:", dbConfig);
     connection.release();
   } catch (err) {
@@ -32,3 +32,12 @@ export const connectToDatabase = async () => {
     logger.error("Database connection failed", err);
   }
 };
+
+export const disconnectDatabase = async () => {
+  try {
+    await pool.end();
+  } catch (err) {
+    if (err instanceof Error) throw err;
+    logger.error("Database connection failed", err);
+  }
+}

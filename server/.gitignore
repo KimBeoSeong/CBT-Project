@@ -3,3 +3,5 @@ src/logs
 *.json
 
 .env
+
+node_modules/

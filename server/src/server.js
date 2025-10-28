@@ -12,9 +12,8 @@ import cookieParser from "cookie-parser";
  */
 import { config } from "./config/index.js";
 import { router } from "./routes/index.js";
-import { connectToDatabase } from "./lib/mysql.js";
-import { logger } from "./lib/winston.js";
-import { socketMiddleware } from "./middlewares/socket.middleware.js";
+import { connectToDatabase } from "./libs/mysql.js";
+import { logger } from "./libs/winston.js";
 
 const app = express();
 
@@ -46,17 +45,11 @@ app.use(express.json());
 app.use(cookieParser());
 
 /**
- * App init
+ * 서버 진입점
  */
 (async () => {
   try {
     await connectToDatabase();
-
-    io.use(socketMiddleware);
-
-    io.on("connection", (socket) => {
-      console.log(`Socket connnected: ${socket.id}`);
-    });
 
     app.use("/", router);
 
