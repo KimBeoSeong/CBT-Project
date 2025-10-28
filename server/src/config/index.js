@@ -15,8 +15,7 @@ export const config = {
   DB_PASS: process.env.DB_PASS,
   DB_PORT: Number(process.env.DB_PORT) || 3306,
   DB_NAME: process.env.DB_NAME,
-
-  JWT_SECRET: process.env.JWT_SECRET,
+  
   LOG_LEVEL: process.env.LOG_LEVEL || 'info',
   LOKI_URL: process.env.LOKI_URL,
   CBT_END_TIME: add(new Date(), { hours: 1 }),

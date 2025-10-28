@@ -6,16 +6,34 @@ import { createServer } from "node:http";
 import { Server } from "socket.io";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import nunjucks from 'nunjucks';
 
 /**
  * Custom modules
  */
 import { config } from "./config/index.js";
 import { router } from "./routes/index.js";
-import { connectToDatabase } from "./lib/mysql.js";
-import { logger } from "./lib/winston.js";
+import { connectToDatabase } from "./libs/mysql.js";
+import { logger } from "./libs/winston.js";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const app = express();
+
+app.set('trust proxy', true);
+
+app.set('view engine', 'html');
+
+nunjucks.configure({
+  express: app,
+  watch: true,
+  autoescape: true,
+});
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.use('views', express.static(path.join(__dirname, 'views')));
 
 const server = createServer(app);
 export const io = new Server(server);
