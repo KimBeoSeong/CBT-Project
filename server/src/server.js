@@ -24,38 +24,25 @@ app.set('trust proxy', true);
 
 app.set('view engine', 'html');
 
-nunjucks.configure({
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+
+nunjucks.configure(path.join(__dirname, 'views'), {
   express: app,
   watch: true,
   autoescape: true,
 });
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
-app.use('views', express.static(path.join(__dirname, 'views')));
+
+app.use(express.static(path.join(__dirname, 'public')));
+
+
+
 
 const server = createServer(app);
 export const io = new Server(server);
-
-// Configure cors origin
-const corsOption = {
-  origin: (origin, callback) => {
-    const whiteList = ["*"];
-    if (config.NODE_ENV === "development" || whiteList.includes(origin)) {
-      callback(null, true);
-    } else {
-      // Reject requests from non-whitelisted origins
-      callback(
-        new Error(`CORS error: ${origin} is not allowed by CORS`),
-        false
-      );
-      logger.error(`CORS error: ${origin} is not allowed by CORS`);
-    }
-  },
-};
-
-app.use(cors(corsOption));
 
 // Use requested json parsing
 app.use(express.json());
@@ -78,6 +65,7 @@ app.use(cookieParser());
     logger.error(`Server error: ${err}`);
   }
 })();
+
 
 const handleServerShutdown = () => {
   // database disconnecting

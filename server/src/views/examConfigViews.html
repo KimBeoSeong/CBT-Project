@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시험설정</title>
+</head>
+
+<body>
+    <h1>시험시간 설정</h1>
+    <form id="set-time">
+        시험일 등록 : <input type="date" name="registerDate" id="registerDate"> <button type="submit">등록</button>
+
+        응시 일자 : <input type="datetime-local" name="examStartDate"> ~ <input type="datetime-local" name="examEndDate"><br>
+    </form>
+    <script>
+        document.querySelector('#set-time').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+
+            console.log(Object.fromEntries(formData));
+
+            fetch('/examRegister', {
+                method: 'POST',
+                headers: {
+                    'content-type': 'application/json'
+                },
+                body: JSON.stringify(formData),
+            });
+        });
+    </script>
+</body>
+</html>

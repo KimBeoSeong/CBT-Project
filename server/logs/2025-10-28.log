@@ -151,3 +151,114 @@
 {"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:07:47.441Z"}
 {"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"123456","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:07:57.586Z","user":"root","waitForConnections":true}
 {"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:07:57.592Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:24:50.686Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:24:50.698Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:26:03.486Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:26:03.493Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:26:08.516Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:26:08.523Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:26:11.567Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:26:11.575Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:26:23.335Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:26:23.344Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:26:32.010Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:26:32.017Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:27:04.777Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:27:04.789Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:27:12.069Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:27:12.076Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:27:21.800Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:27:21.807Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:27:39.498Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:27:39.507Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:27:46.376Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:27:46.385Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:27:51.128Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:27:51.135Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:27:58.630Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:27:58.637Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:28:14.246Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:28:14.254Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:44:59.598Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:44:59.603Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:47:55.345Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:47:55.353Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:48:04.930Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:48:04.936Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:48:19.133Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:48:19.141Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:48:49.938Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:48:49.950Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:48:55.635Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:48:55.642Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:48:59.460Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:48:59.467Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:49:51.447Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:49:51.459Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:49:55.346Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:49:55.351Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:50:06.990Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:50:07.003Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:50:16.209Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:50:16.217Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:50:18.944Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:50:18.951Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:50:26.055Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:50:26.060Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:50:42.293Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:50:42.306Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:50:46.839Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:50:46.851Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:50:57.095Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:50:57.102Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:51:12.797Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:51:12.803Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:51:18.086Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:51:18.097Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:51:22.729Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:51:22.740Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:51:43.526Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:51:43.534Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:51:46.274Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:51:46.283Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:52:07.883Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:52:07.898Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T08:52:21.519Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T08:52:21.527Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T09:04:50.038Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T09:04:50.045Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T09:06:28.047Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T09:06:28.055Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T09:06:36.833Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T09:06:36.841Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T09:07:45.365Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T09:07:45.371Z"}
+{"level":"info","message":"Server shutdown","timestamp":"2025-10-28T09:08:18.567Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T09:09:24.514Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T09:09:24.520Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T09:10:15.045Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T09:10:15.052Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T09:10:33.336Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T09:10:33.345Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T09:10:46.218Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T09:10:46.225Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T09:10:51.794Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T09:10:51.806Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T09:12:20.789Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T09:12:20.798Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T09:14:27.758Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T09:14:27.764Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T09:14:40.052Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T09:14:40.059Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T10:14:14.323Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T10:14:14.330Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T10:14:19.725Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T10:14:19.732Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T10:14:33.630Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T10:14:33.643Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T10:14:40.553Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T10:14:40.560Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T10:14:51.890Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T10:14:51.899Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"0000","port":3306,"queueLimit":0,"timestamp":"2025-10-28T10:14:59.848Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-28T10:14:59.855Z"}
