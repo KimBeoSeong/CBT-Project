@@ -38,25 +38,6 @@ app.use(express.static(path.join(__dirname, 'public')));
 const server = createServer(app);
 export const io = new Server(server);
 
-// Configure cors origin
-const corsOption = {
-  origin: (origin, callback) => {
-    const whiteList = ["*"];
-    if (config.NODE_ENV === "development" || whiteList.includes(origin)) {
-      callback(null, true);
-    } else {
-      // Reject requests from non-whitelisted origins
-      callback(
-        new Error(`CORS error: ${origin} is not allowed by CORS`),
-        false
-      );
-      logger.error(`CORS error: ${origin} is not allowed by CORS`);
-    }
-  },
-};
-
-app.use(cors(corsOption));
-
 // Use requested json parsing
 app.use(express.json());
 
