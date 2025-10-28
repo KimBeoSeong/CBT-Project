@@ -1,5 +1,7 @@
 import { Router } from "express";
 
+import fileRouter from './files.js';
+
 export const router = Router();
 
 router.get("/health", (req, res) => {
@@ -10,3 +12,5 @@ router.get("/health", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+router.use('/pages', fileRouter);
