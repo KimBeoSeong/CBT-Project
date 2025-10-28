@@ -12,8 +12,8 @@ import cookieParser from "cookie-parser";
  */
 import { config } from "./config/index.js";
 import { router } from "./routes/index.js";
-import { connectToDatabase } from "./libs/mysql.js";
-import { logger } from "./libs/winston.js";
+import { connectToDatabase } from "./lib/mysql.js";
+import { logger } from "./lib/winston.js";
 
 const app = express();
 
