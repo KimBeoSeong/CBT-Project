@@ -7,6 +7,7 @@ import { Server } from "socket.io";
 import cookieParser from "cookie-parser";
 import nunjucks from 'nunjucks';
 import path from "node:path";
+import session from "express-session";
 
 /**
  * Custom modules
@@ -17,6 +18,7 @@ import { connectToDatabase } from "./libs/mysql.js";
 import { logger } from "./libs/winston.js";
 import { fileURLToPath } from "node:url";
 import { connectRedis } from "./libs/redis.js";
+import { sessionMiddleware } from "./libs/express-session.js";
 
 const app = express();
 
@@ -37,6 +39,8 @@ app.use('/public', express.static(path.join(__dirname, 'public')));
 
 const server = createServer(app);
 export const io = new Server(server);
+
+app.use(session(sessionMiddleware));
 
 // Use requested json parsing
 app.use(express.json());

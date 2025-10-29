@@ -1,5 +1,3 @@
-import session from 'express-session';
-
 import { config } from '../config/index.js';
 
 /** @type {import('express-session').SessionOptions} */
@@ -9,22 +7,23 @@ const sessionOptions = {
   saveUninitialized: false,
 };
 
-/** 
- * @param {number} maxAge
- * @returns {import('express-session').CookieOptions} 
- */
-const cookieOptions = (maxAge) => ({
+/** @type {import('express-session').CookieOptions} */
+const cookieOptions = {
   secure: config.NODE_ENV === 'production',
   httpOnly: true,
   sameSite: 'lax',
-  maxAge
-});
+  maxAge: 1000 * 60 * 30 // 기본 30분
+};
 
-/** @type {Record<'user' | 'admin', import('express-session').SessionOptions>} */
-const roleSessionConfig = {
-  user: { ...sessionOptions, cookie: cookieOptions(1000 * 60 * 60) },
-  admin: { ...sessionOptions, rolling: true, cookie: cookieOptions(1000 * 60 * 60 * 3) }
+export const sessionMiddleware = { cookie: cookieOptions, ...sessionOptions };
+
+/** @param {import('express').Request} req */
+export const setAdminSession = (req) => {
+  req.session.cookie.maxAge = 1000 * 60 * 60 * 3;
+  req.session.touch();
+};
+
+/** @param {import('express').Request} req */
+export const setUserSession = (req) => {
+  req.session.cookie.maxAge = 1000 * 60 * 60;
 }
-
-export const userSession = session(roleSessionConfig.user);
-export const adminSession = session(roleSessionConfig.admin);
