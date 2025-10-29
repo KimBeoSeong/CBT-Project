@@ -40,7 +40,7 @@ app.use('/public', express.static(path.join(__dirname, 'public')));
 const server = createServer(app);
 export const io = new Server(server);
 
-app.use(session(sessionMiddleware));
+app.use(sessionMiddleware);
 
 // Use requested json parsing
 app.use(express.json());

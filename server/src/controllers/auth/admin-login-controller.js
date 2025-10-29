@@ -1,3 +1,5 @@
+import { setAdminSession } from '../../libs/express-session.js';
+
 const ADMIN_DB_MOCK = [
   { id: "111", password: "111" },
   { id: "222", password: "222" },
@@ -23,6 +25,7 @@ export const adminLoginController = (req, res) => {
   }
 
   req.session.user = { id, role: "admin", loginAt: new Date() };
+  setAdminSession(req);
 
   res.json({ success: true, message: "관리자 로그인 성공", id });
 };
