@@ -2029,3 +2029,9 @@
 {"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-29T03:49:49.209Z"}
 {"level":"info","message":"✅ Redis connected successfully!","timestamp":"2025-10-29T03:49:49.362Z"}
 {"level":"error","message":"Server error: Error: Unknown database 'cbt_db'","timestamp":"2025-10-29T07:02:55.652Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"123456","port":3306,"queueLimit":0,"timestamp":"2025-10-29T07:03:37.257Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-29T07:03:37.263Z"}
+{"level":"info","message":"✅ Redis connected successfully!","timestamp":"2025-10-29T07:03:37.431Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"123456","port":3306,"queueLimit":0,"timestamp":"2025-10-29T07:26:20.112Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-10-29T07:26:20.145Z"}
+{"level":"info","message":"✅ Redis connected successfully!","timestamp":"2025-10-29T07:26:20.232Z"}
