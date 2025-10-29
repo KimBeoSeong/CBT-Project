@@ -18,8 +18,8 @@ router.get("/register", (req, res) => {
   res.render("register");
 });
 
-router.get("/admin", (req, res) => {
-  res.render("admin");
+router.get("/admin/login", (req, res) => {
+  res.render("admin-login");
 });
 
 router.get("/auth", (req, res) => {
@@ -27,7 +27,7 @@ router.get("/auth", (req, res) => {
 });
 
 router.get('/examConfig', (req, res) => {
-    res.render('examConfigViews');
+  res.render('examConfigViews');
 });
 
 export default router;

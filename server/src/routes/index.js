@@ -3,6 +3,7 @@ import { Router } from "express";
 // 페이지 렌더링 전용 라우터
 import fileRouter from './files.js';
 import authRouter from './auth/index.js';
+import adminRouter from './admin/index.js';
 
 export const router = Router();
 
@@ -18,6 +19,8 @@ router.get("/", (req, res) => {
 router.use('/pages', fileRouter);
 
 router.use('/auth', authRouter);
+
+router.use('/admin', adminRouter);
 
 router.post('/examRegister', (req, res) => {
   console.log(req.body);

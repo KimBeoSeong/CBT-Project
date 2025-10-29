@@ -30,4 +30,6 @@ export const config = {
   NODEMAILER_USER: process.env.NODEMAILER_USER,
   NODEMAILER_PASS: process.env.NODEMAILER_PASS,
   NODEMAILER_SERV: process.env.NODEMAILER_SERV,
+
+  SESSION_KEY: process.env.SESSION_KEY,
 };
