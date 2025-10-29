@@ -30,4 +30,10 @@ router.get('/examConfig', (req, res) => {
   res.render('examConfigViews');
 });
 
+router.get('/examList', (req, res) => {
+  
+  res.render('examList');
+});
+
+
 export default router;
