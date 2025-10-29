@@ -19,9 +19,9 @@ export const emailController = async (req, res) => {
 
     await redis.setex(`email:${email}`, 300, code);
 
-    res.status(200).json({ message: '인증 코드가 전송되었습니다.' });
+    res.status(200).json({ success: true, message: '인증 코드가 전송되었습니다.' });
   } catch (err) {
     logger.error(err.message || err);
-    res.status(500).json({ message: '메일 전송 실패' });
+    res.status(500).json({ success: false, message: '메일 전송 실패' });
   }
 };
