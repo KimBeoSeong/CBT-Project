@@ -5,38 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>수정폼</title>
     <script>
-        window.onload=function(){
-
-            document.querySelector("#frm").addEventListener('submit',(e)=>{
-                e.preventDefault()  //기본명령제거 (submit 제거 - form action 안함)
-
-                const frmData = new FormData(document.frm)
+        window.onload = function() {
+            
+            document.querySelector("#frm").addEventListener('submit', (e) => {
                 
-
-                fetch(`/modifyReg`,{
-                    method : 'PUT',
-                    body : frmData,
-                    
+                e.preventDefault();  // form 기본 제출 막기
+                
+                const frmData = new FormData(document.frm);
+                
+                fetch(`/modifyReg`, {
+                    method: 'PUT',
+                    body: frmData,
                 })
-                .then(response=>response.json())
-                .then(data=>{
-                    if(data.chk){
-                        alert('수정되었습니다.')
-                        location.href = `/detail/{{md.qname}}/{{nowpage}}`
-                    }else{
-                        alert('수정 실패')
+                .then(res => res.json())
+                .then(data => {
 
+                    //console.log(data)
+                    //console.log(data.nowpage)
+                    
+                    if (data.chk) {
+                        alert('수정되었습니다.');
+                        //console.log(data.nowpage)
+                        // 서버에서 보내준 qname 사용
+                        location.href = `/detailQuestion/${data.qname}/${data.nowpage}`;
+                    } else {
+                        alert('수정 실패');
                     }
                 })
-            })
-            .catch(err=>{console.log('에러 : ',err.message)})
+                .catch(err => { 
+                    console.log('에러 : ', err.message); 
+                });
+            });
         }
     </script>
 </head>
 <body>
     <h1>수정폼</h1>
-    <form action="" name="frm" id="frm">
+    <form action="/adfwefef" name="frm" id="frm">
         <input type="hidden" name = "id" value="{{md.id}}">
+        <input type="hidden" name = "nowpage" value="{{nowpage}}">
         <table border="">
             
             <tr>
@@ -73,7 +80,7 @@
             <tr>
                 
                 <td colspan="2"><input type="submit" value="작성">
-                <a href="/detail/{{md.qname}}/{{nowpage}}">뒤로</a></td>
+                <a href="/detailQuestion/{{md.qname}}/{{nowpage}}">뒤로</a></td>
             </tr>
            
         </table>

@@ -4,6 +4,7 @@ import { Router } from "express";
 import fileRouter from './files.js';
 import authRouter from './auth/index.js';
 import adminRouter from './admin/index.js';
+import questionsRouter from './q_DB_Router.js'
 
 export const router = Router();
 
@@ -21,6 +22,8 @@ router.use('/pages', fileRouter);
 router.use('/auth', authRouter);
 
 router.use('/admin', adminRouter);
+
+router.use('/questions', questionsRouter);
 
 router.post('/examRegister', (req, res) => {
   console.log(req.body);

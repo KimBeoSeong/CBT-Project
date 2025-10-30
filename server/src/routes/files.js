@@ -30,4 +30,18 @@ router.get('/examConfig', (req, res) => {
   res.render('examConfigViews');
 });
 
+
+router.get('/detailQuestion', (req, res) => {
+  res.render('detailQuest');
+});
+router.get('/examConfig', (req, res) => {
+  res.render('examConfigViews');
+});
+router.get('/examConfig', (req, res) => {
+  res.render('examConfigViews');
+});
+router.get('/examConfig', (req, res) => {
+  res.render('examConfigViews');
+});
+
 export default router;

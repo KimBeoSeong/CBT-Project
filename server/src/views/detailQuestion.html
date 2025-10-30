@@ -4,18 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>상세보기</title>
-    <link rel="stylesheet" href="/assets/exam.css">
+    <link rel="stylesheet" href="/css/exam_q.css">
 </head>
 <body>
     <h1>{{md.title}}</h1>
     <table border="">
         <tr>
-            <td>설명</td>    
-            <td>{{md.description}}</td>
-        </tr><tr>
             <td>과목</td> 
             <td>{{md.subject}}</td>
-        </tr><tr>
+        </tr>
+        <tr>
+            <td>설명</td>    
+            <td>{{md.description}}</td>
+        </tr>
+        <tr>
             <td>정답</td> 
             <td>{{md.answer}}</td>
         
@@ -24,7 +26,7 @@
 
         <tr>
             <td colspan="2" align="right">
-                <a href="/modifyForm/{{md.qname}}/{{nowpage}}">수정</a>
+                <a href="/modifyQuestionForm/{{md.qname}}/{{nowpage}}">수정</a>
                 <a href="/{{nowpage}}">목록으로</a>
                 
             </td>

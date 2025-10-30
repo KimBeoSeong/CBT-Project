@@ -15,5 +15,8 @@ router.get('/dashboard', (req, res) => {
 });
 
 // TODO: dashboard 하위 라우트 추가
+router.get('/question', (req, res) => {
+  res.render('list');
+});
 
 export default router;
