@@ -4,7 +4,7 @@ import { Router } from "express";
 import fileRouter from './files.js';
 import authRouter from './auth/index.js';
 import adminRouter from './admin/index.js';
-import questionsRouter from './q_DB_Router.js'
+import questionsRouter from './questions/index.js'
 
 export const router = Router();
 

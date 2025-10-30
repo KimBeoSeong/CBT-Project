@@ -11,11 +11,14 @@
                 
                 e.preventDefault();  // form 기본 제출 막기
                 
-                const frmData = new FormData(document.frm);
+                const frmData = Object.fromEntries(new FormData(e.target));
                 
-                fetch(`/modifyReg`, {
+                fetch(`/questions/modifyReg`, {
                     method: 'PUT',
-                    body: frmData,
+                    headers: {
+                        "content-type": 'application/json'
+                    },
+                    body: JSON.stringify(frmData),
                 })
                 .then(res => res.json())
                 .then(data => {
@@ -27,7 +30,7 @@
                         alert('수정되었습니다.');
                         //console.log(data.nowpage)
                         // 서버에서 보내준 qname 사용
-                        location.href = `/detailQuestion/${data.qname}/${data.nowpage}`;
+                        location.href = `/questions/detail/${data.qname}/${data.nowpage}`;
                     } else {
                         alert('수정 실패');
                     }
@@ -41,7 +44,7 @@
 </head>
 <body>
     <h1>수정폼</h1>
-    <form action="/adfwefef" name="frm" id="frm">
+    <form action="/" name="frm" id="frm">
         <input type="hidden" name = "id" value="{{md.id}}">
         <input type="hidden" name = "nowpage" value="{{nowpage}}">
         <table border="">
@@ -80,7 +83,7 @@
             <tr>
                 
                 <td colspan="2"><input type="submit" value="작성">
-                <a href="/detailQuestion/{{md.qname}}/{{nowpage}}">뒤로</a></td>
+                <a href="/questions/detail/{{md.qname}}/{{nowpage}}">뒤로</a></td>
             </tr>
            
         </table>

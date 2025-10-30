@@ -14,7 +14,7 @@
 
             if (btn) {
                 btn.onclick = (e) => {
-                    window.location.href = `/insertQuestion/{{pd.nowpage}}`; // "/"로 이동
+                    window.location.href = `/questions/insert/{{pd.nowpage}}`; // "/"로 이동
                 };
             }
             
@@ -47,7 +47,7 @@
 </head>
 <body>
     <h1>문제목록</h1>
-    <form id="deleteForm" method="post" action="/deleteChecked">
+    <form id="deleteForm" method="post" action="/questions/deleteChecked">
         <table border="">
             <tr align="center">
                 <td><input type="checkbox" id="totalCheck"></td>
@@ -60,7 +60,7 @@
             <tr align="center">
                 <td><input type="checkbox" class="itemCheck" name="ids" value="{{item.id}}"></td>
                 <td>{{loop.index}}</td>
-                <td><a href="/detailQuestion/{{item.qname}}/{{pd.nowpage}}">{{item.title}}</a></td>
+                <td><a href="/questions/detail/{{item.qname}}/{{pd.nowpage}}">{{item.title}}</a></td>
                 <td>{{item.subject}}</td>
                 <td>{{item.answer}}</td>
                 
