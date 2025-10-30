@@ -13,7 +13,7 @@ const listFunc = async (req,res)=>{
     
     let nowpage = eval(req.params.nowpage || 1)
     console.log('/ nowpage : ',req.params.nowpage)
-
+    console.log('나 지나가요1')
     const start = (nowpage-1)*limit
     let limitData = [start,limit]             
     let pd = {
@@ -23,14 +23,18 @@ const listFunc = async (req,res)=>{
         
     }
     pd.endPage = pd.startPage + pageLimit
+    console.log('나 지나가요2')
 
     await pool.query('select * from exam_q order by id desc limit ?,?',limitData, async (err,ret)=>{
         if(err){
+            console.log('나 지나가요3')
+
             console.log('목록 sql 실패',err.message)
         }
         else{
+            console.log('나 지나가요4')
 
-            await conn.query('select count(*) as tot from exam_q',limitData,(err2,ret2)=>{
+            await pool.query('select count(*) as tot from exam_q',limitData,(err2,ret2)=>{
                 if(err2){
                     console.log('목록 sql 실패',err.message)
                 }else{
@@ -120,7 +124,7 @@ router.post('/', (req, res) => {
 
     const sql = `INSERT INTO exam_q (title, subject, answer, qname) VALUES (?, ?, ?, ?)`;
 
-    conn.query(sql, [title, subject, answer, ''], (err, result) => {
+    pool.query(sql, [title, subject, answer, ''], (err, result) => {
         if (err) {
             console.log('문제등록 실패', err.message);
             return res.send('DB 오류');
@@ -131,7 +135,7 @@ router.post('/', (req, res) => {
         const qname = subject + insertId;
 
         // DB에 qname 업데이트
-        conn.query('UPDATE exam_q SET qname = ? WHERE id = ?', [qname, insertId],(err2)=>{
+        pool.query('UPDATE exam_q SET qname = ? WHERE id = ?', [qname, insertId],(err2)=>{
             if(err2){
                 console.log('qname 업데이트 실패', err2.message);
             } 
@@ -158,7 +162,7 @@ router.post('/deleteChecked', (req, res) => {
     }
 
     const searchsql = `SELECT qname FROM exam_q WHERE id IN (?)`;
-    conn.query(searchsql, [ids], (err, results) => {
+    pool.query(searchsql, [ids], (err, results) => {
         if (err) {
             console.log('qname 조회 실패:', err.message);
             return res.send('DB 조회 오류');
@@ -180,7 +184,7 @@ router.post('/deleteChecked', (req, res) => {
 
         // DB에서 데이터 삭제
         const deletesql = `DELETE FROM exam_q WHERE id IN (?)`;
-        conn.query(deletesql, [ids], (err2) => {
+        pool.query(deletesql, [ids], (err2) => {
             if (err2) {
                 console.log('DB 삭제 실패:', err2.message);
                 return res.send('DB 삭제 오류');
@@ -193,7 +197,7 @@ router.post('/deleteChecked', (req, res) => {
 
 //문제 수정
 router.get('/modifyQuestionForm/:qname/:nowpage',(req,res)=>{
-    conn.query('select * from exam_q where qname = ?',[req.params.qname],async  (err,ret)=>{
+    pool.query('select * from exam_q where qname = ?',[req.params.qname],async  (err,ret)=>{
             let md = ret[0]
             
             console.log('수정폼 sql 성공',md)
@@ -222,7 +226,7 @@ router.put('/modifyReg',(req,res)=>{
     //console.log("받은 페이지:",nowpage)
     //검색용 qname db에서 가져와서 json원본파일 삭제 
     let getsql = `SELECT qname FROM exam_q WHERE id = ?`;
-    conn.query(getsql, [id], async (err, ret) => {
+    pool.query(getsql, [id], async (err, ret) => {
         if (err) {
             console.log('기존 qname 조회 실패', err.message);
             return res.status(500).send('DB 조회 오류');
@@ -248,7 +252,7 @@ router.put('/modifyReg',(req,res)=>{
         let sql = `UPDATE exam_q SET title = ?, subject = ?, answer = ?, qname = ? WHERE id = ?`;
         let data = [title, subject, answer, qname, id];
 
-        conn.query(sql, data, (err, result) => {
+        pool.query(sql, data, (err, result) => {
             if (err) {
                 console.log('문제갱신 실패', err.message);
                 return res.send('DB 오류');
