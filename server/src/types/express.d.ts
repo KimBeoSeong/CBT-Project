@@ -6,5 +6,6 @@ declare namespace Express {
       role: string;
       examId?: string;
     };
+    email?: string;
   }
 }

@@ -26,7 +26,7 @@ router.get('/:nowpage', getAllQuestions);
 // 상세 보기
 router.get('/detail/:qname/:nowpage', async (req, res) => {
     const { qname, nowpage } = req.params;
-    console.log('qname',qname)
+    console.log('qname', qname)
     try {
         const data = await readJsonFile(qname);
         res.render('questions/detail.html', { md: data, nowpage });
@@ -39,6 +39,7 @@ router.get('/detail/:qname/:nowpage', async (req, res) => {
 router.get('/insert/:nowpage', (req, res) => {
     res.render('questions/insert.html', { nowpage: req.params.nowpage });
 });
+
 // 문제 등록 정보 전송
 router.post('/insert', insertQuestion);
 
@@ -50,4 +51,5 @@ router.get('/modifyForm/:qname/:nowpage', modifyForm);
 
 //  문제 수정
 router.put('/modifyReg', modifyReg);
+
 export default router;
