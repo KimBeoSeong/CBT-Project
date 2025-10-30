@@ -4,7 +4,7 @@ import { Router } from "express";
 import fileRouter from './files.js';
 import authRouter from './auth/index.js';
 import adminRouter from './admin/index.js';
-import { postController } from "#controllers/post/post-controller.js";
+import postRouter from './post/index.js';
 
 export const router = Router();
 
@@ -23,9 +23,10 @@ router.use('/auth', authRouter);
 
 router.use('/admin', adminRouter);
 
+router.use('/post', postRouter);
+
 router.post('/examRegister', (req, res) => {
   console.log(req.body);
   res.json({ message: '요청을 받았음' });
 });
 
-router.get('/post', postController);

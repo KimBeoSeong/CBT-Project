@@ -6,7 +6,7 @@
     <title>examList</title>
 </head>
 <body>
-    <h1>examList</h1>
+    <!-- <h1>examList</h1>
     <table border="">
         <tr>
             <td>시험명</td>
@@ -20,6 +20,45 @@
             <td>접수기간</td>
             <td>신청상태</td>
         </tr>
-    </table>
+    </table> -->
+    <section id="data-result"></section>
+    
+    <script>
+
+        (async () => {
+            const response = await fetch('/post/examList', {
+                method: 'POST'
+            }).then((res) => res.json());
+
+            const { data } = response;
+
+            for (const ee of data) {
+                console.log(ee) 
+                        
+            }
+
+            const template = data.map(({ id, exam_name, exam_date, apply_state }) => {
+                return `
+                    <div>아이디: ${id}</div>
+                    <div>응시날짜: ${exam_date.toLocaleString()}</div>
+                    <div>시험이름: ${exam_name} <input type="button" id="apply-btn" name="${id}" value="${apply_state}"></div>
+                    
+                `
+            }).join('<hr />');
+
+            document.querySelector('#data-result').innerHTML = template;
+
+            let applyBtns = document.querySelectorAll('#apply-btn')
+
+            // 신청하기 버튼누르면 신청 페이지로 이동
+            applyBtns.forEach(btn => {
+                if(btn.value == '신청하기')
+                btn.addEventListener('click', () => {
+                    location.href = `/pages/examList/examApply?id=${btn.name}`
+                })
+            })
+
+        })();
+    </script>
 </body>
 </html>

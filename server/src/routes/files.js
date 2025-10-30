@@ -31,8 +31,15 @@ router.get('/examConfig', (req, res) => {
 });
 
 router.get('/examList', (req, res) => {
-  
   res.render('examList');
+});
+
+router.get('/examList/examApply', (req, res) => {
+  res.render('examApply');
+});
+
+router.get('/examList/examApply/examCheck', (req, res) => {
+  res.render('examCheck');
 });
 
 
