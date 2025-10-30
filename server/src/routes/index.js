@@ -4,6 +4,7 @@ import { Router } from "express";
 import fileRouter from './files.js';
 import authRouter from './auth/index.js';
 import adminRouter from './admin/index.js';
+import examsRouter from './exams/index.js';
 
 export const router = Router();
 
@@ -22,7 +23,4 @@ router.use('/auth', authRouter);
 
 router.use('/admin', adminRouter);
 
-router.post('/examRegister', (req, res) => {
-  console.log(req.body);
-  res.json({ message: '요청을 받았음' });
-});
+router.use('/exams', examsRouter);

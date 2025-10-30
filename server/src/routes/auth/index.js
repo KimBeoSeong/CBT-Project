@@ -6,12 +6,19 @@ import { codeController } from "../../controllers/auth/code-controller.js";
 import { adminLoginController } from "../../controllers/auth/admin-login-controller.js";
 import { userSessionController } from "../../controllers/auth/user-session-controller.js";
 import { userLoginController } from "../../controllers/auth/user-login-controller.js";
+import { registerController } from "../../controllers/auth/register-controller.js";
+
+/**
+ * 해당 라우터는 `/auth/*`로 접속
+ */
 
 const router = Router();
 
 router.post('/email', emailController);
 
 router.post('/email/code', codeController);
+
+router.post('/register', registerController)
 
 router.post('/admin-login', adminLoginController);
 

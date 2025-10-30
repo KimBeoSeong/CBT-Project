@@ -2,6 +2,10 @@ import { Router } from "express";
 
 import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
 
+/**
+ * 해당 라우터는 `/admin/*`로 접속
+ */
+
 const router = Router();
 
 /**
