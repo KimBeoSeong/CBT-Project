@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문제목록</title>
+    <script>
+        window.onload = () => {
+            const btn = document.querySelector("#insertQ");
+            const delBtn = document.querySelector("#deleteQ");
+            const totCheck = document.querySelector('#totalCheck');
+            const itemChecks = document.querySelectorAll('.itemCheck');
+            const deleteForm = document.querySelector('#deleteForm');
+
+            if (btn) {
+                btn.onclick = (e) => {
+                    window.location.href = `/questions/insert/{{pd.nowpage}}`; // "/"로 이동
+                };
+            }
+            
+
+            if (totCheck) {
+                totCheck.addEventListener('change', (e) => {
+                    // totCheck.checked가 true면 모두 체크, false면 모두 해제
+                    itemChecks.forEach(checkbox => {
+                        checkbox.checked = totCheck.checked;
+                    });
+                });
+            }
+            if (delBtn) {
+                delBtn.onclick = () => {
+                const checked = [...itemChecks].filter(chk => chk.checked);
+
+                if (checked.length === 0) {
+                    alert('삭제할 항목을 선택하세요!');
+                    return;
+                }
+
+                if (confirm(`${checked.length}개의 항목을 삭제하시겠습니까?`)) {
+                    deleteForm.submit(); // 선택된 항목들 전송
+                }
+                };
+            }
+
+        };
+    </script>
+</head>
+<body>
+    <h1>문제목록</h1>
+    <form id="deleteForm" method="post" action="/questions/deleteChecked">
+        <table border="">
+            <tr align="center">
+                <td><input type="checkbox" id="totalCheck"></td>
+                <td>번호</td>
+                <td>제목</td>
+                <td>과목</td>
+                <td>정답</td>
+            </tr>
+            {% for item in mainData %}
+            <tr align="center">
+                <td><input type="checkbox" class="itemCheck" name="ids" value="{{item.id}}"></td>
+                <td>{{loop.index}}</td>
+                <td><a href="/questions/detail/{{item.qname}}/{{pd.nowpage}}">{{item.title}}</a></td>
+                <td>{{item.subject}}</td>
+                <td>{{item.answer}}</td>
+                
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="5" align="center">
+                    {% if pd.startPage > 1%}
+                    <a href="/{{pd.startPage-1}}">[이전]</a>
+                    {% endif%}
+
+                    {% for p in range(pd.startPage,pd.endPage)%}
+                        {%if p == pd.nowpage %}
+                            [{{p}}]
+                        
+                        {% else %}
+                        <a href="/{{p}}">{{p}}</a>
+                        {%endif%}
+                    {% endfor%}
+                    
+                    {% if pd.endPage < pd.totalPage%}
+                    <a href="/{{pd.endPage}}">[다음]</a>
+                    {% endif%}
+                    
+
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" align="left">
+                    <input type="button" id="deleteQ" value="선택삭제">
+                </td>
+                <td colspan="2" align="right">
+                    <input type="button" id="insertQ" value="문제등록">
+                </td>
+            </tr>
+        </table>
+    </form>
+    
+</body>
+</html>

@@ -20,4 +20,7 @@ router.get("/examConfig", (req, res) => res.render("examConfigViews"));
 
 router.get("/my-page", (req, res) => res.render("my-page"));
 
+
+
+
 export default router;
