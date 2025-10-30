@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>신청내용 확인 페이지</title>
+  </head>
+  <body>
+    <h1>신청내용 확인 페이지</h1>
+    <table border="">
+      <tr>
+        <td>시험명</td>
+        <td>시험일</td>
+        <td>접수기간</td>
+        <td>신청상태</td>
+      </tr>
+      <tr id="exam-info"></tr>
+    </table>
+    <input type="button" id="apply-complete-btn" value="신청완료" />
+    <script>
+      (async () => {
+        const response = await fetch("/exams/examApply", {
+          method: "POST",
+        }).then((res) => res.json());
+
+        const { data } = response;
+
+        console.log(data);
+
+        let template = `
+          <td>${data.exam_name}</td>
+          <td>${data.exam_date}</td>
+          <td>${data.application_start} ~ ${data.application_end}</td>
+          <td>${data.apply_state}</td>
+        `;
+
+        document.querySelector("#exam-info").innerHTML = template;
+
+        let applyCompleteBtns = document.querySelector("#apply-complete-btn");
+
+        applyCompleteBtns.addEventListener("click", () => {
+          location.href = `/pages/examList`;
+        });
+      })();
+    </script>
+  </body>
+</html>

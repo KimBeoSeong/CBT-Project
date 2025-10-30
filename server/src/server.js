@@ -14,7 +14,7 @@ import session from "express-session";
  */
 import { config } from "./config/index.js";
 import { router } from "./routes/index.js";
-import { connectToDatabase } from "./libs/mysql.js";
+import { connectToDatabase, pool } from "./libs/mysql.js";
 import { logger } from "./libs/winston.js";
 import { fileURLToPath } from "node:url";
 import { connectRedis } from "./libs/redis.js";
@@ -37,6 +37,8 @@ nunjucks.configure(path.join(__dirname, 'views'), {
 
 app.use('/public', express.static(path.join(__dirname, 'public')));
 
+app.use(express.urlencoded({ extended: true }));
+
 const server = createServer(app);
 export const io = new Server(server);
 
@@ -46,6 +48,10 @@ app.use(sessionMiddleware);
 app.use(express.json());
 
 app.use(cookieParser(config.COOKIE_SECRET));
+
+(() => {
+  // 
+})();
 
 /**
  * 서버 진입점 IIFE 함수 선언을 통해 서버 시작 시 최초로 1회만 동작
