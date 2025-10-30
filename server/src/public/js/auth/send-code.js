@@ -11,5 +11,7 @@ document.body.addEventListener("submit", async (e) => {
     }).then((res) => res.json());
 
     alert(response.message);
+
+    if (response.success) location.href = '/pages/register';
   }
 });

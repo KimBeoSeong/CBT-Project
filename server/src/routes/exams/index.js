@@ -7,6 +7,6 @@ import { getExamsController } from "../../controllers/exams/get-exams-controller
 
 const router = Router();
 
-router.get('/', getExamsController)
+router.get('/', getExamsController);
 
 export default router;
