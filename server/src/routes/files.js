@@ -23,4 +23,17 @@ router.get("/my-page", (req, res) => res.render("my-page"));
 
 
 
+router.get('/examList', (req, res) => {
+  res.render('examList');
+});
+
+router.get('/examList/examApply', (req, res) => {
+  res.render('examApply');
+});
+
+router.get('/examList/examApply/examCheck', (req, res) => {
+  res.render('examCheck');
+});
+
+
 export default router;

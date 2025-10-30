@@ -6,6 +6,7 @@ import authRouter from './auth/index.js';
 import adminRouter from './admin/index.js';
 import examsRouter from './exams/index.js';
 import questionsRouter from './questions/index.js'
+import postRouter from './post/index.js';
 
 export const router = Router();
 
@@ -28,7 +29,10 @@ router.use('/exams', examsRouter);
 
 router.use('/questions', questionsRouter);
 
+router.use('/post', postRouter);
+
 router.post('/examRegister', (req, res) => {
   console.log(req.body);
   res.json({ message: '요청을 받았음' });
 });
+
