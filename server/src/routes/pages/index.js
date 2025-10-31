@@ -45,4 +45,9 @@ router.get("/examList/examApply/examCheck", (req, res) => {
  */
 router.get('/examTerms', (req, res) => res.render('test/examTerms'));
 
+router.get('/examineeLogin', (req,res)=> res.render('test/examineeLogin'));
+
+router.get('/examineeAnswerSheet', (req,res)=> res.render('test/examineeAnswerSheet'));
+
+
 export default router;

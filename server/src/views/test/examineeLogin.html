@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>examineeLogin</title>
+</head>
+<script>
+    if (document.getElementById("ExamineeNumber").value === "1234") {
+        function goToNextPage() {
+            window.location.href = "/pages/examTerms";
+        }
+    } else {
+        alert("응시번호를 다시 확인해주세요.");
+    }
+</script>
+
+<body>
+    <h1>examineeLogin</h1>
+    <input type="text" id="ExamineeNumber" name="ExamineeNumber" placeholder="ExamineeNumber"><br>
+    <button type="submit" id="compareCheck" name="compareCheck" onclick="goToNextPage()">시험시작</button>
+    <!-- compare examineeDB with examineeNumber true? nextpage-->
+
+
+</body>
+
+</html>
