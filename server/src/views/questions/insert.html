@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>문제등록</title>
+    
 </head>
 <body>
     <h1>문제등록</h1>
@@ -30,15 +31,57 @@
                 </td>
             </tr>
             <tr>
+                <td>문제 유형</td>
+                <td>
+                    <select name="qType" id="qType" required>
+                        <option value="">-- 선택하세요 --</option>
+                        <option value="multiple">객관식</option>
+                        <option value="subjective">주관식</option>
+                        <option value="array">배열형</option>
+                        
+                    </select>
+                </td>
+            </tr>
+            <tr>
                 <td>설명</td>
                 <td>
                     <textarea name="description"></textarea>
                 </td>
             </tr>
+            <!-- 객관식용 입력란 -->
+            <tr class="multipleRow" style="display:none;">
+                <td>1번 보기</td>
+                <td><input type="text" name="option1"></td>
+            </tr>
+            <tr class="multipleRow" style="display:none;">
+                <td>2번 보기</td>
+                <td><input type="text" name="option2"></td>
+            </tr>
+            <tr class="multipleRow" style="display:none;">
+                <td>3번 보기</td>
+                <td><input type="text" name="option3"></td>
+            </tr>
+            <tr class="multipleRow" style="display:none;">
+                <td>4번 보기</td>
+                <td><input type="text" name="option4"></td>
+            </tr>
+            
+            
+
+            <!-- 배열형 입력란 -->
+            <tr class="arrayRow" style="display:none;">
+                <td>배열형 구성</td>
+                
+                <td><input type="text" name="array"></td>
+            </tr>
             <tr>
                 <td>정답</td>
+                <td><input type="text" name="answer"></td>
+            </tr>
+            <tr>
+                <td>배점</td>
                 <td>
-                    <input type="text" name="answer">
+                    <input type="text" name="qScore">
                 </td>
             </tr>
             <tr>
@@ -49,5 +92,30 @@
            
         </table>
     </form>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+        const qTypeSelect = document.getElementById("qType");
+
+        function updateRows() {
+            const qType = qTypeSelect.value;
+
+            // 모든 유형 행 숨기기
+            document.querySelectorAll(".multipleRow, .arrayRow").forEach(el => el.style.display = "none");
+
+            // 선택된 유형만 표시
+            if (qType === "multiple") {
+            document.querySelectorAll(".multipleRow").forEach(el => el.style.display = "");
+            } else if (qType === "array") {
+            document.querySelectorAll(".arrayRow").forEach(el => el.style.display = "");
+            }
+        }
+
+        // 페이지 로드 시 초기화 (수정 페이지에서 미리 선택된 값 있을 수 있음)
+        updateRows();
+
+        // 선택 변경 시 업데이트
+        qTypeSelect.addEventListener("change", updateRows);
+        });
+    </script>
 </body>
 </html>

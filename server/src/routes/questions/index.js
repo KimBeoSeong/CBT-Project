@@ -49,5 +49,5 @@ router.post('/deleteChecked', deleteQuestion);
 router.get('/modifyForm/:qname/:nowpage', modifyForm);
 
 //  문제 수정
-router.put('/modifyReg', modifyReg);
+router.post('/modifyReg', modifyReg);
 export default router;

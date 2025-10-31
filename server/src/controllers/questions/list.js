@@ -24,6 +24,7 @@ export const getAllQuestions = async (req, res) => {
 
         res.render('questions/list.html', { mainData: rows, pd });
     } catch (err) {
+        console.log('오류생겨서 리스트로 와요')
         console.log(' 목록 SQL 실패:', err.message);
         res.status(500).send('DB 오류');
     }

@@ -54,6 +54,7 @@
                 <td>번호</td>
                 <td>제목</td>
                 <td>과목</td>
+                <td>문제유형</td>
                 <td>정답</td>
             </tr>
             {% for item in mainData %}
@@ -62,12 +63,13 @@
                 <td>{{loop.index}}</td>
                 <td><a href="/questions/detail/{{item.qname}}/{{pd.nowpage}}">{{item.title}}</a></td>
                 <td>{{item.subject}}</td>
+                <td>{{item.qType}}</td>
                 <td>{{item.answer}}</td>
                 
             </tr>
             {% endfor %}
             <tr>
-                <td colspan="5" align="center">
+                <td colspan="6" align="center">
                     {% if pd.startPage > 1%}
                     <a href="/{{pd.startPage-1}}">[이전]</a>
                     {% endif%}
@@ -92,7 +94,7 @@
                 <td colspan="3" align="left">
                     <input type="button" id="deleteQ" value="선택삭제">
                 </td>
-                <td colspan="2" align="right">
+                <td colspan="3" align="left">
                     <input type="button" id="insertQ" value="문제등록">
                 </td>
             </tr>

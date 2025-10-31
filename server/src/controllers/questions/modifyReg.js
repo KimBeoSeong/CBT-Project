@@ -13,7 +13,8 @@ const __dirname = path.dirname(__filename);
  * @param {import('express').Response} res 
  */
 export const modifyReg = async (req, res) => {
-    const { id, title, subject, answer, description, nowpage } = req.body;
+    const { id, title, subject, answer, description, nowpage,qType,qScore} = req.body;
+    
 
     try {
         // 기존 qname 가져오기
@@ -33,13 +34,23 @@ export const modifyReg = async (req, res) => {
         // 새 qname 및 DB 업데이트
         const qname = subject + id;
         await pool.query(
-            `UPDATE exam_q SET title = ?, subject = ?, answer = ?, qname = ? WHERE id = ?`,
-            [title, subject, answer, qname, id]
+            `UPDATE exam_q SET title = ?, subject = ?,qType = ? ,answer = ?,qScore ,qname = ? WHERE id = ?`,
+            [title, subject,qType ,answer, qScore, qname, id]
         );
 
-        // 새 JSON 파일 생성
-        const questionData = { id, title, subject, answer, description, qname };
-        await createJson(questionData);
+        let option1,option2,option3,option4
+        if (qType=="multiple"){
+            ({option1,option2,option3,option4} = req.body);
+            // 새 JSON 파일 생성
+            const questionData = { id, title, subject,qType, answer, description,qScore, qname,option1,option2,option3,option4 };
+            await createJson(questionData);
+        }
+        else{
+            // 새 JSON 파일 생성
+            const questionData = { id, title, subject,qType, answer, description,qScore, qname };
+            await createJson(questionData);
+        }
+        
 
         console.log(' 문제갱신 성공:', id);
         res.json({ chk: true, qname, nowpage });

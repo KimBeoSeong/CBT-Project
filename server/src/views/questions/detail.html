@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>상세보기</title>
-    <link rel="stylesheet" href="/css/exam_q.css">
+    <link rel="stylesheet" href="/public/css/exam_q.css">
 </head>
 <body>
     <h1>{{md.title}}</h1>
@@ -14,15 +14,49 @@
             <td>{{md.subject}}</td>
         </tr>
         <tr>
+            <td>문제 유형</td> 
+            <td>{{md.qType}}</td>
+        </tr>
+        <tr>
             <td>설명</td>    
             <td>{{md.description}}</td>
+        </tr>
+        <!-- 객관식용 출력란 -->
+        <tr class="multipleRow" style="display:none;">
+            <td>1번 보기</td>
+            <td>{{md.option1}}</td>
+        </tr>
+        <tr class="multipleRow" style="display:none;">
+            <td>2번 보기</td>
+            <td>{{md.option2}}</td>
+        </tr>
+        <tr class="multipleRow" style="display:none;">
+            <td>3번 보기</td>
+            <td>{{md.option3}}</td>
+        </tr>
+        <tr class="multipleRow" style="display:none;">
+            <td>4번 보기</td>
+            <td>{{md.option4}}</td>
+        </tr>
+        
+        
+
+        <!-- 배열형 출력란 -->
+        <tr class="arrayRow" style="display:none;">
+            <td>배열형 구성</td>
+
+            <td>{{md.answer}}</td>
         </tr>
         <tr>
             <td>정답</td> 
             <td>{{md.answer}}</td>
         
          </tr>
+        <tr>
+            <td>배점</td> 
+            <td>{{md.qScore}}</td>
         
+         </tr>
 
         <tr>
             <td colspan="2" align="right">
@@ -32,6 +66,21 @@
             </td>
          </tr>
     </table>
-    
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const qType = "{{md.qType}}";
+
+        // 모든 유형행 숨기기
+        document.querySelectorAll(".multipleRow, .arrayRow")
+            .forEach(el => el.style.display = "none");
+
+        // 해당 유형만 표시
+        if (qType === "multiple") {
+            document.querySelectorAll(".multipleRow").forEach(el => el.style.display = "");
+        } else if (qType === "array") {
+            document.querySelectorAll(".arrayRow").forEach(el => el.style.display = "");
+        }
+    });
+  </script>
 </body>
 </html>
