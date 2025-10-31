@@ -24,6 +24,7 @@ const header = document.querySelector("#top-bar");
       <div>로고</div>
       <div>
         <ul class="auth-nav">
+          <li><a href="/pages/examList">시험목록</a></li>
           <li><a href="/pages/admin/login">관리자 로그인</a></li>
           <li><a href="/pages/login">개인 로그인</a></li>
           <li><a href="/pages/register">회원가입</a></li>
