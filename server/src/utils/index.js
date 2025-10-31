@@ -6,6 +6,9 @@ import path from "path";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+export const transUse = (middleware) => (socket, next) =>
+  middleware(socket.request, socket.request.res || {}, next);
+
 //  JSON 파일 읽기 함수
 export async function readJsonFile(fileName) {
     try {

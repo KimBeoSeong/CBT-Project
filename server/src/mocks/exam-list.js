@@ -2,14 +2,14 @@
 
 export const examList = [
   {
-    exam_id: 1,
+    exam_id: 1001,
     exam_type: "정보처리기사",
     exam_name: "2025년 제1회 정보처리기사 필기시험",
     exam_code: "INFO-2025-01",
     apply_start_date: "2025-01-10T09:00:00",
     apply_end_date: "2025-01-17T18:00:00",
-    exam_start_time: "2025-02-08T09:00:00",
-    exam_end_time: "2025-02-08T11:00:00",
+    exam_start_time: "2025-10-31T20:00:00",
+    exam_end_time: "2025-10-31T21:00:00",
     status: "closed",
   },
   {

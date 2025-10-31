@@ -20,7 +20,7 @@
     <script>
       (async () => {
         const response = await fetch("/exams/examApply", {
-          method: "POST",
+          method: "GET",
         }).then((res) => res.json());
 
         const { data } = response;

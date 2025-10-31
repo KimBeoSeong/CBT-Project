@@ -6,7 +6,8 @@ import pagesRouter from './pages/index.js';
 import authRouter from './auth/index.js';
 import adminRouter from './admin/index.js';
 import examsRouter from './exams/index.js';
-import questionsRouter from './questions/index.js'
+import questionsRouter from './questions/index.js';
+import testRouter from './test/index.js';
 
 export const router = Router();
 
@@ -29,7 +30,7 @@ router.use('/exams', examsRouter);
 
 router.use('/questions', questionsRouter);
 
-router.use('/exams', examsRouter);
+router.use('/test', testRouter);
 
 router.stack.forEach((layer) => {
   if (layer.route?.path) {

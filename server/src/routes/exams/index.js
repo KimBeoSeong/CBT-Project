@@ -15,7 +15,7 @@ router.get('/', getExamsController);
 
 router.post('/examList', examListController);
 
-router.post('/examApply', examApplyController);
+router.get('/examApply', examApplyController);
 
 router.post('/examCheck', examCheckController);
 

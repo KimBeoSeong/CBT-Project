@@ -19,6 +19,7 @@ import { logger } from "./libs/winston.js";
 import { fileURLToPath } from "node:url";
 import { connectRedis } from "./libs/redis.js";
 import { sessionMiddleware } from "./libs/express-session.js";
+import { connectSocket, socketHandler } from "./socket/index.js";
 
 const app = express();
 
@@ -49,10 +50,6 @@ app.use(express.json());
 
 app.use(cookieParser(config.COOKIE_SECRET));
 
-(() => {
-  // 
-})();
-
 /**
  * 서버 진입점 IIFE 함수 선언을 통해 서버 시작 시 최초로 1회만 동작
  */
@@ -63,6 +60,8 @@ app.use(cookieParser(config.COOKIE_SECRET));
 
     // Redis 메모리 데이터베이스 연결
     connectRedis();
+
+    connectSocket('connect', socketHandler);
 
     app.use("/", router);
 
