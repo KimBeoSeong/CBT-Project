@@ -1,4 +1,5 @@
 import { io } from "https://cdn.socket.io/4.8.1/socket.io.esm.min.js";
+
 const socket = io("http://localhost:8080");
 
 export const triggerTimer = (examSession) => {
@@ -14,12 +15,13 @@ export const triggerTimer = (examSession) => {
   });
 
   // 서버로부터 남은 시간 수신
-  socket.on("exam-timer", ({ remaining, formatted }) => {
+  socket.on("exam-timer", ({ formatted }) => {
     timerDisplay.textContent = `남은 시간: ${formatted}`;
   });
 
   // 종료 알림
   socket.on("exam-finished", ({ message }) => {
+    console.log(message);
     timerDisplay.textContent = message;
     alert(message);
   });

@@ -1,7 +1,7 @@
 // src/socket/index.js
 
 import { io } from "../server.js";
-import { handleExamTimer } from "./timer.js";
+import { handleTimer } from "./handle-timer.js";
 
 /**
  * 소켓 서버 연결 함수
@@ -22,11 +22,10 @@ export const socketHandler = (socket) => {
     const examStart = new Date(exam_start_time);
     const examEnd = new Date(exam_end_time);
 
-    handleExamTimer(socket, examStart, examEnd);
+    handleTimer(socket, examStart, examEnd);
   });
 
   socket.on("disconnect", () => {
-    clearInterval(counter);
     console.log("❌ 연결 해제:", socket.id);
   });
 };

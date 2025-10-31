@@ -27,7 +27,7 @@ export const userLoginController = async (req, res) => {
         .json({ success: false, message: "일치하는 정보가 없음" });
     }
 
-    req.session.user = { id, role: "student", loginAt: new Date() };
+    req.session.user = { id, role: "member", loginAt: new Date() };
     setUserSession(req);
 
     res.status(200).json({ success: true, message: "응답 잘 받음" });

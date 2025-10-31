@@ -21,10 +21,23 @@ export const sessionMiddleware = session({
   ...sessionOptions,
 });
 
-/** @param {import('express').Request} req */
-export const setAdminSession = (req) => {
-  req.session.cookie.maxAge = 1000 * 60 * 60 * 3;
-  req.session.touch();
+/**
+ * 세션 유효시간을 3시간으로 설정하고 즉시 저장
+ * @param {import('express').Request} req
+ */
+export const setAdminSession = async (req) => {
+  req.session.cookie.maxAge = 1000 * 60 * 60 * 3; // 3시간
+
+  return new Promise((resolve, reject) => {
+    req.session.save((err) => {
+      if (err) {
+        console.error("세션 저장 실패:", err);
+        reject(err);
+      } else {
+        resolve();
+      }
+    });
+  });
 };
 
 /** @param {import('express').Request} req */

@@ -11,7 +11,7 @@
  * @property {string} message
  */
 
-import { renderQuestionUI } from "../components/question.js";
+import { renderQuestionUI } from "../components/multiple-choice.js";
 import { triggerTimer } from "./trigger-timer.js";
 
 (async () => {
