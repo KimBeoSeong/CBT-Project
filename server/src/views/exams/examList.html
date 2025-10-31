@@ -3,25 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>examList</title>
+    <title>수험자 시험조회 페이지</title>
   </head>
   <body>
-    <!-- <h1>examList</h1>
-    <table border="">
-        <tr>
-            <td>시험명</td>
-            <td>시험일</td>
-            <td>접수기간</td>
-            <td>신청상태</td>
-        </tr>
-        <tr>
-            <td>시험명</td>
-            <td>시험일</td>
-            <td>접수기간</td>
-            <td>신청상태</td>
-        </tr>
-    </table> -->
-    <section id="data-result"></section>
+    <h1>수험자 시험조회 페이지</h1>
+    <table border="" id="exam-list">
+        
+        
+    </table>
 
     <script>
       (async () => {
@@ -34,29 +23,42 @@
         for (const ee of data) {
           console.log(ee);
         }
+        let template = `
+                <tr>
+                    <td>아이디</td>
+                    <td>시험종류</td>
+                    <td>시험명</td>
+                    <td>시험코드</td>
+                    <td>접수기간</td>
+                    <td>시험일</td>
+                    <td>신청상태</td>
+                </tr>
+              `
 
-        const template = data
-          .map(({ id, exam_name, exam_date, apply_state }) => {
-            return `
-              <div>아이디: ${id}</div>
-              <div>응시날짜: ${exam_date.toLocaleString()}</div>
-              <div>
-                <div>시험이름: ${exam_name}</div>
-                <input type="button" id="apply-btn" name="${id}" value="${apply_state}">
-              </div>
+        template += data
+          .map(({ exam_id, exam_type, exam_name, exam_code, apply_start_date, apply_end_date, exam_start_time, exam_end_time, status}) => {
+            return `<tr>
+                <td>${exam_id}</td>
+                <td>${exam_type}</td>
+                <td>${exam_name}</td>
+                <td>${exam_code}</td>
+                <td>${apply_start_date} ~ ${apply_end_date}</td>
+                <td>${exam_start_time} ~ ${exam_end_time}</td>
+                <td><input type="button" id="apply-btn" name="${exam_id}" value="${status}"></td>
+              </tr>
             `;
           })
-          .join("<hr />");
+          .join("");
 
-        document.querySelector("#data-result").innerHTML = template;
+        document.querySelector('#exam-list').innerHTML = template
 
         let applyBtns = document.querySelectorAll("#apply-btn");
 
         // 신청하기 버튼누르면 신청 페이지로 이동
         applyBtns.forEach((btn) => {
-          if (btn.value == "신청하기")
+          if (btn.value == "draft")
             btn.addEventListener("click", () => {
-              location.href = `/pages/examList/examApply?id=${btn.name}`;
+              location.href = `/pages/examList/examApply?examNo=${btn.name}`;
             });
         });
       })();
