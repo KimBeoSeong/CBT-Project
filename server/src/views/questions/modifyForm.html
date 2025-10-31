@@ -8,7 +8,7 @@
 </head>
 <body>
     <h1>수정폼</h1>
-    <form action="/questions/modifyReg" name="frm" id="frm">
+    <form action="/questions/modifyReg/{{nowpage}}" name="frm" id="frm" method="post">
         <input type="hidden" name = "id" value="{{md.id}}">
         <input type="hidden" name = "nowpage" value="{{nowpage}}">
         <table border="">
@@ -35,13 +35,18 @@
             <tr>
                 <td>문제 유형</td>
                 <td>
-                    <select name="qType" id = "qType" required>
-                        <option value="">-- 선택하세요 --</option>
-                        <option value="multiple"{% if( md.qType == "multiple")%} selected {% endif %}>객관식</option>
-                        <option value="subjective"{% if( md.qType == "subjective")%} selected {% endif %}>주관식</option>
-                        <option value="array"{% if( md.qType == "array")%} selected {% endif %}>배열형</option>
-                        
-                    </select>
+                    {% if md.qType == "multiple" %}
+                        <span id="qTypeText">객관식</span>
+                    {% elif md.qType == "subjective" %}
+                        <span id="qTypeText">주관식</span>
+                    {% elif md.qType == "array" %}
+                        <span id="qTypeText">배열형</span>
+                    {% else %}
+                        <span id="qTypeText">미정</span>
+                    {% endif %}
+                    
+                    <!-- 폼으로 전송할 숨겨진 input -->
+                    <input type="hidden" name="qType" value="{{ md.qType }}">
                 </td>
             </tr>
             <tr>
@@ -53,35 +58,63 @@
              <!-- 객관식용 입력란 -->
             <tr class="multipleRow" style="display:none;">
                 <td>1번 보기</td>
-                <td><input type="text" name="option1" value="{{data.option1}}"></td>
+                <td><input type="text" name="m_option1" value="{{data.option1}}"></td>
             </tr>
             <tr class="multipleRow" style="display:none;">
                 <td>2번 보기</td>
-                <td><input type="text" name="option2" value="{{data.option2}}"></td>
+                <td><input type="text" name="m_option2" value="{{data.option2}}"></td>
             </tr>
             <tr class="multipleRow" style="display:none;">
                 <td>3번 보기</td>
-                <td><input type="text" name="option3" value="{{data.option3}}"></td>
+                <td><input type="text" name="m_option3" value="{{data.option3}}"></td>
             </tr>
             <tr class="multipleRow" style="display:none;">
                 <td>4번 보기</td>
-                <td><input type="text" name="option4" value="{{data.option4}}"></td>
+                <td><input type="text" name="m_option4" value="{{data.option4}}"></td>
             </tr>
             
             
 
             <!-- 배열형 입력란 -->
             <tr class="arrayRow" style="display:none;">
-                <td>배열형 구성</td>
-                
-                <td><input type="text" name="array"></td>
+                <td>1번 보기</td>
+                <td><input type="text" name="a_option1" value="{{data.option1}}"></td>
             </tr>
+            <tr class="arrayRow" style="display:none;">
+                <td>2번 보기</td>
+                <td><input type="text" name="a_option2" value="{{data.option2}}"></td>
+            </tr>
+            <tr class="arrayRow" style="display:none;">
+                <td>3번 보기</td>
+                <td><input type="text" name="a_option3" value="{{data.option3}}"></td>
+            </tr>
+            <tr class="arrayRow" style="display:none;">
+                <td>4번 보기</td>
+                <td><input type="text" name="a_option4" value="{{data.option4}}"></td>
+            </tr>
+            
+            
             <tr>
                 <td>정답</td>
-                <td>
-                    <input type="text" name="answer" value='{{md.answer}}'>
+                
+                <td><input type="text" name="qAnswer" value=
+                    {%if data.qType == "array"%}
+                    "{{data.answer1}}"
+                    {%else%}
+                    "{{data.answer}}"
+                    {%endif%}
+                    ></td>
+                <td class="arrayRow" style="display:none;">
+                <input type="text" name="answer1" value="{{ data.answer2 | default('') }}">
+                </td>
+                <td class="arrayRow" style="display:none;">
+                <input type="text" name="answer2" value="{{ data.answer3 | default('') }}">
+                </td>
+                <td class="arrayRow" style="display:none;">
+                <input type="text" name="answer3" value="{{ data.answer4 | default('') }}">
                 </td>
             </tr>
+
             <tr>
                 <td>배점</td>
                 <td>
@@ -98,27 +131,27 @@
     </form>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-        const qTypeSelect = document.getElementById("qType");
+            // 페이지 로드 시 유형에 따라 행 보여주기
+            const qTypeText = document.getElementById("qTypeText").innerText;
 
-        function updateRows() {
-            const qType = qTypeSelect.value;
+            // 일단 전부 숨기기
+            document.querySelectorAll(".multipleRow, .arrayRow").forEach(row => {
+                row.style.display = "none";
+                row.querySelectorAll("input").forEach(el => el.disabled = true);
+            });
 
-            // 모든 유형 행 숨기기
-            document.querySelectorAll(".multipleRow, .arrayRow").forEach(el => el.style.display = "none");
-
-            // 선택된 유형만 표시
-            if (qType === "multiple") {
-            document.querySelectorAll(".multipleRow").forEach(el => el.style.display = "");
-            } else if (qType === "array") {
-            document.querySelectorAll(".arrayRow").forEach(el => el.style.display = "");
+            // 유형에 맞는 행만 표시 및 활성화
+            if (qTypeText === "객관식") {
+                document.querySelectorAll(".multipleRow").forEach(row => {
+                    row.style.display = "";
+                    row.querySelectorAll("input").forEach(el => el.disabled = false);
+                });
+            } else if (qTypeText === "배열형") {
+                document.querySelectorAll(".arrayRow").forEach(row => {
+                    row.style.display = "";
+                    row.querySelectorAll("input").forEach(el => el.disabled = false);
+                });
             }
-        }
-
-        // 페이지 로드 시 초기화 (수정 페이지에서 미리 선택된 값 있을 수 있음)
-        updateRows();
-
-        // 선택 변경 시 업데이트
-        qTypeSelect.addEventListener("change", updateRows);
         });
     </script>
 </body>

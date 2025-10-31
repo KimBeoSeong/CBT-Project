@@ -17,12 +17,6 @@ import { modifyReg } from "#controllers/questions/modifyReg.js";
 
 const router = Router();
 
-// 문제 목록 보기
-router.get('/', getAllQuestions);
-
-// 문제 목록 보기
-router.get('/:nowpage', getAllQuestions);
-
 // 상세 보기
 router.get('/detail/:qname/:nowpage', async (req, res) => {
     const { qname, nowpage } = req.params;
@@ -49,5 +43,12 @@ router.post('/deleteChecked', deleteQuestion);
 router.get('/modifyForm/:qname/:nowpage', modifyForm);
 
 //  문제 수정
-router.post('/modifyReg', modifyReg);
+router.post('/modifyReg/:nowpage', modifyReg);
+
+// 문제 목록 보기
+router.get('/', getAllQuestions);
+
+// 문제 목록 보기
+router.get('/:nowpage', getAllQuestions);
+
 export default router;

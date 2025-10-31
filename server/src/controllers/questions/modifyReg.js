@@ -13,9 +13,13 @@ const __dirname = path.dirname(__filename);
  * @param {import('express').Response} res 
  */
 export const modifyReg = async (req, res) => {
-    const { id, title, subject, answer, description, nowpage,qType,qScore} = req.body;
-    
-
+    const { id, title, subject, qAnswer, description, nowpage,qType,qScore} = req.body;
+    let answer = qAnswer;
+    if (qType === "array") {
+        const { answer1, answer2, answer3 } = req.body;
+        answer = qAnswer + answer1 + answer2 + answer3;
+    }
+    console.log("모디파이",req.body)
     try {
         // 기존 qname 가져오기
         const [[oldData]] = await pool.query(`SELECT qname FROM exam_q WHERE id = ?`, [id]);
@@ -34,26 +38,41 @@ export const modifyReg = async (req, res) => {
         // 새 qname 및 DB 업데이트
         const qname = subject + id;
         await pool.query(
-            `UPDATE exam_q SET title = ?, subject = ?,qType = ? ,answer = ?,qScore ,qname = ? WHERE id = ?`,
+            `UPDATE exam_q SET title = ?, subject = ?,qType = ? ,answer = ?,qScore = ? ,qname = ? WHERE id = ?`,
             [title, subject,qType ,answer, qScore, qname, id]
         );
 
-        let option1,option2,option3,option4
-        if (qType=="multiple"){
-            ({option1,option2,option3,option4} = req.body);
-            // 새 JSON 파일 생성
-            const questionData = { id, title, subject,qType, answer, description,qScore, qname,option1,option2,option3,option4 };
-            await createJson(questionData);
+        let option1, option2, option3, option4;
+        let questionData;
+
+        if (qType === "multiple") {
+            const { m_option1, m_option2, m_option3, m_option4 } = req.body;
+            option1 = m_option1;
+            option2 = m_option2;
+            option3 = m_option3;
+            option4 = m_option4;
+
+            questionData = { id, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
         }
-        else{
-            // 새 JSON 파일 생성
-            const questionData = { id, title, subject,qType, answer, description,qScore, qname };
-            await createJson(questionData);
+        else if (qType === "array") {
+            const { a_option1, a_option2, a_option3, a_option4 } = req.body;
+            option1 = a_option1;
+            option2 = a_option2;
+            option3 = a_option3;
+            option4 = a_option4;
+
+            questionData = { id, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
         }
+        else {
+            questionData = { id, title, subject, qType, answer, description, qScore, qname };
+        }
+
+        await createJson(questionData);
         
 
         console.log(' 문제갱신 성공:', id);
-        res.json({ chk: true, qname, nowpage });
+        res.redirect(`/questions/detail/${qname}/${nowpage}`);
+        //res.json({ chk: true, qname, nowpage });
     } catch (err) {
         console.log(' 문제갱신 실패:', err);
         res.status(500).send('DB 오류');

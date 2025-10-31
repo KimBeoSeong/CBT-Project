@@ -51,32 +51,50 @@
             <!-- 객관식용 입력란 -->
             <tr class="multipleRow" style="display:none;">
                 <td>1번 보기</td>
-                <td><input type="text" name="option1"></td>
+                <td><input type="text" name="m_option1"></td>
             </tr>
             <tr class="multipleRow" style="display:none;">
                 <td>2번 보기</td>
-                <td><input type="text" name="option2"></td>
+                <td><input type="text" name="m_option2"></td>
             </tr>
             <tr class="multipleRow" style="display:none;">
                 <td>3번 보기</td>
-                <td><input type="text" name="option3"></td>
+                <td><input type="text" name="m_option3"></td>
             </tr>
             <tr class="multipleRow" style="display:none;">
                 <td>4번 보기</td>
-                <td><input type="text" name="option4"></td>
+                <td><input type="text" name="m_option4"></td>
             </tr>
             
             
 
             <!-- 배열형 입력란 -->
+
             <tr class="arrayRow" style="display:none;">
-                <td>배열형 구성</td>
-                
-                <td><input type="text" name="array"></td>
+                <td>1번 보기</td>
+                <td><input type="text" name="a_option1"></td>
             </tr>
+            <tr class="arrayRow" style="display:none;">
+                <td>2번 보기</td>
+                <td><input type="text" name="a_option2"></td>
+            </tr>
+            <tr class="arrayRow" style="display:none;">
+                <td>3번 보기</td>
+                <td><input type="text" name="a_option3"></td>
+            </tr>
+            <tr class="arrayRow" style="display:none;">
+                <td>4번 보기</td>
+                <td><input type="text" name="a_option4"></td>
+            </tr>
+
             <tr>
                 <td>정답</td>
-                <td><input type="text" name="answer"></td>
+                <td><input type="text" name="qAnswer"></td>
+                <td class="arrayRow" style="display:none;"><input type="text" name="answer1"></td>
+                <td class="arrayRow" style="display:none;"><input type="text" name="answer2"></td>
+                <td class="arrayRow" style="display:none;"><input type="text" name="answer3"></td>
+
+
             </tr>
             <tr>
                 <td>배점</td>
@@ -94,27 +112,36 @@
     </form>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-        const qTypeSelect = document.getElementById("qType");
+            const qTypeSelect = document.getElementById("qType");
 
-        function updateRows() {
-            const qType = qTypeSelect.value;
+            function updateRows() {
+                const qType = qTypeSelect.value;
 
-            // 모든 유형 행 숨기기
-            document.querySelectorAll(".multipleRow, .arrayRow").forEach(el => el.style.display = "none");
+                // 일단 전부 숨기고 비활성화
+                document.querySelectorAll(".multipleRow, .arrayRow").forEach(row => {
+                    row.style.display = "none";
+                    row.querySelectorAll("input").forEach(el => el.disabled = true);
+                });
 
-            // 선택된 유형만 표시
-            if (qType === "multiple") {
-            document.querySelectorAll(".multipleRow").forEach(el => el.style.display = "");
-            } else if (qType === "array") {
-            document.querySelectorAll(".arrayRow").forEach(el => el.style.display = "");
+                // 선택된 유형만 표시 및 활성화
+                if (qType === "multiple") {
+                    document.querySelectorAll(".multipleRow").forEach(row => {
+                        row.style.display = "";
+                        row.querySelectorAll("input").forEach(el => el.disabled = false);
+                    });
+                } else if (qType === "array") {
+                    document.querySelectorAll(".arrayRow").forEach(row => {
+                        row.style.display = "";
+                        row.querySelectorAll("input").forEach(el => el.disabled = false);
+                    });
+                }
             }
-        }
 
-        // 페이지 로드 시 초기화 (수정 페이지에서 미리 선택된 값 있을 수 있음)
-        updateRows();
+            // qType이 변경될 때마다 실행
+            qTypeSelect.addEventListener("change", updateRows);
 
-        // 선택 변경 시 업데이트
-        qTypeSelect.addEventListener("change", updateRows);
+            // 페이지가 처음 로드될 때 초기 상태 설정
+            updateRows();
         });
     </script>
 </body>

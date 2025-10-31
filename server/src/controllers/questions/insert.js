@@ -8,7 +8,12 @@ import { createJson } from '../../utils/index.js';
  */
 export const insertQuestion = async (req, res) => {
     console.log(req.body)
-    const { title, subject,qType ,answer,qScore, description } = req.body;
+    const { title, subject,qType ,qAnswer,qScore, description } = req.body;
+    let answer = qAnswer;
+    if (qType === "array") {
+        const { answer1, answer2, answer3 } = req.body;
+        answer = qAnswer + answer1 + answer2 + answer3;
+    }
     
     if (!title) return res.send('제목을 입력하세요.');
 
@@ -26,18 +31,32 @@ export const insertQuestion = async (req, res) => {
 
         
 
-        let option1,option2,option3,option4
-        if (qType=="multiple"){
-            ({option1,option2,option3,option4} = req.body);
-            // 새 JSON 파일 생성
-            const questionData = { id: insertId, title, subject,qType, answer, description,qScore, qname,option1,option2,option3,option4 };
-            await createJson(questionData);
+        let option1, option2, option3, option4;
+        let questionData;
+
+        if (qType === "multiple") {
+            const { m_option1, m_option2, m_option3, m_option4 } = req.body;
+            option1 = m_option1;
+            option2 = m_option2;
+            option3 = m_option3;
+            option4 = m_option4;
+
+            questionData = { id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
         }
-        else{
-            // 새 JSON 파일 생성
-            const questionData = {id: insertId, title, subject,qType, answer, description,qScore, qname };
-            await createJson(questionData);
+        else if (qType === "array") {
+            const { a_option1, a_option2, a_option3, a_option4 } = req.body;
+            option1 = a_option1;
+            option2 = a_option2;
+            option3 = a_option3;
+            option4 = a_option4;
+
+            questionData = { id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
         }
+        else {
+            questionData = { id:insertId, title, subject, qType, answer, description, qScore, qname };
+        }
+
+        await createJson(questionData);
 
         console.log(' 문제등록 성공:', insertId);
         res.redirect('/questions/');
