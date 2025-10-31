@@ -21,7 +21,7 @@ export const examList = [
     "apply_end_date": "2025-03-07T18:00:00",
     "exam_start_time": "2025-03-22T09:30:00",
     "exam_end_time": "2025-03-22T11:00:00",
-    "status": "published"
+    "status": "신청하기"
   },
   {
     "exam_id": 3,
