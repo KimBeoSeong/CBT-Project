@@ -7,19 +7,29 @@
     <title>examineeLogin</title>
 </head>
 <script>
-    if (document.getElementById("ExamineeNumber").value === "1234") {
-        function goToNextPage() {
+     function goToNextPage() {
+            // 다음 페이지로 이동
             window.location.href = "/pages/examTerms";
         }
-    } else {
-        alert("응시번호를 다시 확인해주세요.");
-    }
+
+        window.onload = () => {
+            document.getElementById("compareCheck").onclick = (e) => {
+                e.preventDefault();
+                const inputNumber = document.getElementById("ExamineeNumber").value.trim();
+
+                if (inputNumber === "1234") {
+                    goToNextPage();
+                } else {
+                    alert("응시번호를 다시 확인해주세요.");
+                }
+            };
+        };
 </script>
 
 <body>
     <h1>examineeLogin</h1>
     <input type="text" id="ExamineeNumber" name="ExamineeNumber" placeholder="ExamineeNumber"><br>
-    <button type="submit" id="compareCheck" name="compareCheck" onclick="goToNextPage()">시험시작</button>
+    <button type="submit" id="compareCheck" name="compareCheck">시험시작</button>
     <!-- compare examineeDB with examineeNumber true? nextpage-->
 
 
