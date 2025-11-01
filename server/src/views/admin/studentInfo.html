@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>수험생 정보</title>
+  <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f4f4f4;
+    }
+  </style>
+</head>
+
+<body>
+  <section class="content-container">
+    <aside class="aside-bar" id="aside-bar">
+      <nav>
+        <ul class="nav-list">
+          <li><a href="/admin/studentInfo"><button>수험생 정보</button></a></li>
+          <li><a href="/admin/examseach"><button>문제 조회</button></a></li>
+          <li><a href="/admin/moniterling"><button>모니터링</button></a></li>
+          <li><a href="/admin/examlist"><button>시험 목록</button></a></li>
+          <li><button id="logout-btn">로그아웃</button></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <h1>수험생 정보</h1>
+      <!-- 수험생 목록 테이블 -->
+      <table id="students-table">
+        <thead>
+          <tr>
+            <th>번호</th>
+            <th>아이디</th>
+            <th>이름</th>
+            <th>이메일</th>
+            <th>역할</th>
+            <th>상태</th>
+            <th>등록일</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- JavaScript로 동적 삽입 -->
+        </tbody>
+      </table>
+    </main>
+  </section>
+
+  <script src="/public/js/auth/admin-logout.js"></script>
+  <script>
+    (async () => {
+      try {
+        const response = await fetch('/admin/get-students');
+        const { data } = await response.json(); // data: Array(수험생 객체)
+        console.log('수험생 목록', data);
+
+        const tbody = document.querySelector('#students-table tbody');
+        tbody.innerHTML = data.map((student, index) => `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${student.id}</td>
+            <td>${student.username}</td>
+            <td>${student.email}</td>
+            <td>${student.role}</td>
+            <td>${student.status}</td>
+            <td>${new Date(student.created_at).toLocaleString()}</td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        console.error('수험생 데이터 로드 실패', err);
+      }
+    })();
+  </script>
+</body>
+
+</html>

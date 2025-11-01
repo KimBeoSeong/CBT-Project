@@ -26,4 +26,8 @@ router.post('/user-login', userLoginController);
 
 router.get('/session', userSessionController);
 
+router.get('/auth', (req, res) => {
+  res.json({ message: 'Auth route is working' });
+});
+
 export default router;

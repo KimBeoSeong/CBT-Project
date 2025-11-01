@@ -1,6 +1,7 @@
 import { Router } from "express";
 
 import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
+import { pool } from "../../libs/mysql.js";
 
 /**
  * 해당 라우터는 `/admin/*`로 접속
@@ -23,9 +24,52 @@ router.get('/dashboard', (req, res) => {
   res.render('admin/admin-dashboard');
 });
 
+//수험생 정보
+router.get('/studentInfo', (req, res) => {
+  res.render('admin/studentInfo');
+});
+
+router.get('/get-students', async (req, res) => {
+  console.log('요청 잘 받음');
+  const [response] = await pool.query('select * from examinee_user');
+
+  const result = response.map(({ password_hash, ...rest }) => rest)
+
+  res.json({
+    data: result,
+  });
+});
+
+//문제 조회
+router.get('/examseach', (req, res) => {
+  res.render('admin/examseach');
+});
+
+//모니터링
+router.get('/moniterling', (req, res) => {
+  res.render('admin/moniterling');
+});
+
+//관리자 시험목록
+router.get('/examlist', (req, res) => {
+  res.render('admin/admin-examlist');
+});
+
 // TODO: dashboard 하위 라우트 추가
 router.get('/question', (req, res) => {
   res.render('list');
 });
+
+router.delete('/logout', (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      console.error("세션 삭제 중 오류 발생:", err);
+      return res.status(500).json({ message: "로그아웃 실패" });
+    }
+
+    return res.status(200).json({ message: "로그아웃 성공" });
+  });
+});
+
 
 export default router;
