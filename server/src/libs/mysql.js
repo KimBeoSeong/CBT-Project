@@ -2,6 +2,13 @@
  * Node modules
  */
 import { createPool } from "mysql2/promise";
+import { Connector } from "@google-cloud/cloud-sql-connector";
+
+const connector = new Connector();
+const clientOpts = await connector.getOptions({
+  instanceConnectionName: 'dct-project-1723292845802:asia-northeast3:cbt-proejct-sql',
+  ipType: 'PUBLIC',
+});
 
 /**
  * Custom modules
@@ -18,14 +25,17 @@ const dbConfig = {
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
+  ...clientOpts,
 };
+
+const { password, ...poolOptions } = dbConfig;
 
 export const pool = createPool(dbConfig);
 
 export const connectToDatabase = async () => {
   try {
     const connection = await pool.getConnection();
-    logger.info("Database has been connected successfully:", dbConfig);
+    logger.info("Database has been connected successfully:", poolOptions);
     connection.release();
   } catch (err) {
     if (err instanceof Error) throw err;
