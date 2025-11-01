@@ -8,7 +8,7 @@ import path from "path";
 /**
  * Custom modules
  */
-import { getAllQuestions } from "#controllers/questions/list.js";
+import { getAllQuestions, searchQuestions } from "#controllers/questions/list.js";
 import { insertQuestion } from "#controllers/questions/insert.js";
 import { readJsonFile } from '../../utils/index.js';
 import { deleteQuestion } from "#controllers/questions/delete.js";
@@ -45,10 +45,16 @@ router.get('/modifyForm/:qname/:nowpage', modifyForm);
 //  문제 수정
 router.post('/modifyReg/:nowpage', modifyReg);
 
-// 문제 목록 보기
+// 문제 검색
+router.get('/searchQuestions', searchQuestions);
+
+
+// 문제 목록 보기 제일 밑에 두기
 router.get('/', getAllQuestions);
 
 // 문제 목록 보기
 router.get('/:nowpage', getAllQuestions);
+
+
 
 export default router;
