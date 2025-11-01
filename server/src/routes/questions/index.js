@@ -10,10 +10,11 @@ import path from "path";
  */
 import { getAllQuestions, searchQuestions } from "#controllers/questions/list.js";
 import { insertQuestion } from "#controllers/questions/insert.js";
-import { readJsonFile } from '../../utils/index.js';
+import { examQuestionsLoad, readJsonFile } from '../../utils/index.js';
 import { deleteQuestion } from "#controllers/questions/delete.js";
 import { modifyForm } from "#controllers/questions/modifyform.js";
 import { modifyReg } from "#controllers/questions/modifyReg.js";
+
 
 const router = Router();
 
@@ -48,6 +49,8 @@ router.post('/modifyReg/:nowpage', modifyReg);
 // 문제 검색
 router.get('/searchQuestions', searchQuestions);
 
+//문제 출력
+router.get('/examQuestionsLoad/:id',examQuestionsLoad)
 
 // 문제 목록 보기 제일 밑에 두기
 router.get('/', getAllQuestions);

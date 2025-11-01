@@ -1,6 +1,7 @@
 import fs from 'fs/promises';
 import { fileURLToPath } from "url";
 import path from "path";
+import { pool } from '../libs/mysql.js';
 
 // __dirname 수동 설정 (ESM 환경용)
 const __filename = fileURLToPath(import.meta.url);
@@ -29,5 +30,35 @@ export async function createJson(QQ) {
         console.log(' JSON 파일 생성 성공:', path.basename(filePath));
     } catch (err) {
         console.log(' JSON 파일 생성 실패:', err.message);
+    }
+}
+
+//  문제 출력 함수
+export async function examQuestionsLoad(req, res) {
+    try {
+        const id = req.params.id;
+        //시험지 table에서 문제 번호를 받고 그 문제 번호에 할당된 문제은행 id를 db에 넣어 qname 조회하기
+
+        let qid = id;
+        
+        // DB에서 qname 조회
+        const [rows] = await pool.query('select qname from exam_q where id = ?', [qid]);
+        if (rows.length === 0) {
+            return res.status(404).send('해당 문제를 찾을 수 없습니다.');
+        }
+
+        const qname = rows[0].qname;
+
+        // JSON 파일 읽기
+        const data = await readJsonFile(qname);
+
+        //렌더링
+        const { title, qType, qScore, description } = data;
+        const pd = { title, qType, qScore, description };
+
+        res.render('questions/exam_question_view.html', { pd });
+    } catch (err) {
+        console.log('examQuestionsLoad 오류:', err.message);
+        res.status(500).send('문제를 불러오는 중 오류 발생');
     }
 }

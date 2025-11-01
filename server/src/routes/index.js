@@ -29,3 +29,4 @@ router.post('/examRegister', (req, res) => {
   console.log(req.body);
   res.json({ message: '요청을 받았음' });
 });
+
