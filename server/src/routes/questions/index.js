@@ -8,7 +8,7 @@ import path from "path";
 /**
  * Custom modules
  */
-import { getAllQuestions } from "#controllers/questions/list.js";
+import { getAllQuestions } from "../../controllers/questions/list.js";
 import { insertQuestion } from "#controllers/questions/insert.js";
 import { readJsonFile } from '../../utils/index.js';
 import { deleteQuestion } from "#controllers/questions/delete.js";

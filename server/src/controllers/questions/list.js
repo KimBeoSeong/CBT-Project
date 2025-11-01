@@ -18,6 +18,7 @@ export const getAllQuestions = async (req, res) => {
       [start, limit]
     );
     
+    /** @type {[[{ tot: number }]]} */
     const [[{ tot }]] = await pool.query(`SELECT COUNT(*) AS tot FROM exam_q`);
 
     const totalPage = Math.ceil(tot / limit);

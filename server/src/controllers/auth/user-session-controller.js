@@ -7,7 +7,7 @@ export const userSessionController = (req, res) => {
   const user = req.session.user;
 
   return res.json({
-    isLoggedIn: user && user.role === "student" ? true : false,
-    user: user && user.role === "student" ? user : undefined
+    isLoggedIn: user && user.role === "member" ? true : false,
+    user: user && user.role === "member" ? user : undefined
   });
 };

@@ -7,14 +7,13 @@ import { Server } from "socket.io";
 import cookieParser from "cookie-parser";
 import nunjucks from 'nunjucks';
 import path from "node:path";
-import session from "express-session";
 
 /**
  * Custom modules
  */
 import { config } from "./config/index.js";
 import { router } from "./routes/index.js";
-import { connectToDatabase, pool } from "./libs/mysql.js";
+import { connectToDatabase } from "./libs/mysql.js";
 import { logger } from "./libs/winston.js";
 import { fileURLToPath } from "node:url";
 import { connectRedis } from "./libs/redis.js";
@@ -36,12 +35,12 @@ nunjucks.configure(path.join(__dirname, 'views'), {
   autoescape: true,
 });
 
+const server = createServer(app);
+export const io = new Server(server);
+
 app.use('/public', express.static(path.join(__dirname, 'public')));
 
 app.use(express.urlencoded({ extended: true }));
-
-const server = createServer(app);
-export const io = new Server(server);
 
 app.use(sessionMiddleware);
 

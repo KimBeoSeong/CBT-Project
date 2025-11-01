@@ -18,6 +18,19 @@ export const registerController = async (req, res) => {
       });
     }
 
+    /** @type {[ExamineeUser[]]} */
+    const [rows] = await pool.query(
+      `select id, email from examninee_user where id = ? or email = ?`,
+      [id]
+    );
+
+    if (rows.length > 0) {
+      return res.status(401).json({
+        success: false,
+        message: '중복되는 이메일이나 아이디가 있습니다.'
+      });
+    }
+
     const hashedPassword = await bcrypt.hash(password, 12);
 
     await pool.query(
