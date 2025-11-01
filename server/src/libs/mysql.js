@@ -4,17 +4,17 @@
 import { createPool } from "mysql2/promise";
 import { Connector } from "@google-cloud/cloud-sql-connector";
 
-const connector = new Connector();
-const clientOpts = await connector.getOptions({
-  instanceConnectionName: config.INSTANCE_CONNECTION_NAME,
-  ipType: 'PUBLIC',
-});
-
 /**
  * Custom modules
  */
 import { config } from "../config/index.js";
 import { logger } from "./winston.js";
+
+const connector = new Connector();
+const clientOpts = await connector.getOptions({
+  instanceConnectionName: config.INSTANCE_CONNECTION_NAME,
+  ipType: 'PUBLIC',
+});
 
 const dbConfig = {
   host: config.DB_HOST,

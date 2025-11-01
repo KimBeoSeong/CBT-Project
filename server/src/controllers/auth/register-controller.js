@@ -21,10 +21,12 @@ export const registerController = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 12);
 
     await pool.query(
-      `insert into users (id, password_hash, email, username) 
+      `insert into examinee_user (id, password_hash, email, username) 
       values (?, ?, ?, ?)`,
       [id, hashedPassword, email, username],
     );
+
+    req.session.email = '';
 
     res.status(200).json({ success: true, message: '회원 등록 성공함' });
   } catch (err) {

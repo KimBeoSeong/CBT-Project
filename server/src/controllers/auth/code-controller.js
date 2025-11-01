@@ -25,7 +25,8 @@ export const codeController = async (req, res) => {
 
     await redis.del(`email:${email}`);
 
-    req.email = email;
+    req.session.email = email;
+    console.log(req.email);
 
     res.status(200).json({ success: true, message: '인증 완료 🎉' });
   } catch (err) {

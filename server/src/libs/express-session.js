@@ -44,3 +44,13 @@ export const setAdminSession = async (req) => {
 export const setUserSession = (req) => {
   req.session.cookie.maxAge = 1000 * 60 * 60;
 };
+
+/** @param {import('express').Request} req */
+export const distroySession = async (req) => {
+  await new Promise((resolve, reject) => {
+    req.session.destroy((err) => {
+      if (err) reject(err);
+      else resolve();
+    })
+  });
+}
