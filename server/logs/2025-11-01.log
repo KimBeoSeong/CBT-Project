@@ -1,0 +1,11 @@
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"123456","port":3306,"queueLimit":0,"timestamp":"2025-11-01T10:28:43.669Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-11-01T10:28:43.678Z"}
+{"level":"info","message":"✅ Redis connected successfully!","timestamp":"2025-11-01T10:28:43.730Z"}
+{"level":"info","message":"Server shutdown","timestamp":"2025-11-01T10:31:27.396Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","password":"123456","port":3306,"queueLimit":0,"timestamp":"2025-11-01T10:41:40.016Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-11-01T10:41:40.021Z"}
+{"level":"info","message":"✅ Redis connected successfully!","timestamp":"2025-11-01T10:41:40.261Z"}
+{"level":"info","message":"Server shutdown","timestamp":"2025-11-01T10:41:49.075Z"}
+{"level":"error","message":"Server error: Error: Access denied for user 'cbt-member'@'59.22.143.83' (using password: YES)","timestamp":"2025-11-01T10:42:03.879Z"}
+{"level":"info","message":"Server shutdown","timestamp":"2025-11-01T10:42:39.300Z"}
+{"level":"error","message":"Server error: Error: Access denied for user 'cbt-member'@'59.22.143.83' (using password: YES)","timestamp":"2025-11-01T10:42:46.989Z"}

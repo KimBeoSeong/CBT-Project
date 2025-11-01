@@ -37,6 +37,18 @@
 
         template += data
           .map(({ exam_id, exam_type, exam_name, exam_code, apply_start_date, apply_end_date, exam_start_time, exam_end_time, status}) => {
+            switch (status) {
+              case 'closed':
+                status = '접수마감'
+                break;
+              case 'published':
+                status = '신청하기'
+                break;
+            
+              default:
+                status = '접수전'
+                break;
+            }
             return `<tr>
                 <td>${exam_id}</td>
                 <td>${exam_type}</td>
@@ -56,7 +68,7 @@
 
         // 신청하기 버튼누르면 신청 페이지로 이동
         applyBtns.forEach((btn) => {
-          if (btn.value == "draft")
+          if (btn.value == "신청하기")
             btn.addEventListener("click", () => {
               location.href = `/pages/examList/examApply?examNo=${btn.name}`;
             });
