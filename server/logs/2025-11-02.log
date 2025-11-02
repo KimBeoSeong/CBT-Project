@@ -137,3 +137,7 @@
 {"connectionLimit":10,"database":"cbt_db","host":"34.64.239.254","level":"info","message":"Database has been connected successfully:","port":3306,"queueLimit":0,"timestamp":"2025-11-02T04:48:43.106Z","user":"cbt-member","waitForConnections":true}
 {"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-11-02T04:48:43.112Z"}
 {"level":"info","message":"Server shutdown","timestamp":"2025-11-02T04:51:40.894Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"34.64.239.254","level":"info","message":"Database has been connected successfully:","port":3306,"queueLimit":0,"timestamp":"2025-11-02T08:21:34.507Z","user":"cbt-member","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-11-02T08:21:34.512Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"34.64.239.254","level":"info","message":"Database has been connected successfully:","port":3306,"queueLimit":0,"timestamp":"2025-11-02T08:22:58.543Z","user":"cbt-member","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-11-02T08:22:58.548Z"}

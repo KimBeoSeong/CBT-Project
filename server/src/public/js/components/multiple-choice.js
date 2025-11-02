@@ -1,7 +1,3 @@
-/**
- * @typedef {Pick<QuestionBank, 'question_type'>} QuestionType
- */
-
 import { html } from "../utils/index.js";
 
 /**
@@ -32,18 +28,3 @@ export const MultipleChoiceUI = (question) => html`
     </ul>
   </div>
 `;
-
-const mappingQuesionUI = {
-  multiple_choice: MultipleChoiceUI,
-  short_answer: ShortAnswerUI,
-  arrangement: ArrangementUI,
-};
-
-/**
- * 문제 유형에 따라 적절한 UI를 매핑하는 함수
- * @param {QuestionBank} question
- * @returns {string}
- */
-export const renderQuestionUI = (question) => {
-  return mappingQuesionUI[question.question_type](question);
-};
