@@ -10,6 +10,7 @@ export const loadQuestions = (req, res) => {
   const examId = Number(req.params.examId);
 
   const examSession = examList.find((session) => session.exam_id === examId);
+
   if (!examSession) {
     return res.json({ success: false, message: "일치하는 시험이 없음" });
   }

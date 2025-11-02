@@ -8,6 +8,7 @@ import { userSessionController } from "../../controllers/auth/user-session-contr
 import { userLoginController } from "../../controllers/auth/user-login-controller.js";
 import { registerController } from "../../controllers/auth/register-controller.js";
 import { responseEmail } from "../../controllers/auth/response-email.js";
+import { checkLoginId } from "../../controllers/auth/check-login-id.js";
 
 /**
  * 해당 라우터는 `/auth/*`로 접속
@@ -24,6 +25,8 @@ router.post('/register', registerController)
 router.post('/admin-login', adminLoginController);
 
 router.post('/user-login', userLoginController);
+
+router.post('/check-id', checkLoginId);
 
 router.get('/session', userSessionController);
 

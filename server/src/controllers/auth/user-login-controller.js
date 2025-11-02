@@ -12,7 +12,6 @@ export const userLoginController = async (req, res) => {
   try {
     const { id, password } = req.body;
 
-    // ✅ 1. 입력값 검증
     if (!id || !password) {
       return res.status(400).json({
         success: false,
@@ -20,10 +19,9 @@ export const userLoginController = async (req, res) => {
       });
     }
 
-    // ✅ 2. 회원 조회
     /** @type {[ExamineeUser[]]} */
     const [rows] = await pool.query(
-      "SELECT id, password_hash, role, email, username FROM examinee_user WHERE id = ?",
+      "SELECT user_id, id, password_hash, role, email FROM examinee_user WHERE id = ?",
       [id]
     );
 
@@ -33,7 +31,7 @@ export const userLoginController = async (req, res) => {
         .json({ success: false, message: "일치하는 정보가 없습니다." });
     }
 
-    const { password_hash, role, email, username } = rows[0];
+    const { user_id, password_hash, role, email} = rows[0];
 
     const isMatch = await bcrypt.compare(password, password_hash);
     if (!isMatch) {
@@ -43,10 +41,10 @@ export const userLoginController = async (req, res) => {
     }
 
     req.session.user = {
+      userId: user_id,
       id,
       role,
       email,
-      username,
       loginAt: new Date(),
     };
 

@@ -21,18 +21,17 @@ export const adminLoginController = async (req, res) => {
     });
   }
 
-  const { password_hash, role } = rows[0];
+  const { user_id, password_hash, role } = rows[0];
 
   const match = await bcrypt.compare(password, password_hash);
   if (!match) {
-    console.error('해시 비교 불가');
     return res.json({
       success: false,
       message: "아이디나 비밀번호가 일치하지 않습니다.",
     });
   }
 
-  req.session.user = { id, role, loginAt: new Date() };
+  req.session.user = { userId: user_id, id, role, loginAt: new Date() };
   await setAdminSession(req);
 
   res.json({ success: true, message: "관리자 로그인 성공", id, role });
