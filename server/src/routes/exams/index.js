@@ -3,7 +3,7 @@ import { Router } from "express";
 // 컨트롤러
 import { getExamsController } from "../../controllers/exams/get-exams-controller.js";
 import { examListController } from "../../controllers/exams/exam-list-controller.js"
-import { examApplyController } from "../../controllers/exams/exam-apply-controller.js";
+import { getExamDetail } from "../../controllers/exams/get-exam-detail.js";
 import { examCheckController } from "../../controllers/exams/exam-check-controller.js";
 
 /**
@@ -15,7 +15,7 @@ router.get('/', getExamsController);
 
 router.post('/examList', examListController);
 
-router.get('/examApply', examApplyController);
+router.get('/examApply', getExamDetail);
 
 router.post('/examCheck', examCheckController);
 

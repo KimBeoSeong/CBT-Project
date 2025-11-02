@@ -26,6 +26,8 @@ router.get("/admin/login", (req, res) => res.render("auth/admin-login"));
 
 router.get("/auth", (req, res) => res.render("auth/email"));
 
+router.get('/agreement', (req, res) => res.render('auth/agreementPage'));
+
 /**
  * 시험 관련 페이지
  */

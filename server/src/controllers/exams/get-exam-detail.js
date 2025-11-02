@@ -1,7 +1,12 @@
 import { formatDate } from "date-fns";
 import { pool } from "../../libs/mysql.js";
 
-export const examApplyController = async (req, res) => {
+/**
+ * 시험 목록을 가져오는 
+ * @param {*} req 
+ * @param {*} res 
+ */
+export const getExamDetail = async (req, res) => {
   const [row] = await pool.query("select * from exam where id = 1");
   console.log(row);
 

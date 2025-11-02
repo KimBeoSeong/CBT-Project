@@ -28,4 +28,9 @@ router.get('/dashboard/exam/register', (req, res) => {
   res.render('admin/exam-register');
 });
 
+// TODO: dashboard 하위 라우트 추가
+router.get('/examlist', (req, res) => {
+  res.render('admin/admin-examlist');
+});
+
 export default router;
