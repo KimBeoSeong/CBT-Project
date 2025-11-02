@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>시험목록</title>
     <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
-</head>
-<body>
+  </head>
+  <body>
     <section class="content-container">
-        {%include "admin/admin-aside.html"%}
-    <main>
+      {%include "admin/admin-aside.html"%}
+      <main>
         <h1>시험목록</h1>
-        <p> 시험목록 나열하기</p>
+        <p>시험목록 나열하기</p>
         <div id="data-result"></div>
       </main>
     </section>
-   <script>
-    (async () => {
+    <script>
+      (async () => {
         const response = await fetch("/exams/examList", {
           method: "POST",
         }).then((res) => res.json());
@@ -52,7 +52,5 @@
         });
       })();
     </script>
-
-
-</body>
+  </body>
 </html>

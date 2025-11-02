@@ -43,8 +43,15 @@ router.get("/examList/examApply/examCheck", (req, res) => {
 /**
  * 응시 관련 페이지
  */
+
+router.get('/examinee/login', (req,res)=> res.render('test/examineeLogin'));
+
 router.get('/examTerms', (req, res) => res.render('test/examTerms'));
 
 router.get('/test/page', (req, res) => res.render('test/test-page'));
+
+router.get('/examAwait', (req,res)=> res.render('test/examAwait'));
+
+router.get('/examinee/answerSheet', (req,res)=> res.render('test/examineeAnswerSheet'));
 
 export default router;
