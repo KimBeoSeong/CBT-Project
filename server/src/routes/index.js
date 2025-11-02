@@ -32,10 +32,28 @@ router.use('/questions', questionsRouter);
 
 router.use('/test', testRouter);
 
-router.stack.forEach((layer) => {
-  if (layer.route?.path) {
-    console.log(`✅ Registered: /pages${layer.route.path}`);
+router.post('/examRegister', (req, res) => {
+  // console.log(req.body);
+  const registeredExams = [];
+  const { enterExam, examStartDate, examEndDate, registerDate } = req.body;
+
+  //examConfigView에서 받은 값 여기서 처리.
+  // enterExam : "정보처리기능사"
+  // examEndDate : "2025-10-31T14:38"
+  // examStartDate : "2025-10-29T14:38"
+  // registerDate : "2025-10-02"
+
+  const isDuplicate = registeredExams.some(
+    exam =>
+      exam.enterExam === enterExam && exam.registerDate === registerDate
+  );
+
+  if (isDuplicate) {
+    return res.status(400).json({ message: '이미 등록된 시험입니다.' });
   }
+
+  registeredExams.push({ enterExam, registerDate, examStartDate, examEndDate });
+  console.log('등록 완료:', registeredExams);
+
+  res.json({ message: '등록이 완료되었습니다.' });
 });
-
-

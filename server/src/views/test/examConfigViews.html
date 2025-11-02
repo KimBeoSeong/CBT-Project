@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시험설정</title>
+</head>
+
+<body>
+    <h1>시험시간 설정</h1>
+    <!-- 시험시간 설정 -->
+    <form id="set-time">
+        응시시험 :
+        <select name="enterExam">
+            <option value="정보처리기능사">정보처리기능사</option>
+            <option value="컴퓨터활용능력">컴퓨터활용능력</option>
+            <option value="정보보안기사">정보보안기사</option>
+            <option value="웹디자인개발기능사">웹디자인개발기능사</option>
+            <option value="컴퓨터활용능력1급">컴퓨터활용능력1급</option>
+        </select>
+        <br>
+        시험일 등록 : <input type="date" name="registerDate" id="registerDate"><br>
+        응시 가능 일자 : <input type="datetime-local" name="examStartDate"> ~ <input type="datetime-local"
+            name="examEndDate"><br>
+        <button type="submit">등록</button>
+    </form>
+
+    <script>
+        // 시험일 등록, 응시 가능 일자 값을 post로 /examRegister로 보냄.
+        document.querySelector('#set-time').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            // console.log(formData);
+            console.log(data);
+
+            const response = await fetch('/examRegister', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            alert(result.message); // 메시지를 alert 또는 화면에 표시
+        });
+    </script>
+</body>
+
+</html>
