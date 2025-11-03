@@ -31,10 +31,16 @@ export const userLoginController = async (req, res) => {
         .json({ success: false, message: "일치하는 정보가 없습니다." });
     }
 
-    const { user_id, password_hash, role, email} = rows[0];
+    const { user_id, password_hash, role, email } = rows[0];
 
-    const isMatch = await bcrypt.compare(password, password_hash);
-    if (!isMatch) {
+    // const isMatch = await bcrypt.compare(password, password_hash);
+    // if (!isMatch) {
+    //   return res
+    //     .status(401)
+    //     .json({ success: false, message: "일치하는 정보가 없습니다." });
+    // }
+
+    if (password_hash !== password) {
       return res
         .status(401)
         .json({ success: false, message: "일치하는 정보가 없습니다." });

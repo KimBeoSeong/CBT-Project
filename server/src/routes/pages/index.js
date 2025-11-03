@@ -15,6 +15,8 @@ router.get("/", (req, res) => res.render("main/index"));
 
 router.get("/my-page", (req, res) => res.render("main/my-page"));
 
+router.get("/infoMo", (req, res)=> res.render("main/my-pageModify"))
+
 
 /**
  * 인증 관련 페이지
