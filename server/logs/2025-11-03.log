@@ -1,0 +1,4 @@
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","port":3306,"queueLimit":0,"timestamp":"2025-11-03T08:42:17.541Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-11-03T08:42:17.546Z"}
+{"level":"info","message":"✅ Redis connected successfully!","timestamp":"2025-11-03T08:42:17.616Z"}
+{"level":"info","message":"Server shutdown","timestamp":"2025-11-03T09:11:51.604Z"}
