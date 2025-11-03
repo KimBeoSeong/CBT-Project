@@ -196,3 +196,6 @@
 {"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","port":3306,"queueLimit":0,"timestamp":"2025-11-03T07:25:08.506Z","user":"root","waitForConnections":true}
 {"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-11-03T07:25:08.513Z"}
 {"level":"info","message":"✅ Redis connected successfully!","timestamp":"2025-11-03T07:25:08.745Z"}
+{"connectionLimit":10,"database":"cbt_db","host":"localhost","level":"info","message":"Database has been connected successfully:","port":3306,"queueLimit":0,"timestamp":"2025-11-03T07:47:20.353Z","user":"root","waitForConnections":true}
+{"level":"info","message":"Server listening: http://localhost:8080","timestamp":"2025-11-03T07:47:20.361Z"}
+{"level":"info","message":"✅ Redis connected successfully!","timestamp":"2025-11-03T07:47:20.596Z"}
