@@ -22,16 +22,26 @@ export const getExamsController = async (req, res) => {
       from exam_session`
     );
 
+
+    console.log(rows.map(e => [e.exam_name, e.apply_start_date, typeof e.apply_start_date]));
+
+
     const now = new Date();
 
-    // 접수 종료일이 아직 안 지난 시험만 필터링
-    const upcomingExams = rows
-      .filter((exam) => isAfter(parseISO(exam.apply_end_date), now))
-      .sort((a, b) =>
-        compareAsc(parseISO(a.apply_start_date), parseISO(b.apply_start_date))
-      );
+    // 앞으로 시작하는(예정된) 시험만 필터링: exam_start_time 기준
+    const limit = Number(req.query.limit) || null;
 
-    res.json({ success: true, data: upcomingExams });
+    const upcomingExams = rows
+      .filter((exam) => exam.apply_start_date && isAfter(exam.apply_start_date, now))
+      .sort((a, b) => compareAsc(a.apply_start_date, b.apply_start_date))
+      .slice(0, 5);
+
+    const limited = limit ? upcomingExams.slice(0, limit) : upcomingExams;
+
+    res.json({ success: true, data: limited });
+
+
+
   } catch (err) {
     logger.error("Get exams error", err);
 

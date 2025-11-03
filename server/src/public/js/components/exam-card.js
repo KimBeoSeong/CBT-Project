@@ -63,6 +63,24 @@ export const examCard = (data) => {
         <div><strong>신청 시작:</strong> ${formatDate(data.apply_start_date, 'yy.MM.dd')}</div>
         <div><strong>신청 마감:</strong> ${formatDate(data.apply_end_date, 'yy-MM-dd')}</div>
       </div>
+      
+          <div style="text-align: right; margin-top: 12px;">
+              <button
+                style="
+                  background-color: blue;
+                  color: white;
+                  border: none;
+                  border-radius: 6px;
+                  padding: 8px 16px;
+                  font-size: 14px;
+                  cursor: pointer;
+                "
+                onclick="location.href='/pages/examList'"
+              >
+                신청하기
+              </button>
+          </div>
     </div>
+
   `;
 };
