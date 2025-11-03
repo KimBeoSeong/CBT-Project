@@ -56,11 +56,7 @@ const dbConfig = {
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-<<<<<<< HEAD
   //...clientOpts,
-=======
-  // ...clientOpts,
->>>>>>> origin/feature/students
 };
 
 const { password, ...poolOptions } = dbConfig;
