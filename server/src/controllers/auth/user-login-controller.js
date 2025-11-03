@@ -12,7 +12,7 @@ export const userLoginController = async (req, res) => {
   try {
     const { id, password } = req.body;
 
-    const [rows] = await pool.query("select * from users where id = ?", [id]);
+    const [rows] = await pool.query("select * from examinee_user where id = ?", [id]);
 
     if (rows.length === 0) {
       return res

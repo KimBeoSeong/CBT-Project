@@ -3,7 +3,9 @@ import { pool } from "../../libs/mysql.js";
 import { examList } from "../../mocks/exam-list.js";
 
 export const examApplyController = async (req, res) => {
-  const [examInfo] = await pool.query(`select * from exam_session where exam_id = ${req.query.examNo}`);
+
+  
+  const [examInfo] = await pool.query(`select * from exam_session where exam_id = ?`, [req.query.examNo]);
 
   // datetime 형태 포맷
   examInfo[0].apply_start_date = formatDate(new Date(examInfo[0].apply_start_date), "yyyy-MM-dd HH:mm");

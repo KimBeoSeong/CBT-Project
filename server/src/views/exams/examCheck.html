@@ -5,8 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>신청정보 확인 페이지</title>
     <link rel="stylesheet" href="/public/css/exam_application.css">
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="stylesheet" href="/public/css/index.css" />
   </head>
   <body>
+    <header id="top-bar" class="top-bar"></header>
+    <script src="/public/js/components/header.js"></script>
     <h1>신청정보 확인 페이지</h1>
     <h2>수험자 정보</h2>
     <table border="" id="examinee-info">
@@ -81,7 +85,22 @@
         // 신청 완료 버튼
         let applyCompleteBtns = document.querySelector("#apply-complete-btn");
         applyCompleteBtns.addEventListener("click", () => {
-          location.href = `/pages/examList`;
+          if(confirm('정말로 시험을 신청하시겠습니까?')){
+            (async () =>{
+              const response = await fetch('/exams/applyComplete', {
+                method: "POST",
+                headers: {
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({examInfo: examInfo, examineeInfo: examineeInfo}),
+              }).then((res) => res.json());
+              console.log(response);
+              alert(`신청이 완료 되었습니다. 수험번호: ${response.candidateId}`);
+              location.href = '/pages/my-page';
+              
+
+            })();
+          }
         });
       })();
     </script>

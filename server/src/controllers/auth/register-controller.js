@@ -21,7 +21,7 @@ export const registerController = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 12);
 
     await pool.query(
-      `insert into users (id, password_hash, email, username) 
+      `insert into examinee_user (id, password_hash, email, username) 
       values (?, ?, ?, ?)`,
       [id, hashedPassword, email, username],
     );

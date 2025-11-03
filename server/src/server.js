@@ -22,6 +22,8 @@ import { sessionMiddleware } from "./libs/express-session.js";
 
 const app = express();
 
+app.use(express.json());
+
 app.set('trust proxy', true);
 
 app.set('view engine', 'html');
