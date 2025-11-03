@@ -7,128 +7,134 @@
     
 </head>
 <body>
-    <h1>수정폼</h1>
-    <form action="/questions/modifyReg/{{nowpage}}" name="frm" id="frm" method="post">
-        <input type="hidden" name = "qBank_id" value="{{md.qBank_id}}">
-        <input type="hidden" name = "nowpage" value="{{nowpage}}">
-        <table border="">
-            
-            <tr>
-                <td>제목</td>
-                <td>
-                    <input type="text" name="title" value='{{md.title}}'>
-                </td>
-            </tr>
-            <tr>
-                <td>과목</td>
-                <td>
-                    <select name="subject" required>
-                        <option value="">-- 선택하세요 --</option>
-                        <option value="subject1" {% if( md.subject == "subject1")%} selected {% endif %}>subject1</option>
-                        <option value="subject2" {% if( md.subject == "subject2")%} selected {% endif %}>subject2</option>
-                        <option value="subject3" {% if( md.subject == "subject3")%} selected {% endif %}>subject3</option>
-                        <option value="subject4" {% if( md.subject == "subject4")%} selected {% endif %}>subject4</option>
-                        <option value="subject5" {% if( md.subject == "subject5")%} selected {% endif %}>subject5</option>
-                    </select>
-                </td>
-            </tr>
-            <tr>
-                <td>문제 유형</td>
-                <td>
-                    {% if md.qType == "multiple" %}
-                        <span id="qTypeText">객관식</span>
-                    {% elif md.qType == "subjective" %}
-                        <span id="qTypeText">주관식</span>
-                    {% elif md.qType == "array" %}
-                        <span id="qTypeText">배열형</span>
-                    {% else %}
-                        <span id="qTypeText">미정</span>
-                    {% endif %}
+    <section class="content-container">
+        {%include "admin/admin-aside.html"%}
+        <main>
+        <h1>수정폼</h1>
+        <form action="/questions/modifyReg/{{nowpage}}" name="frm" id="frm" method="post">
+            <input type="hidden" name = "qBank_id" value="{{md.qBank_id}}">
+            <input type="hidden" name = "nowpage" value="{{nowpage}}">
+            <table border="">
+                
+                <tr>
+                    <td>제목</td>
+                    <td>
+                        <input type="text" name="title" value='{{md.title}}'>
+                    </td>
+                </tr>
+                <tr>
+                    <td>과목</td>
+                    <td>
+                        <select name="subject" required>
+                            <option value="">-- 선택하세요 --</option>
+                            <option value="subject1" {% if( md.subject == "subject1")%} selected {% endif %}>subject1</option>
+                            <option value="subject2" {% if( md.subject == "subject2")%} selected {% endif %}>subject2</option>
+                            <option value="subject3" {% if( md.subject == "subject3")%} selected {% endif %}>subject3</option>
+                            <option value="subject4" {% if( md.subject == "subject4")%} selected {% endif %}>subject4</option>
+                            <option value="subject5" {% if( md.subject == "subject5")%} selected {% endif %}>subject5</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>문제 유형</td>
+                    <td>
+                        {% if md.qType == "multiple" %}
+                            <span id="qTypeText">객관식</span>
+                        {% elif md.qType == "subjective" %}
+                            <span id="qTypeText">주관식</span>
+                        {% elif md.qType == "array" %}
+                            <span id="qTypeText">배열형</span>
+                        {% else %}
+                            <span id="qTypeText">미정</span>
+                        {% endif %}
+                        
+                        <!-- 폼으로 전송할 숨겨진 input -->
+                        <input type="hidden" name="qType" value="{{ md.qType }}">
+                    </td>
+                </tr>
+                <tr>
+                    <td>설명</td>
+                    <td>
+                        <textarea name="description">{{ data.description }}</textarea>
+                    </td>
+                </tr>
+                <!-- 객관식용 입력란 -->
+                <tr class="multipleRow" style="display:none;">
+                    <td>1번 보기</td>
+                    <td><input type="text" name="m_option1" value="{{data.option1}}"></td>
+                </tr>
+                <tr class="multipleRow" style="display:none;">
+                    <td>2번 보기</td>
+                    <td><input type="text" name="m_option2" value="{{data.option2}}"></td>
+                </tr>
+                <tr class="multipleRow" style="display:none;">
+                    <td>3번 보기</td>
+                    <td><input type="text" name="m_option3" value="{{data.option3}}"></td>
+                </tr>
+                <tr class="multipleRow" style="display:none;">
+                    <td>4번 보기</td>
+                    <td><input type="text" name="m_option4" value="{{data.option4}}"></td>
+                </tr>
+                
+                
+
+                <!-- 배열형 입력란 -->
+                <tr class="arrayRow" style="display:none;">
+                    <td>1번 보기</td>
+                    <td><input type="text" name="a_option1" value="{{data.option1}}"></td>
+                </tr>
+                <tr class="arrayRow" style="display:none;">
+                    <td>2번 보기</td>
+                    <td><input type="text" name="a_option2" value="{{data.option2}}"></td>
+                </tr>
+                <tr class="arrayRow" style="display:none;">
+                    <td>3번 보기</td>
+                    <td><input type="text" name="a_option3" value="{{data.option3}}"></td>
+                </tr>
+                <tr class="arrayRow" style="display:none;">
+                    <td>4번 보기</td>
+                    <td><input type="text" name="a_option4" value="{{data.option4}}"></td>
+                </tr>
+                
+                
+                <tr>
+                    <td>정답</td>
                     
-                    <!-- 폼으로 전송할 숨겨진 input -->
-                    <input type="hidden" name="qType" value="{{ md.qType }}">
-                </td>
-            </tr>
-            <tr>
-                <td>설명</td>
-                <td>
-                    <textarea name="description">{{ data.description }}</textarea>
-                </td>
-            </tr>
-             <!-- 객관식용 입력란 -->
-            <tr class="multipleRow" style="display:none;">
-                <td>1번 보기</td>
-                <td><input type="text" name="m_option1" value="{{data.option1}}"></td>
-            </tr>
-            <tr class="multipleRow" style="display:none;">
-                <td>2번 보기</td>
-                <td><input type="text" name="m_option2" value="{{data.option2}}"></td>
-            </tr>
-            <tr class="multipleRow" style="display:none;">
-                <td>3번 보기</td>
-                <td><input type="text" name="m_option3" value="{{data.option3}}"></td>
-            </tr>
-            <tr class="multipleRow" style="display:none;">
-                <td>4번 보기</td>
-                <td><input type="text" name="m_option4" value="{{data.option4}}"></td>
-            </tr>
-            
-            
+                    <td><input type="text" name="qAnswer" value=
+                        {%if data.qType == "array"%}
+                        "{{data.answer1}}"
+                        {%else%}
+                        "{{data.answer}}"
+                        {%endif%}
+                        ></td>
+                    <td class="arrayRow" style="display:none;">
+                    <input type="text" name="answer1" value="{{ data.answer2 | default('') }}">
+                    </td>
+                    <td class="arrayRow" style="display:none;">
+                    <input type="text" name="answer2" value="{{ data.answer3 | default('') }}">
+                    </td>
+                    <td class="arrayRow" style="display:none;">
+                    <input type="text" name="answer3" value="{{ data.answer4 | default('') }}">
+                    </td>
+                </tr>
 
-            <!-- 배열형 입력란 -->
-            <tr class="arrayRow" style="display:none;">
-                <td>1번 보기</td>
-                <td><input type="text" name="a_option1" value="{{data.option1}}"></td>
-            </tr>
-            <tr class="arrayRow" style="display:none;">
-                <td>2번 보기</td>
-                <td><input type="text" name="a_option2" value="{{data.option2}}"></td>
-            </tr>
-            <tr class="arrayRow" style="display:none;">
-                <td>3번 보기</td>
-                <td><input type="text" name="a_option3" value="{{data.option3}}"></td>
-            </tr>
-            <tr class="arrayRow" style="display:none;">
-                <td>4번 보기</td>
-                <td><input type="text" name="a_option4" value="{{data.option4}}"></td>
-            </tr>
+                <tr>
+                    <td>배점</td>
+                    <td>
+                        <input type="text" name="qScore" value='{{md.qScore}}'>
+                    </td>
+                </tr>
+                <tr>
+                    
+                    <td colspan="2"><input type="submit" value="작성">
+                    <a href="/questions/detail/{{md.qname}}/{{nowpage}}">뒤로</a></td>
+                </tr>
             
-            
-            <tr>
-                <td>정답</td>
-                
-                <td><input type="text" name="qAnswer" value=
-                    {%if data.qType == "array"%}
-                    "{{data.answer1}}"
-                    {%else%}
-                    "{{data.answer}}"
-                    {%endif%}
-                    ></td>
-                <td class="arrayRow" style="display:none;">
-                <input type="text" name="answer1" value="{{ data.answer2 | default('') }}">
-                </td>
-                <td class="arrayRow" style="display:none;">
-                <input type="text" name="answer2" value="{{ data.answer3 | default('') }}">
-                </td>
-                <td class="arrayRow" style="display:none;">
-                <input type="text" name="answer3" value="{{ data.answer4 | default('') }}">
-                </td>
-            </tr>
-
-            <tr>
-                <td>배점</td>
-                <td>
-                    <input type="text" name="qScore" value='{{md.qScore}}'>
-                </td>
-            </tr>
-            <tr>
-                
-                <td colspan="2"><input type="submit" value="작성">
-                <a href="/questions/detail/{{md.qname}}/{{nowpage}}">뒤로</a></td>
-            </tr>
-           
-        </table>
-    </form>
+            </table>
+        </form>
+        </main>
+    </section>
+    
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             // 페이지 로드 시 유형에 따라 행 보여주기

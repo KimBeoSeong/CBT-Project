@@ -25,7 +25,7 @@ export async function readJsonFile(fileName) {
       "../mocks/questions",
       `${fileName}.json`
     );
-    console.log("filepath", filePath);
+    //console.log("filepath", filePath);
     const data = await fs.readFile(filePath, "utf-8");
     return JSON.parse(data);
   } catch (err) {

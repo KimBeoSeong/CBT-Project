@@ -7,108 +7,114 @@
     
 </head>
 <body>
-    <h1>문제등록</h1>
-    <form action="/questions/insert" method="post">
-        <table border="">
-            <tr>
-                <td>제목</td>
-                <td>
-                    <input type="text" name="title">
-                </td>
-            </tr>
-            <tr>
-                <td>과목</td>
-                <td>
-                    <select name="subject" required>
-                        <option value="">-- 선택하세요 --</option>
-                        <option value="subject1">subject1</option>
-                        <option value="subject2">subject2</option>
-                        <option value="subject3">subject3</option>
-                        <option value="subject4">subject4</option>
-                        <option value="subject5">subject5</option>
-                    </select>
-                </td>
-            </tr>
-            <tr>
-                <td>문제 유형</td>
-                <td>
-                    <select name="qType" id="qType" required>
-                        <option value="">-- 선택하세요 --</option>
-                        <option value="multiple">객관식</option>
-                        <option value="subjective">주관식</option>
-                        <option value="array">배열형</option>
+    <section class="content-container">
+        {%include "admin/admin-aside.html"%}
+        <main>
+            <h1>문제등록</h1>
+            <form action="/questions/insert" method="post">
+                <table border="">
+                    <tr>
+                        <td>제목</td>
+                        <td>
+                            <input type="text" name="title">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>과목</td>
+                        <td>
+                            <select name="subject" required>
+                                <option value="">-- 선택하세요 --</option>
+                                <option value="subject1">subject1</option>
+                                <option value="subject2">subject2</option>
+                                <option value="subject3">subject3</option>
+                                <option value="subject4">subject4</option>
+                                <option value="subject5">subject5</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>문제 유형</td>
+                        <td>
+                            <select name="qType" id="qType" required>
+                                <option value="">-- 선택하세요 --</option>
+                                <option value="multiple">객관식</option>
+                                <option value="subjective">주관식</option>
+                                <option value="array">배열형</option>
+                                
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>설명</td>
+                        <td>
+                            <textarea name="description"></textarea>
+                        </td>
+                    </tr>
+                    <!-- 객관식용 입력란 -->
+                    <tr class="multipleRow" style="display:none;">
+                        <td>1번 보기</td>
+                        <td><input type="text" name="m_option1"></td>
+                    </tr>
+                    <tr class="multipleRow" style="display:none;">
+                        <td>2번 보기</td>
+                        <td><input type="text" name="m_option2"></td>
+                    </tr>
+                    <tr class="multipleRow" style="display:none;">
+                        <td>3번 보기</td>
+                        <td><input type="text" name="m_option3"></td>
+                    </tr>
+                    <tr class="multipleRow" style="display:none;">
+                        <td>4번 보기</td>
+                        <td><input type="text" name="m_option4"></td>
+                    </tr>
+                    
+                    
+
+                    <!-- 배열형 입력란 -->
+
+                    <tr class="arrayRow" style="display:none;">
+                        <td>1번 보기</td>
+                        <td><input type="text" name="a_option1"></td>
+                    </tr>
+                    <tr class="arrayRow" style="display:none;">
+                        <td>2번 보기</td>
+                        <td><input type="text" name="a_option2"></td>
+                    </tr>
+                    <tr class="arrayRow" style="display:none;">
+                        <td>3번 보기</td>
+                        <td><input type="text" name="a_option3"></td>
+                    </tr>
+                    <tr class="arrayRow" style="display:none;">
+                        <td>4번 보기</td>
+                        <td><input type="text" name="a_option4"></td>
+                    </tr>
+
+                    <tr>
+                        <td>정답</td>
+                        <td><input type="text" name="qAnswer"></td>
+                        <td class="arrayRow" style="display:none;"><input type="text" name="answer1"></td>
+                        <td class="arrayRow" style="display:none;"><input type="text" name="answer2"></td>
+                        <td class="arrayRow" style="display:none;"><input type="text" name="answer3"></td>
+
+
+                    </tr>
+                    <tr>
+                        <td>배점</td>
+                        <td>
+                            <input type="text" name="qScore">
+                        </td>
+                    </tr>
+                    <tr>
                         
-                    </select>
-                </td>
-            </tr>
-            <tr>
-                <td>설명</td>
-                <td>
-                    <textarea name="description"></textarea>
-                </td>
-            </tr>
-            <!-- 객관식용 입력란 -->
-            <tr class="multipleRow" style="display:none;">
-                <td>1번 보기</td>
-                <td><input type="text" name="m_option1"></td>
-            </tr>
-            <tr class="multipleRow" style="display:none;">
-                <td>2번 보기</td>
-                <td><input type="text" name="m_option2"></td>
-            </tr>
-            <tr class="multipleRow" style="display:none;">
-                <td>3번 보기</td>
-                <td><input type="text" name="m_option3"></td>
-            </tr>
-            <tr class="multipleRow" style="display:none;">
-                <td>4번 보기</td>
-                <td><input type="text" name="m_option4"></td>
-            </tr>
-            
-            
-
-            <!-- 배열형 입력란 -->
-
-            <tr class="arrayRow" style="display:none;">
-                <td>1번 보기</td>
-                <td><input type="text" name="a_option1"></td>
-            </tr>
-            <tr class="arrayRow" style="display:none;">
-                <td>2번 보기</td>
-                <td><input type="text" name="a_option2"></td>
-            </tr>
-            <tr class="arrayRow" style="display:none;">
-                <td>3번 보기</td>
-                <td><input type="text" name="a_option3"></td>
-            </tr>
-            <tr class="arrayRow" style="display:none;">
-                <td>4번 보기</td>
-                <td><input type="text" name="a_option4"></td>
-            </tr>
-
-            <tr>
-                <td>정답</td>
-                <td><input type="text" name="qAnswer"></td>
-                <td class="arrayRow" style="display:none;"><input type="text" name="answer1"></td>
-                <td class="arrayRow" style="display:none;"><input type="text" name="answer2"></td>
-                <td class="arrayRow" style="display:none;"><input type="text" name="answer3"></td>
-
-
-            </tr>
-            <tr>
-                <td>배점</td>
-                <td>
-                    <input type="text" name="qScore">
-                </td>
-            </tr>
-            <tr>
+                        <td colspan="2"><input type="submit" value="작성">
+                        <a href="/questions/{{nowpage}}">뒤로</a></td>
+                    </tr>
                 
-                <td colspan="2"><input type="submit" value="작성">
-                <a href="/questions/{{nowpage}}">뒤로</a></td>
-            </tr>
-           
-        </table>
-    </form>
+                </table>
+            </form>
+        </main>
+    </section>
+    
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const qTypeSelect = document.getElementById("qType");

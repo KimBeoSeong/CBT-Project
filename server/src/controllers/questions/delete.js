@@ -13,6 +13,7 @@ const __dirname = path.dirname(__filename);
  */
 export const deleteQuestion = async (req, res) => {
   const ids = req.body.ids;
+  console.log(ids)
   if (!ids) return res.send("삭제할 항목이 없습니다.");
 
   try {
@@ -27,7 +28,7 @@ export const deleteQuestion = async (req, res) => {
         "../../mocks/questions",
         `${row.qname}.json`
       );
-
+      console.log(jsonPath)
       try {
         await fs.unlink(jsonPath);
         console.log(`파일 삭제 성공: ${row.qname}.json`);

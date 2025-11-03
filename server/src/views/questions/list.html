@@ -46,88 +46,95 @@
     </script>
   </head>
   <body>
-    <h1>문제목록</h1>
-    <form id="searchQuestions" method="get" action="/questions/searchQuestions">
-        <table>
-            <tr>
-                <td>
-                    <select name="subject">
-                        <option value="">시험 종류</option>
-                        <option value="subject1">subject1</option>
-                        <option value="subject2">subject2</option>
-                        <option value="subject3">subject3</option>
-                        <option value="subject4">subject4</option>
-                        <option value="subject5">subject5</option>
-                    </select>
-                </td>
-                <td>
-                    <select name="qType">
-                        <option value="">문제 유형</option>
-                        <option value="multiple">객관식</option>
-                        <option value="subjective">주관식</option>
-                        <option value="array">배열형</option>
-                    </select>
-                </td>
-                <td><input type="submit" value="필터링"></td> 
-            </tr>
-        </table>
-    </form>
-    <form id="deleteForm" method="post" action="/questions/deleteChecked">
-        <table border="">
-            <tr align="center">
-                <td><input type="checkbox" id="totalCheck"></td>
-                <td>번호</td>
-                <td>제목</td>
-                <td>시험 종류</td>
-                <td>문제유형</td>
-                <td>정답</td>
-            </tr>
-            {% for item in mainData %}
-            <tr align="center">
-                <td><input type="checkbox" class="itemCheck" name="ids" value="{{item.id}}"></td>
-                <td>{{loop.index}}</td>
-                <td><a href="/questions/detail/{{item.qname}}/{{pd.nowpage}}">{{item.title}}</a></td>
-                <td>{{item.subject}}</td>
-                <td>{{item.qType}}</td>
-                <td>{{item.answer}}</td>
-                
-            </tr>
-            {% endfor %}
-            <tr>
-                <td colspan="6" align="center">
-                    {% if pd.startPage > 1%}
-                    <a href="/questions/{{pd.startPage-1}}">[이전]</a>
-                    {% endif%}
-
-                    {% for p in range(pd.startPage,pd.endPage)%}
-                        {%if p == pd.nowpage %}
-                            [{{p}}]
+    <section class="content-container">
+        {%include "admin/admin-aside.html"%}
+        <main>
+            <h1>문제목록</h1>
+            <form id="searchQuestions" method="get" action="/questions/searchQuestions">
+                <table>
+                    <tr>
+                        <td>
+                            <select name="subject">
+                                <option value="">시험 종류</option>
+                                <option value="subject1">subject1</option>
+                                <option value="subject2">subject2</option>
+                                <option value="subject3">subject3</option>
+                                <option value="subject4">subject4</option>
+                                <option value="subject5">subject5</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select name="qType">
+                                <option value="">문제 유형</option>
+                                <option value="multiple">객관식</option>
+                                <option value="subjective">주관식</option>
+                                <option value="array">배열형</option>
+                            </select>
+                        </td>
+                        <td><input type="submit" value="필터링"></td> 
+                    </tr>
+                </table>
+            </form>
+            <form id="deleteForm" method="post" action="/questions/deleteChecked">
+                <table border="">
+                    <tr align="center">
+                        <td><input type="checkbox" id="totalCheck"></td>
+                        <td>번호</td>
+                        <td>제목</td>
+                        <td>시험 종류</td>
+                        <td>문제유형</td>
+                        <td>정답</td>
+                    </tr>
+                    {% for item in mainData %}
+                    <tr align="center">
+                        <td><input type="checkbox" class="itemCheck" name="ids" value="{{item.qBank_id}}"></td>
+                        <td>{{loop.index}}</td>
+                        <td><a href="/questions/detail/{{item.qname}}/{{pd.nowpage}}">{{item.title}}</a></td>
+                        <td>{{item.subject}}</td>
+                        <td>{{item.qType}}</td>
+                        <td>{{item.answer}}</td>
                         
-                        {% else %}
-                        <a href="/questions/{{p}}">{{p}}</a>
-                        {%endif%}
-                    {% endfor%}
-                    
-                    {% if pd.endPage <= pd.totalPage %}
-                    <a href="/questions/{{ pd.endPage }}">[다음]</a>
-                    {% endif %}
-                    
+                    </tr>
+                    {% endfor %}
+                    <tr>
+                        <td colspan="6" align="center">
+                            {% if pd.startPage > 1%}
+                            <a href="/questions/{{pd.startPage-1}}">[이전]</a>
+                            {% endif%}
 
-                </td>
-            </tr>
-            <tr>
-                <td colspan="3" align="left">
-                    <input type="button" id="deleteQ" value="선택삭제">
-                </td>
-                <td colspan="3" align="left">
-                    <input type="button" id="insertQ" value="문제등록">
-                </td>
-                
-            </tr>
-        </table>
-    </form>
-    <a href="/questions/examQuestionsLoad/6">이건 6번 문제 출력해주는 페이지</a>
-    <a href="/questions/examQuestionsLoad/7">이건 7번 문제 출력해주는 페이지</a>
-    <a href="/questions/examQuestionsLoad/8">이건 8번 문제 출력해주는 페이지</a>
+                            {% for p in range(pd.startPage,pd.endPage)%}
+                                {%if p == pd.nowpage %}
+                                    [{{p}}]
+                                
+                                {% else %}
+                                <a href="/questions/{{p}}">{{p}}</a>
+                                {%endif%}
+                            {% endfor%}
+                            
+                            {% if pd.endPage <= pd.totalPage %}
+                            <a href="/questions/{{ pd.endPage }}">[다음]</a>
+                            {% endif %}
+                            
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" align="left">
+                            <input type="button" id="deleteQ" value="선택삭제">
+                        </td>
+                        <td colspan="3" align="left">
+                            <input type="button" id="insertQ" value="문제등록">
+                        </td>
+                        
+                    </tr>
+                </table>
+            </form>
+            <!-- <a href="/questions/examQuestionsLoad/6">이건 6번 문제 출력해주는 페이지</a>
+            <a href="/questions/examQuestionsLoad/7">이건 7번 문제 출력해주는 페이지</a>
+            <a href="/questions/examQuestionsLoad/8">이건 8번 문제 출력해주는 페이지</a> -->
+        </main>
+    </section>
+    
+    
 </body>
 </html>

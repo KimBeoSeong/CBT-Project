@@ -6,6 +6,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>시험설정</title>
+  <style>
+      .grid-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 6px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      input[type="text"] {
+        width: 95%;
+      }
+
+      .section-title {
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+    </style>
 </head>
 
 <body>
@@ -40,85 +70,12 @@
     <!-- 번호 1,2,~20번까지 전부
     등록할 문제 (문제 ID) 입력하면 자동 등록 -->
 
-    <style>
-      .grid-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-        margin-top: 20px;
-      }
-
-      table {
-        width: 100%;
-        border-collapse: collapse;
-      }
-
-      th,
-      td {
-        border: 1px solid #ccc;
-        padding: 6px;
-        text-align: left;
-        vertical-align: top;
-      }
-
-      input[type="text"] {
-        width: 95%;
-      }
-
-      .section-title {
-        font-weight: bold;
-        margin-bottom: 10px;
-      }
-    </style>
-    </head>
-
-    <body>
 
       <div class="grid-container">
         <!-- 왼쪽: 문제 불러오기 -->
         <div>
-          <div class="section-title">-- 문제 불러오기</div>
-          <table id="questionTable">
-            <thead>
-              <tr>
-                <th>문제 ID</th>
-                <th>질문</th>
-                <th>보기</th>
-                <th>정답</th>
-                <th>배점</th>
-                <th>해설</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- 예시 데이터 -->
-              <tr>
-                <td>Q1</td>
-                <td>HTML의 기본 구조를 설명하시오.</td>
-                <td>
-                  ① head<br>
-                  ② body<br>
-                  ③ html<br>
-                  ④ title
-                </td>
-                <td>③</td>
-                <td>5</td>
-                <td>HTML은 head와 body를 포함하는 html 태그로 구성됨</td>
-              </tr>
-              <tr>
-                <td>Q2</td>
-                <td>JavaScript에서 클로저란?</td>
-                <td>
-                  ① 함수 내부의 함수<br>
-                  ② 외부 변수 접근<br>
-                  ③ 전역 변수<br>
-                  ④ 이벤트 핸들러
-                </td>
-                <td>②</td>
-                <td>10</td>
-                <td>클로저는 외부 함수의 변수에 접근할 수 있는 내부 함수</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="section-title">문제 목록</div>
+          
         </div>
 
         <!-- 오른쪽: 문제 입력 -->
@@ -139,24 +96,38 @@
         </div>
       </div>
 
-      <script>
-        const questionData = {
-          Q1: {
-            question: "HTML의 기본 구조를 설명하시오.",
-            choices: ["head", "body", "html", "title"],
-            answer: "③",
-            score: 5,
-            explanation: "HTML은 head와 body를 포함하는 html 태그로 구성됨"
-          },
-          Q2: {
-            question: "JavaScript에서 클로저란?",
-            choices: ["함수 내부의 함수", "외부 변수 접근", "전역 변수", "이벤트 핸들러"],
-            answer: "②",
-            score: 10,
-            explanation: "클로저는 외부 함수의 변수에 접근할 수 있는 내부 함수"
-          }
-        };
+     
 
+
+      배점: <input type="text" name="questionScore" id="questionScore" readonly><br>
+
+      <br><br>
+      담은 문제 목록:<br><br>
+      <div id="questionList">
+        문제목록은 여기 표시
+      </div>
+      <br>
+      배점 합계: <span id="totalScore">0</span>점
+      <br>
+
+      <button type="button" id="addQuestion">문제담기</button>
+      <br>
+
+  </form>
+  <br>
+  <footer>
+    담은 문제 등록 미구현<br>
+    문제 20개 선택 후 등록하기 버튼 클릭으로 시험 등록, 등록후 시험 목록 페이지로 이동
+    문제 20개 미만 선택, 배점 합이 100점과 불일치, 시험 정보 미입력, 시험명 중복, 응시일, 접수기간이 유효하지 않을경우 등록불가 메시지로 해당 사유 출력
+    <br>
+    <button type="submit" name="registerQuestion" id="registerQuestion">등록</button>
+  </footer>
+
+  
+
+<script>
+
+      //문제담기 코드
         const inputTableBody = document.querySelector("#inputTable tbody");
 
         for (let i = 1; i <= 20; i++) {
@@ -189,39 +160,8 @@
 
           inputTableBody.appendChild(row);
         }
-      </script>
 
-
-      배점: <input type="text" name="questionScore" id="questionScore" readonly><br>
-
-      <br><br>
-      담은 문제 목록:<br><br>
-      <div id="questionList">
-        문제목록은 여기 표시
-      </div>
-      <br>
-      배점 합계: <span id="totalScore">0</span>점
-      <br>
-
-      <button type="button" id="addQuestion">문제담기</button>
-      <br>
-
-  </form>
-  <br>
-  <footer>
-    담은 문제 등록 미구현<br>
-    문제 20개 선택 후 등록하기 버튼 클릭으로 시험 등록, 등록후 시험 목록 페이지로 이동
-    문제 20개 미만 선택, 배점 합이 100점과 불일치, 시험 정보 미입력, 시험명 중복, 응시일, 접수기간이 유효하지 않을경우 등록불가 메시지로 해당 사유 출력
-    <br>
-    <button type="submit" name="registerQuestion" id="registerQuestion">등록</button>
-  </footer>
-
-  <script>
-
-
-
-
-    // 시험일 등록, 응시 가능 일자 값을 post로 /examRegister로 보냄.
+   // 시험일 등록, 응시 가능 일자 값을 post로 /examRegister로 보냄.
     document
       .querySelector("#inputExamDetail")
       .addEventListener("submit", async (e) => {
@@ -334,11 +274,6 @@
       // 시험 목록 페이지로 이동
       window.location.href = "/admin/exam/list";
     });
-
-
-  </script>
-<!-- Code injected by live-server -->
-<script>
 	// <![CDATA[  <-- For SVG support
 	if ('WebSocket' in window) {
 		(function () {

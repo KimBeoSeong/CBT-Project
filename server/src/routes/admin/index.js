@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
 import { pool } from "../../libs/mysql.js";
+import { getAllQuestions } from "../../controllers/questions/list.js";
 
 /**
  * 해당 라우터는 `/admin/*`로 접속
@@ -41,9 +42,7 @@ router.get('/get-students', async (req, res) => {
 });
 
 //문제 조회
-router.get('/examseach', (req, res) => {
-  res.render('admin/examseach');
-});
+router.get('/questions',getAllQuestions);
 
 //모니터링
 router.get('/moniterling', (req, res) => {
