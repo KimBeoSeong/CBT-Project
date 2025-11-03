@@ -13,7 +13,7 @@ const router = Router();
 
 router.get('/', getExamsController);
 
-router.post('/examList', examListController);
+router.get('/examList', examListController);
 
 router.get('/examApply', getExamDetail);
 
