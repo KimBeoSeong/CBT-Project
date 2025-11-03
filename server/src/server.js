@@ -7,7 +7,6 @@ import { Server } from "socket.io";
 import cookieParser from "cookie-parser";
 import nunjucks from 'nunjucks';
 import path from "node:path";
-import session from "express-session";
 
 /**
  * Custom modules
@@ -19,6 +18,7 @@ import { logger } from "./libs/winston.js";
 import { fileURLToPath } from "node:url";
 import { connectRedis } from "./libs/redis.js";
 import { sessionMiddleware } from "./libs/express-session.js";
+import { connectSocket, socketHandler } from "./socket/index.js";
 
 const app = express();
 
@@ -35,14 +35,14 @@ nunjucks.configure(path.join(__dirname, 'views'), {
   autoescape: true,
 });
 
+const server = createServer(app);
+export const io = new Server(server);
+
 app.use('/public', express.static(path.join(__dirname, 'public')));
 
 app.use(express.urlencoded({ extended: true }));
 
-const server = createServer(app);
-export const io = new Server(server);
-
-app.use(session(sessionMiddleware));
+app.use(sessionMiddleware);
 
 // Use requested json parsing
 app.use(express.json());
@@ -59,6 +59,8 @@ app.use(cookieParser(config.COOKIE_SECRET));
 
     // Redis 메모리 데이터베이스 연결
     connectRedis();
+
+    connectSocket('connect', socketHandler);
 
     app.use("/", router);
 

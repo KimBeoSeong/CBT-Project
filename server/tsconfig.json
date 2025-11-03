@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "allowJs": true,          // JS 파일도 허용         
+    "maxNodeModuleJsDepth": 2,
+    "noEmit": true,           // JS 결과물은 내보내지 않음
+    "strict": true,           // 엄격한 타입 검사
+    "typeRoots": ["./node_modules/@types", "./src/types"],
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true
+  },
+  "include": ["src/**/*", "types/**/*"]
+}

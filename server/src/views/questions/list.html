@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>문제목록</title>
     <script>
         window.onload = () => {
@@ -20,33 +20,32 @@
             }
             
 
-            if (totCheck) {
-                totCheck.addEventListener('change', (e) => {
-                    // totCheck.checked가 true면 모두 체크, false면 모두 해제
-                    itemChecks.forEach(checkbox => {
-                        checkbox.checked = totCheck.checked;
-                    });
-                });
-            }
-            if (delBtn) {
-                delBtn.onclick = () => {
-                const checked = [...itemChecks].filter(chk => chk.checked);
+        if (totCheck) {
+          totCheck.addEventListener("change", (e) => {
+            // totCheck.checked가 true면 모두 체크, false면 모두 해제
+            itemChecks.forEach((checkbox) => {
+              checkbox.checked = totCheck.checked;
+            });
+          });
+        }
+        if (delBtn) {
+          delBtn.onclick = () => {
+            const checked = [...itemChecks].filter((chk) => chk.checked);
 
-                if (checked.length === 0) {
-                    alert('삭제할 항목을 선택하세요!');
-                    return;
-                }
-
-                if (confirm(`${checked.length}개의 항목을 삭제하시겠습니까?`)) {
-                    deleteForm.submit(); // 선택된 항목들 전송
-                }
-                };
+            if (checked.length === 0) {
+              alert("삭제할 항목을 선택하세요!");
+              return;
             }
 
-        };
+            if (confirm(`${checked.length}개의 항목을 삭제하시겠습니까?`)) {
+              deleteForm.submit(); // 선택된 항목들 전송
+            }
+          };
+        }
+      };
     </script>
-</head>
-<body>
+  </head>
+  <body>
     <h1>문제목록</h1>
     <form id="searchQuestions" method="get" action="/questions/searchQuestions">
         <table>

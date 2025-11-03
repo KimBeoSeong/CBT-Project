@@ -1,10 +1,10 @@
 /**
  * 문제 수정폼 이동을 처리하는 컨트롤러
- * @param {import('express').Request} req 
- * @param {import('express').Response} res 
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
  */
-import { pool } from '../../libs/mysql.js';
-import { readJsonFile } from '../../utils/index.js';
+import { pool } from "../../libs/mysql.js";
+import { readJsonFile } from "../../utils/index.js";
 
 export const modifyForm = async (req, res) => {
     try {

@@ -23,5 +23,7 @@ document.querySelector("#email-form").addEventListener("submit", async (e) => {
     </form>
   `;
 
+  const button = `<button type='button'></button>`;
+
   document.querySelector('#code-field').innerHTML = codeForm;
 });

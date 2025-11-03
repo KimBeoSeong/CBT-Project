@@ -32,4 +32,6 @@ export const config = {
   NODEMAILER_SERV: process.env.NODEMAILER_SERV,
 
   SESSION_KEY: process.env.SESSION_KEY,
+
+  INSTANCE_CONNECTION_NAME: process.env.INSTANCE_CONNECTION_NAME,
 };

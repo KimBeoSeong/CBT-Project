@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>수험자 시험조회 페이지</title>
+  </head>
+  <body>
+    <h1>수험자 시험조회 페이지</h1>
+    <table border="" id="exam-list"></table>
+
+    <!--상단바-->>
+    <section id="data-result"></section>
+    <script src="/public/js/components/header.js"></script>
+    <script>
+      (async () => {
+        const response = await fetch("/exams/examList", {
+          method: "POST",
+        }).then((res) => res.json());
+
+        const { data } = response;
+
+        for (const ee of data) {
+          console.log(ee);
+        }
+
+        let template = `
+          <tr>
+            <td>아이디</td>
+            <td>시험종류</td>
+            <td>시험명</td>
+            <td>시험코드</td>
+            <td>접수기간</td>
+            <td>시험일</td>
+            <td>신청상태</td>
+          </tr>
+        `;
+
+        template += data
+          .map(
+            ({
+              exam_id,
+              exam_type,
+              exam_name,
+              exam_code,
+              apply_start_date,
+              apply_end_date,
+              exam_start_time,
+              exam_end_time,
+              status,
+            }) => {
+              switch (status) {
+                case "closed":
+                  status = "접수마감";
+                  break;
+                case "published":
+                  status = "신청하기";
+                  break;
+                default:
+                  status = "접수전";
+                  break;
+              }
+              return `<tr>
+                <td>${exam_id}</td>
+                <td>${exam_type}</td>
+                <td>${exam_name}</td>
+                <td>${exam_code}</td>
+                <td>${apply_start_date} ~ ${apply_end_date}</td>
+                <td>${exam_start_time} ~ ${exam_end_time}</td>
+                <td><input type="button" id="apply-btn" name="${exam_id}" value="${status}"></td>
+              </tr>
+            `;
+            }
+          )
+          .join("");
+
+        document.querySelector("#exam-list").innerHTML = template;
+
+        let applyBtns = document.querySelectorAll("#apply-btn");
+
+        // 신청하기 버튼누르면 신청 페이지로 이동
+        applyBtns.forEach((btn) => {
+          if (btn.value == "신청하기")
+            btn.addEventListener("click", () => {
+              location.href = `/pages/examList/examApply?examNo=${btn.name}`;
+            });
+        });
+      })();
+    </script>
+  </body>
+</html>

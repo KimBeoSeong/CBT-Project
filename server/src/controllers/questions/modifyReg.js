@@ -1,39 +1,47 @@
-import path from 'path';
-import { pool } from '../../libs/mysql.js';
-import { fileURLToPath } from 'url';
-import  fs  from 'fs/promises';
-import { createJson } from '../../utils/index.js';
+import path from "path";
+import { pool } from "../../libs/mysql.js";
+import { fileURLToPath } from "url";
+import fs from "fs/promises";
+import { createJson } from "../../utils/index.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 /**
  * 문제 수정을 처리하는 컨트롤러
- * @param {import('express').Request} req 
- * @param {import('express').Response} res 
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
  */
 export const modifyReg = async (req, res) => {
-    const { id, title, subject, qAnswer, description, nowpage,qType,qScore} = req.body;
+  const { id, title, subject, qAnswer, description, nowpage,qType,qScore} = req.body;
     let answer = qAnswer;
     if (qType === "array") {
         const { answer1, answer2, answer3 } = req.body;
         answer = qAnswer + answer1 + answer2 + answer3;
     }
     console.log("모디파이",req.body)
-    try {
-        // 기존 qname 가져오기
-        const [[oldData]] = await pool.query(`SELECT qname FROM exam_q WHERE id = ?`, [id]);
-        const oldQname = oldData.qname;
+  try {
+    // 기존 qname 가져오기
+    const [[oldData]] = await pool.query(
+      `SELECT qname FROM exam_q WHERE id = ?`,
+      [id]
+    );
+    const oldQname = oldData.qname;
 
-        // 기존 JSON 삭제
-        const jsonPath = path.join(__dirname, '../../mocks/questions', `${oldQname}.json`);
-        try {
-            await fs.unlink(jsonPath);
-            console.log(`파일 삭제 성공: ${oldQname}.json`);
-        } catch (err) {
-            console.error(err);
-            console.log(` 파일 삭제 실패: ${oldQname}.json`);
-        }
+    // 기존 JSON 삭제
+    const jsonPath = path.join(
+      __dirname,
+      "../../mocks/questions",
+      `${oldQname}.json`
+    );
+    
+    try {
+      await fs.unlink(jsonPath);
+      console.log(`파일 삭제 성공: ${oldQname}.json`);
+    } catch (err) {
+      console.error(err);
+      console.log(` 파일 삭제 실패: ${oldQname}.json`);
+    }
 
         // 새 qname 및 DB 업데이트
         const qname = subject + id;

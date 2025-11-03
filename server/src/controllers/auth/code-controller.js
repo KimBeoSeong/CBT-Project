@@ -10,7 +10,7 @@ export const codeController = async (req, res) => {
   try {
     const { code, email } = req.body;
 
-    const storedCode = await redis.getex(`email:${email}`);
+    const storedCode = await redis.get(`email:${email}`);
     if (!storedCode) {
       return res
         .status(404)
@@ -24,6 +24,8 @@ export const codeController = async (req, res) => {
     }
 
     await redis.del(`email:${email}`);
+
+    req.session.email = email;
 
     res.status(200).json({ success: true, message: '인증 완료 🎉' });
   } catch (err) {

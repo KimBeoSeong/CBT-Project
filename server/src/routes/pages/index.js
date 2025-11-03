@@ -1,0 +1,57 @@
+// src/routes/files.js
+
+import { Router } from "express";
+
+/**
+ * 해당 라우터는 `/pages/*`로 접속
+ */
+const router = Router();
+
+
+/**
+ * 메인 페이지
+ */
+router.get("/", (req, res) => res.render("main/index"));
+
+router.get("/my-page", (req, res) => res.render("main/my-page"));
+
+/**
+ * 인증 관련 페이지
+ */
+router.get("/login", (req, res) => res.render("auth/login"));
+
+router.get("/register", (req, res) => res.render("auth/register"));
+
+router.get("/admin/login", (req, res) => res.render("auth/admin-login"));
+
+router.get("/auth", (req, res) => res.render("auth/email"));
+
+router.get('/agreement', (req, res) => res.render('auth/agreementPage'));
+
+/**
+ * 시험 관련 페이지
+ */
+router.get("/examList", (req, res) => res.render("exams/examList"));
+
+router.get("/examList/examApply", (req, res) => res.render("exams/examApply"));
+
+router.get("/examList/examApply/examCheck", (req, res) => {
+  res.render("exams/examCheck");
+});
+
+
+/**
+ * 응시 관련 페이지
+ */
+
+router.get('/examinee/login', (req,res)=> res.render('test/examineeLogin'));
+
+router.get('/examTerms', (req, res) => res.render('test/examTerms'));
+
+router.get('/test/page', (req, res) => res.render('test/test-page'));
+
+router.get('/examAwait', (req,res)=> res.render('test/examAwait'));
+
+router.get('/examinee/answerSheet', (req,res)=> res.render('test/examineeAnswerSheet'));
+
+export default router;

@@ -1,7 +1,6 @@
 src/logs
-*.logs
-*.json
-
+*.log
+*.log.gz
 .env
 
 node_modules

@@ -5,8 +5,8 @@ const pageLimit = 3; // 하단 페이지 번호 개수
 
 /**
  * 문제 목록을 가져오는 컨트롤러
- * @param {import('express').Request} req 
- * @param {import('express').Response} res 
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
  */
 export const getAllQuestions = async (req, res) => {
     // nowpage 안전하게 처리
@@ -23,9 +23,9 @@ export const getAllQuestions = async (req, res) => {
         );
         const [[{ tot }]] = await pool.query(`SELECT COUNT(*) AS tot FROM exam_q`);
 
-        const totalPage = Math.ceil(tot / limit);
-        const startPage = Math.floor((nowpage - 1) / pageLimit) * pageLimit + 1;
-        const endPage = Math.min(startPage + pageLimit, totalPage + 1);
+    const totalPage = Math.ceil(tot / limit);
+    const startPage = Math.floor((nowpage - 1) / pageLimit) * pageLimit + 1;
+    const endPage = Math.min(startPage + pageLimit, totalPage + 1);
 
         const pd = { nowpage, start, startPage, endPage, totalPage };
         res.render('questions/list.html', { mainData: rows, pd });

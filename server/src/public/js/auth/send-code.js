@@ -4,12 +4,14 @@ document.body.addEventListener("submit", async (e) => {
 
     const codeForm = Object.fromEntries(new FormData(e.target));
 
-    const response = await fetch("/auth/code", {
+    const response = await fetch("/auth/email/code", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(codeForm),
     }).then((res) => res.json());
 
     alert(response.message);
+
+    if (response.success) location.href = '/pages/register';
   }
 });
