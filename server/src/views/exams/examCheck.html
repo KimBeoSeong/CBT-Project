@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>신청정보 확인 페이지</title>
+    <link rel="stylesheet" href="/public/css/exam_application.css">
   </head>
   <body>
     <h1>신청정보 확인 페이지</h1>
@@ -13,6 +14,7 @@
     <h2>신청시험 정보</h2>
     <table border="" id="exam-info">
     </table>
+    <input type="button" id="back-btn" value="뒤로가기" />
     <input type="button" id="apply-complete-btn" value="신청완료" />
     <script>
       (async () => {
@@ -23,54 +25,61 @@
           method: "POST",
         }).then((res) => res.json());
 
-        const { examData, examineeData } = response;
+        const { examInfo, examineeInfo } = response;
 
         let examTemplate = `
           <tr>
-            <td>아이디</td>
             <td>시험종류</td>
             <td>시험명</td>
             <td>시험코드</td>
             <td>접수기간</td>
             <td>시험일</td>
+            <td>응시시간</td>
+          </tr>
+        `;
+        
+        // 응시시간(분)
+        const examTime = (new Date(examInfo.exam_end_time) - new Date(examInfo.exam_start_time)) / (1000 * 60);
+
+        examTemplate += `<tr>
+            <td>${examInfo.exam_type}</td>
+            <td>${examInfo.exam_name}</td>
+            <td>${examInfo.exam_code}</td>
+            <td>${examInfo.apply_start_date} ~ ${examInfo.apply_end_date}</td>
+            <td>${examInfo.exam_start_time} ~ ${examInfo.exam_end_time}</td>
+            <td>${examTime}분</td>
           </tr>
         `;
 
-        examTemplate += `<tr>
-            <td>${examData.exam_id}</td>
-            <td>${examData.exam_type}</td>
-            <td>${examData.exam_name}</td>
-            <td>${examData.exam_code}</td>
-            <td>${examData.apply_start_date} ~ ${examData.apply_end_date}</td>
-            <td>${examData.exam_start_time} ~ ${examData.exam_end_time}</td>
-          </tr>
-        `
-
+        // 신청 시험정보
         document.querySelector("#exam-info").innerHTML = examTemplate;
 
         let examineeTemplate = `
           <tr>
+            <td>아이디</td>
             <td>이름</td>
-            <td>성별</td>
             <td>이메일</td>
-            <td>생년월일</td>
-            <td>전화번호</td>
           </tr>
         `;
 
         examineeTemplate += `<tr>
-            <td>${examineeData.name}</td>
-            <td>${examineeData.gender}</td>
-            <td>${examineeData.email}</td>
-            <td>${examineeData.birthday}</td>
-            <td>${examineeData.phone_number}</td>
+            <td>${examineeInfo.id}</td>
+            <td>${examineeInfo.username}</td>
+            <td>${examineeInfo.email}</td>
           </tr>
-        `
-
+        `;
+        
+        // 수험생 정보
         document.querySelector("#examinee-info").innerHTML = examineeTemplate;
 
-        let applyCompleteBtns = document.querySelector("#apply-complete-btn");
+        // 뒤로가기 버튼
+        let backBtn = document.querySelector("#back-btn");
+        backBtn.addEventListener("click", () => {
+          location.href = `/pages/examList/examApply?examNo=${urlParams.get('examNo')}`;
+        });
 
+        // 신청 완료 버튼
+        let applyCompleteBtns = document.querySelector("#apply-complete-btn");
         applyCompleteBtns.addEventListener("click", () => {
           location.href = `/pages/examList`;
         });

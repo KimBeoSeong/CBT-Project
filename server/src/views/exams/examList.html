@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>수험자 시험조회 페이지</title>
+    <link rel="stylesheet" href="/public/css/exam_application.css">
   </head>
   <body>
     <h1>수험자 시험조회 페이지</h1>
@@ -18,45 +19,26 @@
           method: "POST",
         }).then((res) => res.json());
 
-        const { data } = response;
+        const { examList } = response;
 
-        for (const ee of data) {
-          console.log(ee);
-        }
         let template = `
                 <tr>
-                    <td>아이디</td>
-                    <td>시험종류</td>
                     <td>시험명</td>
-                    <td>시험코드</td>
                     <td>접수기간</td>
                     <td>시험일</td>
                     <td>신청상태</td>
                 </tr>
               `
 
-        template += data
+        template += examList
           .map(({ exam_id, exam_type, exam_name, exam_code, apply_start_date, apply_end_date, exam_start_time, exam_end_time, status}) => {
-            switch (status) {
-              case 'closed':
-                status = '접수마감'
-                break;
-              case 'published':
-                status = '신청하기'
-                break;
+            let applyStatus = getApplyStatus(apply_start_date, apply_end_date);
             
-              default:
-                status = '접수전'
-                break;
-            }
             return `<tr>
-                <td>${exam_id}</td>
-                <td>${exam_type}</td>
                 <td>${exam_name}</td>
-                <td>${exam_code}</td>
                 <td>${apply_start_date} ~ ${apply_end_date}</td>
                 <td>${exam_start_time} ~ ${exam_end_time}</td>
-                <td><input type="button" id="apply-btn" name="${exam_id}" value="${status}"></td>
+                <td><input type="button" id="apply-btn" name="${exam_id}" value="${applyStatus}"></td>
               </tr>
             `;
           })
@@ -68,12 +50,29 @@
 
         // 신청하기 버튼누르면 신청 페이지로 이동
         applyBtns.forEach((btn) => {
-          if (btn.value == "신청하기")
+          if (btn.value == "신청하기"){
             btn.addEventListener("click", () => {
               location.href = `/pages/examList/examApply?examNo=${btn.name}`;
-            });
+            })
+          }else{
+            btn.disabled = true;
+          };
         });
       })();
+
+      // 신청상태 판단 후 리턴
+      function getApplyStatus(startDate, endDate){
+        const now = new Date();
+        let applyStatus = ''
+        if(now >= new Date(startDate) && now <= new Date(endDate)){
+          applyStatus = '신청하기'
+        }else if(new Date(endDate) < now){
+          applyStatus = '접수마감'
+        }else if(new Date(startDate)){
+          applyStatus = '접수전'
+        }
+        return applyStatus;
+      }
     </script>
   </body>
 </html>
