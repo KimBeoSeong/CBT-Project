@@ -55,7 +55,7 @@ export async function examQuestionsLoad(req, res) {
         let qid = id;
         
         // DB에서 qname 조회
-        const [rows] = await pool.query('select qname from exam_q where id = ?', [qid]);
+        const [rows] = await pool.query('select qname from exam_q where qBank_id = ?', [qid]);
         if (rows.length === 0) {
             return res.status(404).send('해당 문제를 찾을 수 없습니다.');
         }
@@ -66,12 +66,25 @@ export async function examQuestionsLoad(req, res) {
         const data = await readJsonFile(qname);
 
         //렌더링
-        const { title, qType, qScore, description } = data;
-        const pd = { title, qType, qScore, description };
+        const pd = data;
+        console.log(pd)
+        //const { title, qType, qScore, description } = data;
+        //const pd = { title, qType, qScore, description };
 
         res.render('questions/exam_question_view.html', { pd });
     } catch (err) {
         console.log('examQuestionsLoad 오류:', err.message);
         res.status(500).send('문제를 불러오는 중 오류 발생');
     }
+}
+
+export async function getExamAnswer(req,res) {
+  try {
+    console.log("저 지금 답받는 펑션에 와있어요",req.body)
+  } catch (err) {
+    console.log('getExamAnswer 오류 :',err.message)
+    res.status(500).send('답 전송중 오류발생')
+    
+  }
+  
 }
