@@ -13,7 +13,7 @@ import path from "node:path";
  */
 import { config } from "./config/index.js";
 import { router } from "./routes/index.js";
-import { connectToDatabase } from "./libs/mysql.js";
+import { connectToDatabase, disconnectDatabase } from "./libs/mysql.js";
 import { logger } from "./libs/winston.js";
 import { fileURLToPath } from "node:url";
 import { connectRedis } from "./libs/redis.js";
@@ -73,8 +73,8 @@ app.use(cookieParser(config.COOKIE_SECRET));
 })();
 
 
-const handleServerShutdown = () => {
-  // database disconnecting
+const handleServerShutdown = async () => {
+  await disconnectDatabase();
 
   logger.info("Server shutdown");
   process.exit(0);

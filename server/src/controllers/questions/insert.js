@@ -26,7 +26,7 @@ export const insertQuestion = async (req, res) => {
     const insertId = result.insertId;
     const qname = subject + insertId;
 
-    await pool.query(`UPDATE exam_q SET qname = ? WHERE id = ?`, [
+    await pool.query(`UPDATE exam_q SET qname = ? WHERE qBank_id = ?`, [
       qname,
       insertId,
     ]);
@@ -44,7 +44,7 @@ export const insertQuestion = async (req, res) => {
             option3 = m_option3;
             option4 = m_option4;
 
-            questionData = { id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
+            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
         }
         else if (qType === "array") {
             const { a_option1, a_option2, a_option3, a_option4 } = req.body;
@@ -53,10 +53,10 @@ export const insertQuestion = async (req, res) => {
             option3 = a_option3;
             option4 = a_option4;
 
-            questionData = { id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
+            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
         }
         else {
-            questionData = { id:insertId, title, subject, qType, answer, description, qScore, qname };
+            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname };
         }
 
         await createJson(questionData);
