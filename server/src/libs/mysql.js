@@ -2,13 +2,13 @@
  * Node modules
  */
 import { createPool } from "mysql2/promise";
-import { Connector } from "@google-cloud/cloud-sql-connector";
+// import { Connector } from "@google-cloud/cloud-sql-connector";
 
-const connector = new Connector();
-const clientOpts = await connector.getOptions({
-  instanceConnectionName: 'dct-project-1723292845802:asia-northeast3:cbt-proejct-sql',
-  ipType: 'PUBLIC',
-});
+// const connector = new Connector();
+// const clientOpts = await connector.getOptions({
+//   instanceConnectionName: 'dct-project-1723292845802:asia-northeast3:cbt-proejct-sql',
+//   ipType: 'PUBLIC',
+// });
 
 /**
  * Custom modules
@@ -25,7 +25,7 @@ const dbConfig = {
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  ...clientOpts,
+  // ...clientOpts,
 };
 
 const { password, ...poolOptions } = dbConfig;
