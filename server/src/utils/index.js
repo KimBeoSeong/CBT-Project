@@ -78,14 +78,14 @@ export async function examQuestionsLoad(req, res) {
     }
 }
 
-export async function getExamAnswer(req,res) {
-  try {
-    console.log("저 지금 답받는 펑션에 와있어요",req.body)
+// export async function getExamAnswer(req,res) {
+//   try {
+//     console.log("저 지금 답받는 펑션에 와있어요",req.body)
     
-  } catch (err) {
-    console.log('getExamAnswer 오류 :',err.message)
-    res.status(500).send('답 전송중 오류발생')
+//   } catch (err) {
+//     console.log('getExamAnswer 오류 :',err.message)
+//     res.status(500).send('답 전송중 오류발생')
     
-  }
+//   }
   
-}
+// }
