@@ -5,28 +5,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>시험목록</title>
-  <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
+  <link rel="stylesheet" href="/public/css/admin-dashboard.css" /><!-- css 적용하기-->
 </head>
 
 <body>
   <section class="content-container">
-    {%include "admin/admin-aside.html"%}
+    {%include "admin/admin-aside.html"%}<!-- 사이드바 적용하기 -->
     <main>
       <h1>시험목록</h1>
-      <p>시험목록 나열하기</p>
+      <button id="register-btn">시험등록 하기</button>
+      
       <div id="data-result"></div>
     </main>
   </section>
-
-
-  <div id="data-result"></div>
 
   <script>
     (async () => {
       try {
         const res = await fetch("/exams/examList", { method: "GET" });
         const { data } = await res.json();
-
         const container = document.getElementById("data-result");
 
         let template = `
@@ -75,6 +72,13 @@
         console.error(err);
       }
     })();
+
+    // 시험등록 버튼 클릭 시
+    document.getElementById("register-btn").addEventListener("click",()=>{
+      location.href = "config"
+    })
+
+
   </script>
 
 </body>

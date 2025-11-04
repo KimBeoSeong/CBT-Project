@@ -51,6 +51,7 @@ router.get('/moniterling', (req, res) => {
 
 //관리자 시험목록
 router.get('/examlist', (req, res) => {
+  
   res.render('admin/admin-examlist');
 });
 
@@ -59,10 +60,13 @@ router.get('/dashboard/exam/register', (req, res) => {
   res.render('admin/exam-register');
 });
 
-// TODO: dashboard 하위 라우트 추가
-router.get('/examlist', (req, res) => {
-  res.render('admin/admin-examlist');
+// 시험등록
+router.get('/config', (req, res) => {
+  res.render('admin/exam-config');
+  //res.send('fewfewfewfew')
 });
+
+
 
 router.delete('/logout', (req, res) => {
   req.session.destroy((err) => {
