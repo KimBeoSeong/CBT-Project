@@ -14,25 +14,38 @@ const router = Router();
 router.get("/", (req, res) => res.render("main/index"));
 
 router.get("/my-page", async (req, res) => {
-  const userInfo = await loadExamineeInfo(req,res)
+  const userInfo = await loadExamineeInfo(req, res)
   const finish_exam = await getMyExamApplies(req, res)
   console.log("/my-page : ", finish_exam)
   res.render("main/my-page", {userInfo:userInfo[0], finish_exam:finish_exam})
 });
 
+
 router.get("/infoMo", (req, res)=> res.render("main/my-pageModify"))
 
-router.get("/deleteExam/:application_id", async (req,res)=>{
-  console.log("나 여기 왔어",req.params.application_id)
-  const aId = Number(req.params.application_id)
-  await pool.query(`DELETE FROM examinee_exam_session WHERE application_id IN (?)`, [aId]);
-  await pool.query(`DELETE FROM examinee_applies WHERE application_id IN (?)`, [aId]);
-   
-   
-  console.log("나 쿼리문 지나서 데이터 지웠어 아이디는 ", req.params.application_id);
 
-  // TODO: res.send res.json이 됐든 간에 응답은 무조건 보낼 것
-})
+router.post("/deleteExam", async (req, res) => {
+  const applicationId = Number(req.body.application_id);
+  if (!applicationId) {
+    return res.status(400).send("잘못된 요청입니다.");
+  }
+
+  try {
+    await pool.query("DELETE FROM examinee_exam_session WHERE application_id = ?", [applicationId]);
+    await pool.query("DELETE FROM examinee_applies WHERE application_id = ?", [applicationId]);
+    res.redirect("/pages/my-page");
+  } catch (err) {
+    console.error("삭제 중 오류 발생:", err);
+    res.status(500).send("삭제 중 오류가 발생했습니다.");
+  }
+});
+
+//디버그용
+router.post("/deleteExam", (req, res) => {
+  console.log("req.body:", req.body);
+  res.send("확인");
+});
+
 
 router.get("/my-page", (req, res) => res.render("main/my-page"));
 

@@ -40,6 +40,7 @@ export const io = new Server(server);
 
 app.use('/public', express.static(path.join(__dirname, 'public')));
 
+//'post' : formdata parsing
 app.use(express.urlencoded({ extended: true }));
 
 app.use(sessionMiddleware);

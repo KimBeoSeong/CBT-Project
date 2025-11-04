@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, urlencoded } from "express";
 
 // 페이지 렌더링 전용 라우터
 import pagesRouter from './pages/index.js';
@@ -31,6 +31,8 @@ router.use('/exams', examsRouter);
 router.use('/questions', questionsRouter);
 
 router.use('/test', testRouter);
+
+
 
 router.post('/examRegister', (req, res) => {
  // console.log(req.body);
