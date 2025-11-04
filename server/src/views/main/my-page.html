@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
   <title>마이페이지</title>
   <link rel="stylesheet" href="/public/css/index.css" />
 </head>
+
 <body>
   <header class="top-bar" id="top-bar"></header>
   <h1>마이페이지</h1>
@@ -14,17 +16,20 @@
     <table id="info-table" border="1">
       <thead>
         <tr>
-          <th>이름</th>
-          <th>상태</th>
+          <th>이름</th><td>{{userInfo.username}}</td>
+        </tr><tr>
+          <th>블랙리스트 상태</th><td>{{userInfo.status}}</td>
         </tr>
+        
       </thead>
       <tbody>
-        
+
       </tbody>
     </table>
   </section>
 
   <button type="button" id="goToPage">수정</button>
+
 
   <section id="applied-exams">
     <h2>신청완료된 수험 목록</h2>
@@ -32,48 +37,39 @@
       <thead>
         <tr>
           <th>시험명</th>
-          <th>접수 시작일</th>
-          <th>접수 마감일</th>
-          <th>시험 시작 시간</th>
-          <th>시험 종료 시간</th>
+          <th>응시일</th>
+          <th>수험번호</th>
           <th>상태</th>
         </tr>
       </thead>
       <tbody>
+        {% for fe in finish_exam %}
+        <tr>
+          <td>{{fe.examName}}</td>
+          <td>{{fe.applyDate}}</td>
+          <td>{{fe.candidateId}}</td>
+          <td>{{fe.testStatus}}</td>
+          <td><a href="deleteExam/{{fe.application_id}}">삭제</a></td>
+        </tr>
+        {% endfor%}
       </tbody>
     </table>
   </section>
 
+
   <script src="/public/js/components/header.js"></script>
   <script>
+    // 상세페에지로
     document.querySelector('#goToPage').addEventListener('click', (e) => {
       e.preventDefault();
       window.location.href = '/pages/infoMo';
     });
 
-  
-    // 수험생 기본정보 불러오기
-    fetch('/exam/examineesInfo')
-      .then(res => res.json())
-      .then(data => {
-        const tbody = document.querySelector('#info-table tbody');
-        data.forEach(user => {
-          const row = document.createElement('tr');
-          row.innerHTML = `
-            <td>${user.username}</td>
-            <td>${user.status}</td>
-          `;
-          tbody.appendChild(row);
-        });
-      })
-      .catch(err => {
-        console.error('수험생 데이터 불러오기 실패:', err);
-      });
+
+   
 
 
-
-
-    // 신청한 시험 목록 불러오기
+    // 신청 시험 불러오기 
     const formatDate = (dateStr) => {
       if (!dateStr) return '-';
       const date = new Date(dateStr);
@@ -95,38 +91,7 @@
       };
       return labels[status] || "미정";
     };
-
-    fetch('/exams/my-applies', {
-      method: 'GET'
-    })
-      .then(res => res.json())
-      .then(response => {
-        const examData = response.data;
-
-        console.log(examData);
-        const tbody = document.querySelector('#exam-table tbody');
-        
-        if (!examData || Object.keys(examData).length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">신청한 시험이 없습니다.</td></tr>';
-          return;
-        }
-//  시험명 응시일 수험번호
-        const row = document.createElement('tr');
-        row.innerHTML = `
-          <td>${examData.exam_name || '-'}</td>
-          <td>${formatDate(examData.exam_id)}</td>
-          <td>${formatDate(examData.apply_end_date)}</td>
-          <td>${formatDate(examData.candidate_id)}</td>
-          <td>${formatDate(examData.exam_end_time)}</td>
-          <td>${getStatusLabel(examData.status)}</td>
-        `;
-        tbody.appendChild(row);
-      })
-      .catch(err => {
-        console.error('시험 데이터 불러오기 실패:', err);
-        const tbody = document.querySelector('#exam-table tbody');
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">시험 정보를 불러오는데 실패했습니다.</td></tr>';
-      });
   </script>
 </body>
+
 </html>

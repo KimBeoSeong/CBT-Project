@@ -54,15 +54,10 @@ router.get('/examlist', (req, res) => {
   res.render('admin/admin-examlist');
 });
 
-<<<<<<< HEAD
 // TODO: dashboard 하위 라우트 추가
 router.get('/dashboard/exam/register', (req, res) => {
   res.render('admin/exam-config');
 });
-=======
-//exams/register 로 시험등록 페이지 접속가능 routes/exams/index.js 참조
-
->>>>>>> 25482eb4a15051f2e6643103db9cc56014c1ac82
 
 // TODO: dashboard 하위 라우트 추가
 router.get('/examlist', (req, res) => {
