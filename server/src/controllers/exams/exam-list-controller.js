@@ -1,5 +1,4 @@
 import { formatDate } from "date-fns";
-
 import { pool } from "../../libs/mysql.js";
 import { logger } from "../../libs/winston.js";
 

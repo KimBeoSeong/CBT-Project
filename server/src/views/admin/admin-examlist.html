@@ -19,7 +19,11 @@
     </main>
   </section>
 
-  <script>
+   <script>
+    // onclick 함수 정의
+    function goExamInfo(examId){
+      location.href = `/exams/detail/${examId}`;
+    }
     (async () => {
       try {
         const res = await fetch("/exams/examList", { method: "GET" });
@@ -44,7 +48,7 @@
                 <tr>
                   <td>${exam.exam_id}</td>
                   <td>${exam.subject_type}</td>
-                  <td>${exam.exam_name}</td>
+                  <td onclick="goExamInfo(${exam.exam_id})">${exam.exam_name}</td>
                   <td>${exam.exam_code}</td>
                   <td>${exam.apply_start_date} ~ ${exam.apply_end_date}</td>
                   <td>${exam.exam_start_time} ~ ${exam.exam_end_time}</td>
@@ -72,15 +76,12 @@
         console.error(err);
       }
     })();
-
     // 시험등록 버튼 클릭 시
     document.getElementById("register-btn").addEventListener("click",()=>{
       location.href = "config"
     })
 
-
   </script>
-
 </body>
 
 </html>

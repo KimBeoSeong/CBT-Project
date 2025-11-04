@@ -68,6 +68,7 @@ router.get('/config', (req, res) => {
 
 
 
+
 router.delete('/logout', (req, res) => {
   req.session.destroy((err) => {
     if (err) {
