@@ -26,6 +26,7 @@
       (async () => {
         const urlParams = new URLSearchParams(window.location.search)
 
+        // 시험정보 요청
         const response = await fetch(`/exams/examApply?examNo=${urlParams.get('examNo')}`, {
           method: "POST",
         }).then((res) => res.json());
@@ -68,7 +69,6 @@
             applyCompleteBtn.disabled = false;
           }else{
             applyCompleteBtn.disabled = true;
-
           }
         })
       })();

@@ -25,6 +25,7 @@
         const urlParams = new URLSearchParams(window.location.search)
         console.log(urlParams.get('examNo'))
 
+        // 시험 정보, 수험자 정보 요청
         const response = await fetch(`/exams/examCheck?examNo=${urlParams.get('examNo')}`, {
           method: "POST",
         }).then((res) => res.json());
@@ -87,6 +88,7 @@
         applyCompleteBtns.addEventListener("click", () => {
           if(confirm('정말로 시험을 신청하시겠습니까?')){
             (async () =>{
+              // 수험 번호 발급 요청
               const response = await fetch('/exams/applyComplete', {
                 method: "POST",
                 headers: {
@@ -94,7 +96,6 @@
                 },
                 body: JSON.stringify({examInfo: examInfo, examineeInfo: examineeInfo}),
               }).then((res) => res.json());
-              console.log(response);
               alert(`신청이 완료 되었습니다. 수험번호: ${response.candidateId}`);
               location.href = '/pages/my-page';
               

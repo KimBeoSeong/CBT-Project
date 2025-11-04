@@ -1,6 +1,5 @@
 import { formatDate } from "date-fns";
 import { pool } from "../../libs/mysql.js";
-import { examList } from "../../mocks/exam-list.js";
 
 export const examApplyController = async (req, res) => {
 

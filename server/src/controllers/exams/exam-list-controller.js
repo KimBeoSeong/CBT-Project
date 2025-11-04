@@ -2,7 +2,7 @@ import { formatDate } from "date-fns";
 import { pool } from "../../libs/mysql.js";
 
 export const examListController = async (req, res) => {
-  // 시험 목록
+  // 시험 목록(초안(draft) 제외)
   const [examList] = await pool.query("select * from exam_session where status != 'draft' order by exam_start_time desc");
 
   // datetime 형태 포맷
