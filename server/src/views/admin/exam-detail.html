@@ -19,7 +19,7 @@
 
     <script>
     (async()=>{
-        const res = await fetch("/exams/examinfo",{method:"GET"})
+        const res = await fetch("/exams/detail/:id",{method:"GET"})
         const { data } = await res.json();
 
         let template = `
