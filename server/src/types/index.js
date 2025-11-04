@@ -39,7 +39,7 @@
  * ExamSession - 각 시험 정보
  * @typedef {Object} ExamSession
  * @property {number} exam_id - 시험 고유 번호
- * @property {string} exam_type - 시험 종류
+ * @property {string} subject_type - 시험 종류
  * @property {string} exam_name - 시험 이름
  * @property {string} exam_code - 시험 식별 코드
  * @property {string} apply_start_date - 접수 시작 날짜
