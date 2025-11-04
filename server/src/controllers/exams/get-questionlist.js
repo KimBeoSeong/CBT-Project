@@ -13,11 +13,11 @@ export const __dirname = path.dirname(__filename);
 
 export const getExamQuestionList = async (req, res) => {
     const { subject } = req.query;
-    if (!subject) return res.status(400).send('과목이 없습니다.');
+    if (!subject) return res.status(400).send('선택된 시험이 없습니다.');
 
     try {
         const [rows] = await pool.query(
-            'SELECT qBank_id, title, qType, qScore FROM exam_q WHERE subject = ?',
+            'SELECT qBank_id, title, qType, qScore FROM question_bank WHERE subject = ?',
             [subject]
         );
 

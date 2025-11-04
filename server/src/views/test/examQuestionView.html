@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시험문제 출력 뷰</title>
+    <script>
+
+    </script>
+</head>
+
+<body>
+    <form id="submit-form">
+        <table border="">
+            <tr>
+                <td>문제 제목</td>
+                <td>{{pd.title}}</td>
+            </tr>
+            <tr>
+                <td>문제 유형</td>
+                <td>{{pd.qType}}</td>
+            </tr>
+            <tr>
+                <td>배점</td>
+                <td>{{pd.qScore}}</td>
+            </tr>
+            <tr>
+                <td>문제 본문</td>
+                <td>{{pd.description}}</td>
+            </tr>
+
+
+
+            {%if pd.qType == "multiple"%}
+            <!--객관식-->
+            <tr>
+                <td>1번 보기</td>
+                <td>{{pd.option1}}</td>
+            </tr>
+            <tr>
+                <td>2번 보기</td>
+                <td>{{pd.option2}}</td>
+            </tr>
+            <tr>
+                <td>3번 보기</td>
+                <td>{{pd.option3}}</td>
+            </tr>
+            <tr>
+                <td>4번 보기</td>
+                <td>{{pd.option4}}</td>
+            </tr>
+            <tr>
+                <td>정답</td>
+                <td>
+                    <select name="examAnswer">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </td>
+
+
+
+                {%elif pd.qType == "array"%}
+                <!--배열형-->
+            <tr>
+                <td>1번 보기</td>
+                <td>{{pd.option1}}</td>
+            </tr>
+            <tr>
+                <td>2번 보기</td>
+                <td>{{pd.option2}}</td>
+            </tr>
+            <tr>
+                <td>3번 보기</td>
+                <td>{{pd.option3}}</td>
+            </tr>
+            <tr>
+                <td>4번 보기</td>
+                <td>{{pd.option4}}</td>
+            </tr>
+
+            <tr>
+                <td colspan="2">정답</td>
+
+                <!-- <td>   //베타때 풀고 답 합치기
+                <select name="examAnswer">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </td>
+            <td>
+                <select name="examAnswer2">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </td>
+            <td>
+                <select name="examAnswer3">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </td>
+            <td>
+                <select name="examAnswer4">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </td> 나중에 밑에 있는 코드 지우고 주석 빼기-->
+                <td><input type="text" name="examAnswer" value="{{ examAnswer | default('') }}"></td>
+
+
+                {%else%}
+                <!--주관식-->
+            <tr>
+                <td colspan="2">정답</td>
+                <td><input type="text" name="examAnswer" value="{{ examAnswer | default('') }}"></td>
+
+
+                {%endif%}
+            </tr>
+            <tr>
+                <td colspan="2"><input type="submit" value="작성" id="submit-button"></td>
+            </tr>
+        </table>
+        <input type="hidden" name="qBank_id" value="{{pd.qBank_id}}"/>
+    </form>
+    {% if (id-1)!=0%}
+    <a href="/test/examQuestionsLoad/{{examId}}/{{id-1}}">이전</a>
+    {%endif%}
+    {% if (id-1) != 19 %}
+    
+    <a href="/test/examQuestionsLoad/{{examId}}/{{id+1}}">다음</a>
+    {%endif%}
+    <a href="/test/제출">제출</a>
+    
+    <script>
+        document.querySelector('#submit-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const formData = Object.fromEntries(new FormData(e.target));
+            const answered = { [formData.qBank_id]: [formData.examAnswer] }
+
+            const allAnswers = JSON.parse(localStorage.getItem('answers'));
+
+            const bind = { ...allAnswers, ...answered };
+            localStorage.setItem('answers', JSON.stringify(bind));
+
+            console.log(localStorage.getItem('answers'));
+        })
+    </script>
+</body>
+
+</html>

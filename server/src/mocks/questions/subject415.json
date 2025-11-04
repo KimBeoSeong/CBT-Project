@@ -6,5 +6,6 @@
   "answer": "25",
   "description": "5*5는 뭐야",
   "qScore": "25",
-  "qname": "subject415"
+  "qname": "subject415",
+  "solution" : "이건 정답해설"
 }

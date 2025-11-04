@@ -44,6 +44,7 @@
   <form id="inputExamDetail">
     시험이름:
     <select id = "examList" name="examList">
+      <option value="">-시험을선택해주세요-</option>
       <option value="subject1">정보처리기능사</option>
       <option value="subject2">컴퓨터활용능력</option>
       <option value="subject3">정보보안기사</option>
@@ -316,7 +317,7 @@
               const subject = e.target.value;
 
               if (!subject) {
-                questionListArea.innerHTML = "<p>과목을 선택하세요.</p>";
+                questionListArea.innerHTML = "<p>시험을 선택하세요.</p>";
                 return;
               }
 

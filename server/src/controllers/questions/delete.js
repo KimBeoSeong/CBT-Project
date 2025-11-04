@@ -18,7 +18,7 @@ export const deleteQuestion = async (req, res) => {
 
   try {
     const [rows] = await pool.query(
-      `SELECT qname FROM exam_q WHERE qBank_id IN (?)`,
+      `SELECT qname FROM question_bank WHERE qBank_id IN (?)`,
       [ids]
     );
 
@@ -37,7 +37,7 @@ export const deleteQuestion = async (req, res) => {
       }
     }
 
-    await pool.query(`DELETE FROM exam_q WHERE qBank_id IN (?)`, [ids]);
+    await pool.query(`DELETE FROM question_bank WHERE qBank_id IN (?)`, [ids]);
     
     console.log(" DB 삭제 성공");
     res.redirect("/questions/");
