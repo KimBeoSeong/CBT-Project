@@ -3,12 +3,6 @@ import { Router } from "express";
 import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
 import { pool } from "../../libs/mysql.js";
 import { getAllQuestions } from "../../controllers/questions/list.js";
-
-import { getExamineesController } from "#controllers/admin/get-examinees-controller.js";
-import { getExamineeInfo } from "#controllers/admin/get-examinee-info.js";
-import { putBannedController } from "#controllers/admin/put-banned-controller.js";
-
-import { getAllQuestions } from "../../controllers/questions/list.js";
 import { getExamineesController } from "../../controllers/admin/get-examinees-controller.js";
 import { getExamineeInfo } from "../../controllers/admin/get-examinee-info.js";
 import { putBannedController } from "../../controllers/admin/put-banned-controller.js";
@@ -51,7 +45,7 @@ router.get('/get-students', async (req, res) => {
 });
 
 //문제 조회
-router.get('/questions',getAllQuestions);
+router.get('/questions', getAllQuestions);
 
 //모니터링
 router.get('/moniterling', (req, res) => {
@@ -60,15 +54,17 @@ router.get('/moniterling', (req, res) => {
 
 //관리자 시험목록
 router.get('/examlist', (req, res) => {
+  
   res.render('admin/admin-examlist');
 });
 
 //exams/register 로 시험등록 페이지 접속가능 routes/exams/index.js 참조
 
 
-// TODO: dashboard 하위 라우트 추가
-router.get('/examlist', (req, res) => {
-  res.render('admin/admin-examlist');
+// 시험등록
+router.get('/config', (req, res) => {
+  res.render('admin/exam-config');
+  //res.send('fewfewfewfew')
 });
 
 router.get('/examinee', (req, res) => {
@@ -84,7 +80,6 @@ router.get('/examineesList', getExamineesController);
 router.get('/examineeInfo', getExamineeInfo);
 
 router.put('/toggleBanned', putBannedController);
-
 
 router.delete('/logout', (req, res) => {
   req.session.destroy((err) => {

@@ -12,10 +12,6 @@ export const userLoginController = async (req, res) => {
   try {
     const { id, password } = req.body;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> origin/feature/question-register
     if (!id || !password) {
       return res.status(400).json({
         success: false,
@@ -28,12 +24,6 @@ export const userLoginController = async (req, res) => {
       "SELECT user_id, id, password_hash, role, email FROM examinee_user WHERE id = ?",
       [id]
     );
-<<<<<<< HEAD
-=======
-    const [rows] = await pool.query("select * from examinee_user where id = ?", [id]);
->>>>>>> origin/feature/examApply
-=======
->>>>>>> origin/feature/question-register
 
     if (rows.length === 0) {
       return res

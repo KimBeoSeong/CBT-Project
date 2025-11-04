@@ -2,8 +2,6 @@
  * Node modules
  */
 import { Router } from "express";
-import { fileURLToPath } from "url";
-import path from "path";
 
 /**
  * Custom modules
