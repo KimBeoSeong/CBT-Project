@@ -6,7 +6,7 @@ const header = document.querySelector("#top-bar");
     credentials: 'include',
   }).then((res) => res.json());
 
-  // console.log(response);
+  console.log(response);
 
   const { isLoggedIn, user } = response;
 
@@ -28,10 +28,14 @@ const header = document.querySelector("#top-bar");
       <div>
         <ul class="auth-nav">
 <<<<<<< HEAD
+<<<<<<< HEAD
           <li><a href="/pages/examList">시험목록</a></li>
 =======
           <li><a href="/pages/examList">시험 목록</a></li>
 >>>>>>> origin/feature/examApply
+=======
+          <li><a href="/pages/examList">시험목록</a></li>
+>>>>>>> origin/feature/question-register
           <li><a href="/pages/admin/login">관리자 로그인</a></li>
           <li><a href="/pages/login">개인 로그인</a></li>
           <li><a href="/pages/auth">회원가입</a></li>

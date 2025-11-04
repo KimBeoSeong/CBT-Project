@@ -2,13 +2,31 @@ import { formatDate } from "date-fns";
 import { pool } from "../../libs/mysql.js";
 
 export const examApplyController = async (req, res) => {
-  const [examInfo] = await pool.query(`select * from exam_session where exam_id = ?`, [req.query.examNo]);
+  /* const [row] = await pool.query(`select * from exam where id = ${examId}`);
 
   // datetime 형태 포맷
+  row[0].exam_date = formatDate(new Date(row[0].exam_date), "yyyy-MM-dd HH:mm");
+  row[0].exam_date = formatDate(new Date(row[0].exam_date), "yyyy-MM-dd HH:mm");
+
+  row[0].application_start = formatDate(
+    new Date(row[0].application_start),
+    "yyyy-MM-dd HH:mm"
+  );
+
+  row[0].application_end = formatDate(
+    new Date(row[0].application_end),
+    "yyyy-MM-dd HH:mm"
+  ); */
+
+  // 신청 시험
+  const examId = req.query.examNo
+  const examInfo = examList.filter(e => e.exam_id == examId)
+  console.log(examInfo[0])
+
   examInfo[0].apply_start_date = formatDate(new Date(examInfo[0].apply_start_date), "yyyy-MM-dd HH:mm");
   examInfo[0].apply_end_date = formatDate(new Date(examInfo[0].apply_end_date), "yyyy-MM-dd HH:mm");
   examInfo[0].exam_start_time = formatDate(new Date(examInfo[0].exam_start_time), "yyyy-MM-dd HH:mm");
   examInfo[0].exam_end_time = formatDate(new Date(examInfo[0].exam_end_time), "yyyy-MM-dd HH:mm");
   
-  res.json({ examInfo: examInfo[0] });
+  res.json({ data: examInfo[0] });
 };

@@ -10,11 +10,12 @@ import { logger } from "../../libs/winston.js";
  */
 export const userLoginController = async (req, res) => {
   try {
-
-    console.log('userLoginController 진입했어요')
     const { id, password } = req.body;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> origin/feature/question-register
     if (!id || !password) {
       return res.status(400).json({
         success: false,
@@ -24,12 +25,15 @@ export const userLoginController = async (req, res) => {
 
     /** @type {[ExamineeUser[]]} */
     const [rows] = await pool.query(
-      "SELECT user_id, id, password_hash, role, email, username FROM examinee_user WHERE id = ?",
+      "SELECT user_id, id, password_hash, role, email FROM examinee_user WHERE id = ?",
       [id]
     );
+<<<<<<< HEAD
 =======
     const [rows] = await pool.query("select * from examinee_user where id = ?", [id]);
 >>>>>>> origin/feature/examApply
+=======
+>>>>>>> origin/feature/question-register
 
     if (rows.length === 0) {
       return res
@@ -37,16 +41,10 @@ export const userLoginController = async (req, res) => {
         .json({ success: false, message: "일치하는 정보가 없습니다." });
     }
 
-    const { user_id, password_hash, role, email, username } = rows[0];
+    const { user_id, password_hash, role, email} = rows[0];
 
-    // const isMatch = await bcrypt.compare(password, password_hash);
-    // if (!isMatch) {
-    //   return res
-    //     .status(401)
-    //     .json({ success: false, message: "일치하는 정보가 없습니다." });
-    // }
-
-    if (password_hash !== password) {
+    const isMatch = await bcrypt.compare(password, password_hash);
+    if (!isMatch) {
       return res
         .status(401)
         .json({ success: false, message: "일치하는 정보가 없습니다." });

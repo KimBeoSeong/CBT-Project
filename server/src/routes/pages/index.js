@@ -1,10 +1,6 @@
 // src/routes/files.js
 
 import { Router } from "express";
-import { getMyExamApplies } from "../../controllers/exams/get-my-exam-applies.js";
-import { loadExamineeInfo } from "../../controllers/auth/load_ExamineeInfo.js";
-import { pool } from "../../libs/mysql.js";
-
 
 /**
  * 해당 라우터는 `/pages/*`로 접속
@@ -33,8 +29,12 @@ router.get("/deleteExam/:application_id", async (req,res)=>{
   await pool.query(`DELETE FROM examinee_applies WHERE application_id IN (?)`, [aId]);
    
    
-  console.log("나 쿼리문 지나서 데이터 지웠어 아이디는 ",application_id)
+  console.log("나 쿼리문 지나서 데이터 지웠어 아이디는 ", req.params.application_id);
+
+  // TODO: res.send res.json이 됐든 간에 응답은 무조건 보낼 것
 })
+
+router.get("/my-page", (req, res) => res.render("main/my-page"));
 
 
 /**
@@ -55,6 +55,8 @@ router.get("/logout", (req, res) => {
   req.session.destroy();
   res.redirect("/pages");
 })
+
+router.get('/agreement', (req, res) => res.render('auth/agreementPage'));
 
 /**
  * 시험 관련 페이지

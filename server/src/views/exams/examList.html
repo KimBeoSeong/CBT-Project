@@ -14,7 +14,7 @@
     <h1>수험자 시험조회 페이지</h1>
     <table border="" id="exam-list"></table>
 
-    <!--상단바-->
+    <!--상단바-->>
     <section id="data-result"></section>
     <script src="/public/js/components/header.js"></script>
     <script>
@@ -57,25 +57,10 @@
 
         // 시험 목록 조인
         template += examList
-          .map(
-            ({
-              exam_id,
-              subject_type,
-              exam_name,
-              exam_code,
-              apply_start_date,
-              apply_end_date,
-              exam_start_time,
-              exam_end_time,
-              status,
-            }) => {
-              let applyStatus = getApplyStatus(
-                exam_id,
-                apply_start_date,
-                apply_end_date
-              );
-
-              return `<tr>
+          .map(({ exam_id, subject_type, exam_name, exam_code, apply_start_date, apply_end_date, exam_start_time, exam_end_time, status}) => {
+            let applyStatus = getApplyStatus(exam_id, apply_start_date, apply_end_date);
+            
+            return `<tr>
                 <td>${exam_name}</td>
                 <td>${apply_start_date} ~ ${apply_end_date}</td>
                 <td>${exam_start_time} ~ ${exam_end_time}</td>

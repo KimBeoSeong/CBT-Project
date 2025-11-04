@@ -8,6 +8,11 @@ import { getExamineesController } from "#controllers/admin/get-examinees-control
 import { getExamineeInfo } from "#controllers/admin/get-examinee-info.js";
 import { putBannedController } from "#controllers/admin/put-banned-controller.js";
 
+import { getAllQuestions } from "../../controllers/questions/list.js";
+import { getExamineesController } from "../../controllers/admin/get-examinees-controller.js";
+import { getExamineeInfo } from "../../controllers/admin/get-examinee-info.js";
+import { putBannedController } from "../../controllers/admin/put-banned-controller.js";
+
 /**
  * 해당 라우터는 `/admin/*`로 접속
  */
@@ -58,26 +63,14 @@ router.get('/examlist', (req, res) => {
   res.render('admin/admin-examlist');
 });
 
-// TODO: dashboard 하위 라우트 추가
-router.get('/dashboard/exam/register', (req, res) => {
-  res.render('admin/exam-config');
-});
+//exams/register 로 시험등록 페이지 접속가능 routes/exams/index.js 참조
+
 
 // TODO: dashboard 하위 라우트 추가
 router.get('/examlist', (req, res) => {
   res.render('admin/admin-examlist');
 });
 
-router.delete('/logout', (req, res) => {
-  req.session.destroy((err) => {
-    if (err) {
-      console.error("세션 삭제 중 오류 발생:", err);
-      return res.status(500).json({ message: "로그아웃 실패" });
-    }
-
-    return res.status(200).json({ message: "로그아웃 성공" });
-  });
-});
 router.get('/examinee', (req, res) => {
   res.render('admin/examinees-list');
 });
@@ -92,5 +85,16 @@ router.get('/examineeInfo', getExamineeInfo);
 
 router.put('/toggleBanned', putBannedController);
 
+
+router.delete('/logout', (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      console.error("세션 삭제 중 오류 발생:", err);
+      return res.status(500).json({ message: "로그아웃 실패" });
+    }
+
+    return res.status(200).json({ message: "로그아웃 성공" });
+  });
+});
 
 export default router;
