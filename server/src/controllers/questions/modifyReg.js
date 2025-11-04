@@ -13,7 +13,7 @@ const __dirname = path.dirname(__filename);
  * @param {import('express').Response} res
  */
 export const modifyReg = async (req, res) => {
-  const { id, title, subject, qAnswer, description, nowpage,qType,qScore} = req.body;
+  const { qBank_id, title, subject, qAnswer, description, nowpage,qType,qScore} = req.body;
     let answer = qAnswer;
     if (qType === "array") {
         const { answer1, answer2, answer3 } = req.body;
@@ -23,8 +23,8 @@ export const modifyReg = async (req, res) => {
   try {
     // 기존 qname 가져오기
     const [[oldData]] = await pool.query(
-      `SELECT qname FROM exam_q WHERE id = ?`,
-      [id]
+      `SELECT qname FROM exam_q WHERE qBank_id = ?`,
+      [qBank_id]
     );
     const oldQname = oldData.qname;
 
@@ -44,10 +44,10 @@ export const modifyReg = async (req, res) => {
     }
 
         // 새 qname 및 DB 업데이트
-        const qname = subject + id;
+        const qname = subject + qBank_id;
         await pool.query(
-            `UPDATE exam_q SET title = ?, subject = ?,qType = ? ,answer = ?,qScore = ? ,qname = ? WHERE id = ?`,
-            [title, subject,qType ,answer, qScore, qname, id]
+            `UPDATE exam_q SET title = ?, subject = ?,qType = ? ,answer = ?,qScore = ? ,qname = ? WHERE qBank_id = ?`,
+            [title, subject,qType ,answer, qScore, qname, qBank_id]
         );
 
         let option1, option2, option3, option4;
@@ -60,7 +60,7 @@ export const modifyReg = async (req, res) => {
             option3 = m_option3;
             option4 = m_option4;
 
-            questionData = { id, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
+            questionData = { qBank_id, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
         }
         else if (qType === "array") {
             const { a_option1, a_option2, a_option3, a_option4 } = req.body;
@@ -69,16 +69,16 @@ export const modifyReg = async (req, res) => {
             option3 = a_option3;
             option4 = a_option4;
 
-            questionData = { id, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
+            questionData = { qBank_id, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
         }
         else {
-            questionData = { id, title, subject, qType, answer, description, qScore, qname };
+            questionData = { qBank_id, title, subject, qType, answer, description, qScore, qname };
         }
 
         await createJson(questionData);
         
 
-        console.log(' 문제갱신 성공:', id);
+        console.log(' 문제갱신 성공:', qBank_id);
         res.redirect(`/questions/detail/${qname}/${nowpage}`);
         //res.json({ chk: true, qname, nowpage });
     } catch (err) {

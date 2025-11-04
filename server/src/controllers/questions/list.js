@@ -18,7 +18,7 @@ export const getAllQuestions = async (req, res) => {
 
     try {
         const [rows] = await pool.query(
-            `SELECT * FROM exam_q ORDER BY id DESC LIMIT ?, ?`,
+            `SELECT * FROM exam_q ORDER BY qBank_id DESC LIMIT ?, ?`,
             [start, limit]
         );
         const [[{ tot }]] = await pool.query(`SELECT COUNT(*) AS tot FROM exam_q`);
@@ -65,7 +65,7 @@ export const searchQuestions = async (req, res) => {
             params.push(qType);
         }
 
-        sql += ' ORDER BY id DESC LIMIT ?, ?';
+        sql += ' ORDER BY qBank_id DESC LIMIT ?, ?';
         params.push(start, limit);
 
         const [rows] = await pool.query(sql, params);

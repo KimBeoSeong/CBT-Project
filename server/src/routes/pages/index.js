@@ -57,4 +57,6 @@ router.get('/examAwait', (req,res)=> res.render('test/examAwait'));
 
 router.get('/examinee/answerSheet', (req,res)=> res.render('test/examineeAnswerSheet'));
 
+router.get('/verify', (req, res) => res.render('test/verify'))
+
 export default router;

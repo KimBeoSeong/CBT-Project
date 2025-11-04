@@ -53,6 +53,11 @@ router.get('/searchQuestions', searchQuestions);
 //문제 출력
 router.get('/examQuestionsLoad/:id',examQuestionsLoad)
 
+
+
+//답 전송 나중에 다른곳으로 빼기
+//router.post('/getExamAnswer',getExamAnswer)
+
 // 문제 목록 보기 제일 밑에 두기
 router.get('/', getAllQuestions);
 

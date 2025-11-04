@@ -13,11 +13,12 @@ const __dirname = path.dirname(__filename);
  */
 export const deleteQuestion = async (req, res) => {
   const ids = req.body.ids;
+  console.log(ids)
   if (!ids) return res.send("삭제할 항목이 없습니다.");
 
   try {
     const [rows] = await pool.query(
-      `SELECT qname FROM exam_q WHERE id IN (?)`,
+      `SELECT qname FROM exam_q WHERE qBank_id IN (?)`,
       [ids]
     );
 
@@ -27,7 +28,7 @@ export const deleteQuestion = async (req, res) => {
         "../../mocks/questions",
         `${row.qname}.json`
       );
-
+      console.log(jsonPath)
       try {
         await fs.unlink(jsonPath);
         console.log(`파일 삭제 성공: ${row.qname}.json`);
@@ -36,7 +37,7 @@ export const deleteQuestion = async (req, res) => {
       }
     }
 
-    await pool.query(`DELETE FROM exam_q WHERE id IN (?)`, [ids]);
+    await pool.query(`DELETE FROM exam_q WHERE qBank_id IN (?)`, [ids]);
     
     console.log(" DB 삭제 성공");
     res.redirect("/questions/");

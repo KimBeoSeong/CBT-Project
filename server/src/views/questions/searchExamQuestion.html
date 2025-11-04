@@ -1,0 +1,14 @@
+<table border="1">
+    <tr>
+        <td>{{ subject }} 시험의 문제 목록</td>
+    </tr>
+    {% for item in questions %}
+    <tr align="center">
+        <td>{{item.qBank_id}}</td>
+        <td>{{item.title}}</td>
+        <td>{{item.qType}}</td>
+        <td>{{item.qScore}}</td>
+        
+    </tr>
+    {% endfor %}
+</table>

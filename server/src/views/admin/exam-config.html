@@ -6,41 +6,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>시험설정</title>
-</head>
-
-<body>
-  <h3>시험 등록 설정</h3>
-  <!-- 시험시간 설정 + 시험기능까지 추가 -->
-  <form id="inputExamDetail">
-    시험이름:
-    <select name="examList">
-      <option value="정보처리기능사">정보처리기능사</option>
-      <option value="컴퓨터활용능력">컴퓨터활용능력</option>
-      <option value="정보보안기사">정보보안기사</option>
-      <option value="웹디자인개발기능사">웹디자인개발기능사</option>
-      <option value="컴퓨터활용능력1급">컴퓨터활용능력1급</option>
-    </select>
-    <br>
-    응시일: <input type="date" name="examTakenDate" id="examTakenDate"><br>
-    접수기간: <input type="datetime-local" name="examStartDate" id="examStartDate"> ~ <input type="datetime-local"
-      name="examEndDate" id="examEndDate">
-    <br>
-    시험시간: <input type="range" id="examTime" name="examTime" min="0" max="300" step="5" value="60"
-      oninput="document.getElementById('timeDisplay').textContent = this.value + '분'">
-    <span id="timeDisplay">60분</span>
-  </form>
-  <button type="submit">등록</button>
-  <hr>
-
-
-  <h3>문제 담기</h3>
-  <form id="questionBucket">
-    <!-- 시험 문제 번호 입력칸에 문제 ID입력
-    문제를 시험문제 입력칸에 입력할 때마다 배점 합계란에 배점이 합산되어 출력됨 -->
-    <!-- 번호 1,2,~20번까지 전부
-    등록할 문제 (문제 ID) 입력하면 자동 등록 -->
-
-    <style>
+  <style>
       .grid-container {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -70,57 +36,48 @@
         margin-bottom: 10px;
       }
     </style>
-    </head>
+</head>
 
-    <body>
+<body>
+  <h3>시험 등록 설정</h3>
+  <!-- 시험시간 설정 + 시험기능까지 추가 -->
+  <form id="inputExamDetail">
+    시험이름:
+    <select id = "examList" name="examList">
+      <option value="subject1">정보처리기능사</option>
+      <option value="subject2">컴퓨터활용능력</option>
+      <option value="subject3">정보보안기사</option>
+      <option value="subject4">웹디자인개발기능사</option>
+      <option value="subject5">컴퓨터활용능력1급</option>
+    </select>
+    <br>
+    응시일: <input type="date" name="examTakenDate" id="examTakenDate"><br>
+    접수기간: <input type="datetime-local" name="examStartDate" id="examStartDate"> ~ <input type="datetime-local"
+      name="examEndDate" id="examEndDate">
+    <br>
+    시험시간: <input type="range" id="examTime" name="examTime" min="0" max="300" step="5" value="60"
+      oninput="document.getElementById('timeDisplay').textContent = this.value + '분'">
+    <span id="timeDisplay">60분</span>
+  </form>
+  <button type="submit">등록</button>
+  <hr>
+  
+
+  <h3>문제 담기</h3>
+  <form id="questionBucket">
+    <!-- 시험 문제 번호 입력칸에 문제 ID입력
+    문제를 시험문제 입력칸에 입력할 때마다 배점 합계란에 배점이 합산되어 출력됨 -->
+    <!-- 번호 1,2,~20번까지 전부
+    등록할 문제 (문제 ID) 입력하면 자동 등록 -->
+
 
       <div class="grid-container">
         <!-- 왼쪽: 문제 불러오기 -->
         <div>
-          <div class="section-title">-- 문제 불러오기</div>
-          <table id="questionTable">
-            <thead>
-              <tr>
-                <th>문제 ID</th>
-                <th>질문</th>
-                <th>보기</th>
-                <th>정답</th>
-                <th>배점</th>
-                <th>해설</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- 예시 데이터 -->
-              <tr>
-                <td>Q1</td>
-                <td>HTML의 기본 구조를 설명하시오.</td>
-                <td>
-                  ① head<br>
-                  ② body<br>
-                  ③ html<br>
-                  ④ title
-                </td>
-                <td>③</td>
-                <td>5</td>
-                <td>HTML은 head와 body를 포함하는 html 태그로 구성됨</td>
-              </tr>
-              <tr>
-                <td>Q2</td>
-                <td>JavaScript에서 클로저란?</td>
-                <td>
-                  ① 함수 내부의 함수<br>
-                  ② 외부 변수 접근<br>
-                  ③ 전역 변수<br>
-                  ④ 이벤트 핸들러
-                </td>
-                <td>②</td>
-                <td>10</td>
-                <td>클로저는 외부 함수의 변수에 접근할 수 있는 내부 함수</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="section-title">-- 문제 목록</div>
+          <div id="questionListArea">{%include "questions/searchExamQuestion.html"%}</div>
         </div>
-
+        
         <!-- 오른쪽: 문제 입력 -->
         <div>
           <div class="section-title">-- 문제 입력</div>
@@ -139,24 +96,38 @@
         </div>
       </div>
 
-      <script>
-        const questionData = {
-          Q1: {
-            question: "HTML의 기본 구조를 설명하시오.",
-            choices: ["head", "body", "html", "title"],
-            answer: "③",
-            score: 5,
-            explanation: "HTML은 head와 body를 포함하는 html 태그로 구성됨"
-          },
-          Q2: {
-            question: "JavaScript에서 클로저란?",
-            choices: ["함수 내부의 함수", "외부 변수 접근", "전역 변수", "이벤트 핸들러"],
-            answer: "②",
-            score: 10,
-            explanation: "클로저는 외부 함수의 변수에 접근할 수 있는 내부 함수"
-          }
-        };
+     
 
+
+      배점: <input type="text" name="questionScore" id="questionScore" readonly><br>
+
+      <br><br>
+      담은 문제 목록:<br><br>
+      <div id="questionList">
+        문제목록은 여기 표시
+      </div>
+      <br>
+      배점 합계: <span id="totalScore">0</span>점
+      <br>
+
+      <button type="button" id="addQuestion">문제담기</button>
+      <br>
+
+  </form>
+  <br>
+  <footer>
+    담은 문제 등록 미구현<br>
+    문제 20개 선택 후 등록하기 버튼 클릭으로 시험 등록, 등록후 시험 목록 페이지로 이동
+    문제 20개 미만 선택, 배점 합이 100점과 불일치, 시험 정보 미입력, 시험명 중복, 응시일, 접수기간이 유효하지 않을경우 등록불가 메시지로 해당 사유 출력
+    <br>
+    <button type="submit" name="registerQuestion" id="registerQuestion">등록</button>
+  </footer>
+
+  
+
+<script>
+  
+      //문제담기 코드
         const inputTableBody = document.querySelector("#inputTable tbody");
 
         for (let i = 1; i <= 20; i++) {
@@ -189,42 +160,9 @@
 
           inputTableBody.appendChild(row);
         }
-      </script>
 
-
-      배점: <input type="text" name="questionScore" id="questionScore" readonly><br>
-
-      <br><br>
-      담은 문제 목록:<br><br>
-      <div id="questionList">
-        문제목록은 여기 표시
-      </div>
-      <br>
-      배점 합계: <span id="totalScore">0</span>점
-      <br>
-
-      <button type="button" id="addQuestion">문제담기</button>
-      <br>
-
-  </form>
-  <br>
-  <footer>
-    담은 문제 등록 미구현<br>
-    문제 20개 선택 후 등록하기 버튼 클릭으로 시험 등록, 등록후 시험 목록 페이지로 이동
-    문제 20개 미만 선택, 배점 합이 100점과 불일치, 시험 정보 미입력, 시험명 중복, 응시일, 접수기간이 유효하지 않을경우 등록불가 메시지로 해당 사유 출력
-    <br>
-    <button type="submit" name="registerQuestion" id="registerQuestion">등록</button>
-  </footer>
-
-  <script>
-
-
-
-
-    // 시험일 등록, 응시 가능 일자 값을 post로 /examRegister로 보냄.
-    document
-      .querySelector("#inputExamDetail")
-      .addEventListener("submit", async (e) => {
+   // 시험일 등록, 응시 가능 일자 값을 post로 /examRegister로 보냄.
+    document.querySelector("#inputExamDetail").addEventListener("submit", async (e) => {
         e.preventDefault();
 
         const formData = new FormData(e.target);
@@ -334,11 +272,6 @@
       // 시험 목록 페이지로 이동
       window.location.href = "/admin/exam/list";
     });
-
-
-  </script>
-<!-- Code injected by live-server -->
-<script>
 	// <![CDATA[  <-- For SVG support
 	if ('WebSocket' in window) {
 		(function () {
@@ -374,6 +307,31 @@
 		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
 	}
 	// ]]>
+
+
+  const examSelect = document.getElementById("examList");
+            const questionListArea = document.getElementById("questionListArea");
+
+            examSelect.addEventListener("change", async (e) => {
+              const subject = e.target.value;
+
+              if (!subject) {
+                questionListArea.innerHTML = "<p>과목을 선택하세요.</p>";
+                return;
+              }
+
+              try {
+                // 서버에서 HTML 조각을 불러오기
+                const res = await fetch(`/exams/searchExamQuestion?subject=${subject}`);
+                if (!res.ok) throw new Error("서버 응답 오류");
+
+                const html = await res.text();
+                questionListArea.innerHTML = html; // 불러온 HTML로 교체
+              } catch (err) {
+                console.error(err);
+                questionListArea.innerHTML = "<p style='color:red'>문제를 불러오는 중 오류가 발생했습니다.</p>";
+              }
+            });
 </script>
 </body>
 
