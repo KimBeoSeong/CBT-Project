@@ -1,97 +1,14 @@
 <!DOCTYPE html>
-<html lang="ko">
-
-<head>
-  <meta charset="UTF-8" />
-  <title>마이페이지</title>
-  <link rel="stylesheet" href="/public/css/index.css" />
-</head>
-
-<body>
-  <header class="top-bar" id="top-bar"></header>
-  <h1>마이페이지</h1>
-
-  <section id="examinee-info">
-    <h2>수험생 기본정보</h2>
-    <table id="info-table" border="1">
-      <thead>
-        <tr>
-          <th>이름</th><td>{{userInfo.username}}</td>
-        </tr><tr>
-          <th>블랙리스트 상태</th><td>{{userInfo.status}}</td>
-        </tr>
-        
-      </thead>
-      <tbody>
-
-      </tbody>
-    </table>
-  </section>
-
-  <button type="button" id="goToPage">수정</button>
-
-
-  <section id="applied-exams">
-    <h2>신청완료된 수험 목록</h2>
-    <table id="exam-table" border="1">
-      <thead>
-        <tr>
-          <th>시험명</th>
-          <th>응시일</th>
-          <th>수험번호</th>
-          <th>상태</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for fe in finish_exam %}
-        <tr>
-          <td>{{fe.examName}}</td>
-          <td>{{fe.applyDate}}</td>
-          <td>{{fe.candidateId}}</td>
-          <td>{{fe.testStatus}}</td>
-          <td><a href="deleteExam/{{fe.application_id}}">삭제</a></td>
-        </tr>
-        {% endfor%}
-      </tbody>
-    </table>
-  </section>
-
-
-  <script src="/public/js/components/header.js"></script>
-  <script>
-    // 상세페에지로
-    document.querySelector('#goToPage').addEventListener('click', (e) => {
-      e.preventDefault();
-      window.location.href = '/pages/infoMo';
-    });
-
-
-   
-
-
-    // 신청 시험 불러오기 
-    const formatDate = (dateStr) => {
-      if (!dateStr) return '-';
-      const date = new Date(dateStr);
-      return new Intl.DateTimeFormat('ko-KR', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      }).format(date);
-    };
-
-    const getStatusLabel = (status) => {
-      const labels = {
-        draft: "준비 중",
-        published: "접수 중",
-        closed: "종료됨"
-      };
-      return labels[status] || "미정";
-    };
-  </script>
-</body>
-
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/public/css/index.css" />
+  </head>
+  <body>
+    <header class="top-bar" id="top-bar"></header>
+    <h1>마이페이지</h1>
+    <script src="/public/js/components/header.js"></script>
+  </body>
 </html>

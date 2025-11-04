@@ -5,6 +5,7 @@ import { getExamsController } from "../../controllers/exams/get-exams-controller
 import { examListController } from "../../controllers/exams/exam-list-controller.js"
 import { examApplyController } from "../../controllers/exams/exam-apply-controller.js";
 import { examCheckController } from "../../controllers/exams/exam-check-controller.js";
+import { getExamQuestionList } from "../../controllers/exams/get-questionlist.js";
 
 /**
  * 해당 라우터는 `/exams/*`로 접속
@@ -23,9 +24,6 @@ router.post('/applyComplete', applyCompleteController);
 
 router.post('/checkApply', applyCheckController);
 
-router.get('/my-applies', getMyExamApplies);
-
-router.get('/examineesInfo', loadExamineeInfo); 
 //관리자 시험 등록
 router.get('/register',(req,res)=>{
     res.render('admin/exam-config');

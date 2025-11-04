@@ -1,5 +1,0 @@
-{"code":"ECONNRESET","errno":-4077,"level":"error","message":"❌ Redis connection error: read ECONNRESET","stack":"Error: read ECONNRESET\n    at TCP.onStreamRead (node:internal/stream_base_commons:216:20)","syscall":"read","timestamp":"2025-11-02T04:00:23.554Z"}
-{"level":"warn","message":"🔄 Redis reconnecting...","timestamp":"2025-11-02T04:00:24.328Z"}
-{"code":"ENOTFOUND","errno":-3008,"hostname":"redis-13152.c340.ap-northeast-2-1.ec2.redns.redis-cloud.com","level":"error","message":"❌ Redis connection error: getaddrinfo ENOTFOUND redis-13152.c340.ap-northeast-2-1.ec2.redns.redis-cloud.com","stack":"Error: getaddrinfo ENOTFOUND redis-13152.c340.ap-northeast-2-1.ec2.redns.redis-cloud.com\n    at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:dns:111:26)","syscall":"getaddrinfo","timestamp":"2025-11-02T04:00:24.832Z"}
-{"level":"warn","message":"🔄 Redis reconnecting...","timestamp":"2025-11-02T04:00:25.125Z"}
-{"level":"info","message":"✅ Redis connected successfully!","timestamp":"2025-11-02T04:00:25.749Z"}
