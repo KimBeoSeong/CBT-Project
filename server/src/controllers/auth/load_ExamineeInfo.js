@@ -8,7 +8,7 @@ export const loadExamineeInfo = async (req, res) => {
       
       "SELECT username, status FROM examinee_user  where user_id = ?", [userId]
     );
-    console.log(rows);
+    // console.log(rows);
 
     //res.json(rows)
     return rows

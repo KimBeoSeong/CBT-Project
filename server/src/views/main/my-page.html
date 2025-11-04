@@ -20,10 +20,8 @@
         </tr><tr>
           <th>블랙리스트 상태</th><td>{{userInfo.status}}</td>
         </tr>
-        
       </thead>
       <tbody>
-
       </tbody>
     </table>
   </section>
@@ -40,19 +38,25 @@
           <th>응시일</th>
           <th>수험번호</th>
           <th>상태</th>
+          <th>신청취소</th>
         </tr>
       </thead>
       <tbody>
-        {% for fe in finish_exam %}
         <tr>
+          {% for fe in finish_exam %}
           <td>{{fe.examName}}</td>
           <td>{{fe.applyDate}}</td>
           <td>{{fe.candidateId}}</td>
           <td>{{fe.testStatus}}</td>
-          <td><a href="deleteExam/{{fe.application_id}}">삭제</a></td>
+          <td>
+          <form method="POST" action="/pages/deleteExam" onsubmit="return confirm('삭제함.');" >
+            <input type="hidden" name="application_id" value="{{fe.application_id}}" />
+            <button type="submit">삭제</button>
+          </td>
         </tr>
         {% endfor%}
       </tbody>
+    </form>
     </table>
   </section>
 
@@ -64,33 +68,6 @@
       e.preventDefault();
       window.location.href = '/pages/infoMo';
     });
-
-
-   
-
-
-    // 신청 시험 불러오기 
-    const formatDate = (dateStr) => {
-      if (!dateStr) return '-';
-      const date = new Date(dateStr);
-      return new Intl.DateTimeFormat('ko-KR', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      }).format(date);
-    };
-
-    const getStatusLabel = (status) => {
-      const labels = {
-        draft: "준비 중",
-        published: "접수 중",
-        closed: "종료됨"
-      };
-      return labels[status] || "미정";
-    };
   </script>
 </body>
 

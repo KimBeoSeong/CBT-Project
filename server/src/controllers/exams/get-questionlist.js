@@ -8,9 +8,6 @@ const __filename = fileURLToPath(import.meta.url);
 export const __dirname = path.dirname(__filename);
 
 
-
-
-
 export const getExamQuestionList = async (req, res) => {
     const { subject } = req.query;
     if (!subject) return res.status(400).send('과목이 없습니다.');
