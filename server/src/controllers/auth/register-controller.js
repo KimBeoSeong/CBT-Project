@@ -20,8 +20,8 @@ export const registerController = async (req, res) => {
 
     /** @type {[ExamineeUser[]]} */
     const [rows] = await pool.query(
-      `select id, email from examninee_user where id = ? or email = ?`,
-      [id]
+      `select id, email from examinee_user where id = ? or email = ?`,
+      [id, email]
     );
 
     if (rows.length > 0) {

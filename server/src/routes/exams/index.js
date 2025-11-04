@@ -5,6 +5,8 @@ import { getExamsController } from "../../controllers/exams/get-exams-controller
 import { examListController } from "../../controllers/exams/exam-list-controller.js"
 import { getExamDetail } from "../../controllers/exams/get-exam-detail.js";
 import { examCheckController } from "../../controllers/exams/exam-check-controller.js";
+import { getMyExamApplies } from "../../controllers/exams/get-my-exam-applies.js";
+import { loadExamineeInfo } from "../../controllers/auth/load_ExamineeInfo.js";
 import { getExamQuestionList } from "../../controllers/exams/get-questionlist.js";
 
 /**
@@ -20,6 +22,9 @@ router.get('/examApply', getExamDetail);
 
 router.post('/examCheck', examCheckController);
 
+router.get('/my-applies', getMyExamApplies);
+
+router.get('/examineesInfo', loadExamineeInfo); 
 //관리자 시험 등록
 router.get('/register',(req,res)=>{
     res.render('admin/exam-config');
