@@ -4,8 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>수험자 시험조회 페이지</title>
+    <link rel="stylesheet" href="/public/css/exam_application.css" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="stylesheet" href="/public/css/index.css" />
   </head>
   <body>
+    <header id="top-bar" class="top-bar"></header>
+    <script src="/public/js/components/header.js"></script>
     <h1>수험자 시험조회 페이지</h1>
     <table border="" id="exam-list"></table>
 
@@ -14,33 +19,48 @@
     <script src="/public/js/components/header.js"></script>
     <script>
       (async () => {
-        const response = await fetch("/exams/examList", {
+        // 로그인 여부, 사용자 세션 정보 요청
+        const resSession = await fetch("/auth/session", {
+          method: "GET",
+          credentials: "include",
+        }).then((res) => res.json());
+        const { isLoggedIn, user } = resSession;
+
+        // 시험 목록 요청
+        const resExamList = await fetch("/exams/examList", {
           method: "POST",
         }).then((res) => res.json());
 
-        const { data } = response;
+        const { examList } = resExamList;
 
-        for (const ee of data) {
-          console.log(ee);
+        // 수험생 시험 신청 목록 요청
+        if (isLoggedIn) {
+          const resApplyExamList = await fetch("/exams/checkApply", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ user: user }),
+          }).then((res) => res.json());
+
+          var { applyExamList } = resApplyExamList;
         }
 
         let template = `
-          <tr>
-            <td>아이디</td>
-            <td>시험종류</td>
-            <td>시험명</td>
-            <td>시험코드</td>
-            <td>접수기간</td>
-            <td>시험일</td>
-            <td>신청상태</td>
-          </tr>
-        `;
+                <tr>
+                    <td>시험명</td>
+                    <td>접수기간</td>
+                    <td>시험일</td>
+                    <td>신청상태</td>
+                </tr>
+              `;
 
-        template += data
+        // 시험 목록 조인
+        template += examList
           .map(
             ({
               exam_id,
-              exam_type,
+              subject_type,
               exam_name,
               exam_code,
               apply_start_date,
@@ -49,25 +69,17 @@
               exam_end_time,
               status,
             }) => {
-              switch (status) {
-                case "closed":
-                  status = "접수마감";
-                  break;
-                case "published":
-                  status = "신청하기";
-                  break;
-                default:
-                  status = "접수전";
-                  break;
-              }
+              let applyStatus = getApplyStatus(
+                exam_id,
+                apply_start_date,
+                apply_end_date
+              );
+
               return `<tr>
-                <td>${exam_id}</td>
-                <td>${exam_type}</td>
                 <td>${exam_name}</td>
-                <td>${exam_code}</td>
                 <td>${apply_start_date} ~ ${apply_end_date}</td>
                 <td>${exam_start_time} ~ ${exam_end_time}</td>
-                <td><input type="button" id="apply-btn" name="${exam_id}" value="${status}"></td>
+                <td><input type="button" id="apply-btn" name="${exam_id}" value="${applyStatus}"></td>
               </tr>
             `;
             }
@@ -78,13 +90,46 @@
 
         let applyBtns = document.querySelectorAll("#apply-btn");
 
-        // 신청하기 버튼누르면 신청 페이지로 이동
         applyBtns.forEach((btn) => {
-          if (btn.value == "신청하기")
+          // 신청하기 버튼누르면 신청 페이지로 이동
+          if (btn.value == "신청하기") {
             btn.addEventListener("click", () => {
-              location.href = `/pages/examList/examApply?examNo=${btn.name}`;
+              if (isLoggedIn) {
+                // 로그인상태
+                location.href = `/pages/examList/examApply?examNo=${btn.name}`;
+              } else {
+                // 비로그인상태
+                alert("로그인 후 신청해주세요.");
+                location.href = `/pages/login`;
+              }
             });
+          } else {
+            // '신청하기' 상태가 아니면 버튼 비활성화
+            btn.disabled = true;
+          }
         });
+
+        // 신청상태 판단 후 리턴
+        function getApplyStatus(exam_id, startDate, endDate) {
+          const now = new Date();
+          let applyStatus = "";
+          if (now >= new Date(startDate) && now <= new Date(endDate)) {
+            applyStatus = "신청하기";
+          } else if (new Date(endDate) < now) {
+            applyStatus = "접수마감";
+          } else if (new Date(startDate)) {
+            applyStatus = "접수전";
+          }
+          // 이미 신청한 시험이면 '신청완료' 버튼
+          if (isLoggedIn) {
+            for (const element of applyExamList) {
+              if (element.exam_id == exam_id) {
+                applyStatus = "신청완료";
+              }
+            }
+          }
+          return applyStatus;
+        }
       })();
     </script>
   </body>

@@ -14,6 +14,7 @@ export const userLoginController = async (req, res) => {
     console.log('userLoginController 진입했어요')
     const { id, password } = req.body;
 
+<<<<<<< HEAD
     if (!id || !password) {
       return res.status(400).json({
         success: false,
@@ -26,6 +27,9 @@ export const userLoginController = async (req, res) => {
       "SELECT user_id, id, password_hash, role, email, username FROM examinee_user WHERE id = ?",
       [id]
     );
+=======
+    const [rows] = await pool.query("select * from examinee_user where id = ?", [id]);
+>>>>>>> origin/feature/examApply
 
     if (rows.length === 0) {
       return res

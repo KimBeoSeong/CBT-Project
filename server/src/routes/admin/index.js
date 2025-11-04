@@ -4,6 +4,10 @@ import { adminSessionMiddleware } from "../../middlewares/admin-session-middlewa
 import { pool } from "../../libs/mysql.js";
 import { getAllQuestions } from "../../controllers/questions/list.js";
 
+import { getExamineesController } from "#controllers/admin/get-examinees-controller.js";
+import { getExamineeInfo } from "#controllers/admin/get-examinee-info.js";
+import { putBannedController } from "#controllers/admin/put-banned-controller.js";
+
 /**
  * 해당 라우터는 `/admin/*`로 접속
  */
@@ -74,6 +78,19 @@ router.delete('/logout', (req, res) => {
     return res.status(200).json({ message: "로그아웃 성공" });
   });
 });
+router.get('/examinee', (req, res) => {
+  res.render('admin/examinees-list');
+});
+
+router.get('/examinee/info', (req, res) => {
+  res.render('admin/examinee-info');
+});
+
+router.get('/examineesList', getExamineesController);
+
+router.get('/examineeInfo', getExamineeInfo);
+
+router.put('/toggleBanned', putBannedController);
 
 
 export default router;

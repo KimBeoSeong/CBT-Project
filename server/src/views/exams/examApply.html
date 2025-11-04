@@ -4,61 +4,73 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>시험신청 페이지</title>
-    <!--상단바-->
+    <link rel="stylesheet" href="/public/css/exam_application.css">
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <link rel="stylesheet" href="/public/css/index.css" />
+    <style>
+    </style>
   </head>
   <body>
-    <!--상단바-->
-    <div id="top-bar" class="top-bar"></div>
-    <section id="date-result"></section>
+    <header id="top-bar" class="top-bar"></header>
     <script src="/public/js/components/header.js"></script>
-
     <h1>시험신청 페이지</h1>
-    <table border="" id="exam-info"></table>
-    <input type="button" id="apply-complete-btn" value="신청하기" />
-
+    <table border="" id="exam-info">
+    </table>
+    <h3>시험 유의사항 안내</h3>
+    부정행위 적발시 퇴출
+    <h3>시험 신청약관</h3>
+    개인정보 수집 동의<br>
+    <label><input type="checkbox" id="termsAgree">위 약관내용에 동의함</label><br>
+    <input type="button" id="apply-complete-btn" value="신청하기" disabled />
     <script>
       (async () => {
-        const urlParams = new URLSearchParams(window.location.search);
-        console.log(urlParams.get("examNo"));
+        const urlParams = new URLSearchParams(window.location.search)
 
-        const response = await fetch(
-          `/exams/examApply?examNo=${urlParams.get("examNo")}`,
-          { method: "POST" }
-        ).then((res) => res.json());
+        // 시험정보 요청
+        const response = await fetch(`/exams/examApply?examNo=${urlParams.get('examNo')}`, {
+          method: "POST",
+        }).then((res) => res.json());
 
-        const { data } = response;
-
-        console.log(data);
+        const { examInfo } = response;
 
         let template = `
           <tr>
-            <td>아이디</td>
             <td>시험종류</td>
             <td>시험명</td>
-            <td>시험코드</td>
             <td>접수기간</td>
+            <td>응시시간</td>
             <td>시험일</td>
           </tr>
         `;
 
+        const examTime = (new Date(examInfo.exam_end_time) - new Date(examInfo.exam_start_time)) / (1000 * 60);
+
         template += `<tr>
-            <td>${data.exam_id}</td>
-            <td>${data.exam_type}</td>
-            <td>${data.exam_name}</td>
-            <td>${data.exam_code}</td>
-            <td>${data.apply_start_date} ~ ${data.apply_end_date}</td>
-            <td>${data.exam_start_time} ~ ${data.exam_end_time}</td>
+            <td>${examInfo.subject_type}</td>
+            <td>${examInfo.exam_name}</td>
+            <td>${examInfo.apply_start_date} ~ ${examInfo.apply_end_date}</td>
+            <td>${examTime}분</td>
+            <td>${examInfo.exam_start_time} ~ ${examInfo.exam_end_time}</td>
           </tr>
         `;
 
         document.querySelector("#exam-info").innerHTML = template;
 
-        let applyCompleteBtns = document.querySelector("#apply-complete-btn");
+        let applyCompleteBtn = document.querySelector("#apply-complete-btn");
 
-        applyCompleteBtns.addEventListener("click", () => {
-          location.href = `/pages/examList/examApply/examCheck?examNo=${data.exam_id}`;
+        applyCompleteBtn.addEventListener("click", () => {
+          location.href = `/pages/examList/examApply/examCheck?examNo=${examInfo.exam_id}`;
         });
+
+        let termsAgreeBox = document.querySelector("#termsAgree");
+        // 약관 동의 시 버튼 활성화
+        termsAgreeBox.addEventListener("change", (e) => {
+          if(e.target.checked){
+            applyCompleteBtn.disabled = false;
+          }else{
+            applyCompleteBtn.disabled = true;
+          }
+        })
       })();
     </script>
   </body>

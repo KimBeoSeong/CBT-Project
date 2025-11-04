@@ -34,7 +34,6 @@ router.get("/deleteExam/:application_id", async (req,res)=>{
    
    
   console.log("나 쿼리문 지나서 데이터 지웠어 아이디는 ",application_id)
-  
 })
 
 
@@ -50,6 +49,12 @@ router.get("/admin/login", (req, res) => res.render("auth/admin-login"));
 router.get("/auth", (req, res) => res.render("auth/email"));
 
 router.get('/agreement', (req, res) => res.render('auth/agreementPage'));
+
+router.get("/logout", (req, res) => {
+  console.log(req.session.user);
+  req.session.destroy();
+  res.redirect("/pages");
+})
 
 /**
  * 시험 관련 페이지
