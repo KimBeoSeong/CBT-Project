@@ -46,7 +46,7 @@
         const examTime = (new Date(examInfo.exam_end_time) - new Date(examInfo.exam_start_time)) / (1000 * 60);
 
         examTemplate += `<tr>
-            <td>${examInfo.exam_type}</td>
+            <td>${examInfo.subject_type}</td>
             <td>${examInfo.exam_name}</td>
             <td>${examInfo.exam_code}</td>
             <td>${examInfo.apply_start_date} ~ ${examInfo.apply_end_date}</td>

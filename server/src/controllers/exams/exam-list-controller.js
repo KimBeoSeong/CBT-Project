@@ -2,6 +2,7 @@ import { formatDate } from "date-fns";
 import { pool } from "../../libs/mysql.js";
 
 export const examListController = async (req, res) => {
+  // 시험 목록
   const [examList] = await pool.query("select * from exam_session where status != 'draft' order by exam_start_time desc");
 
   // datetime 형태 포맷
@@ -14,3 +15,13 @@ export const examListController = async (req, res) => {
   
   res.json({ examList: examList });
 };
+
+export const applyCheckController = async (req, res) => {
+  const { user } = req.body;
+
+  const [applyExamList] = await pool.query(`select * from examinee_applies where user_id = (select user_id from examinee_user where id = ?)`, [user.id])
+
+  res.json({ applyExamList: applyExamList });
+
+}
+

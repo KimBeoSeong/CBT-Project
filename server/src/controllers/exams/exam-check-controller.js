@@ -17,36 +17,19 @@ export const examCheckController = async (req, res) => {
   examInfo[0].exam_start_time = formatDate(new Date(examInfo[0].exam_start_time), "yyyy-MM-dd HH:mm");
   examInfo[0].exam_end_time = formatDate(new Date(examInfo[0].exam_end_time), "yyyy-MM-dd HH:mm");
 
-  // const examCode = examInfo[0].exam_code;
-  // const [row] = await pool.query(`select count(*) AS 'count' from examinee_applies where exam_id = ?`, [examId]);
-
-  // const count =  row[0].count + 1;
-
-  // const candidateId = `${examCode}-${String(count).padStart(4,'0')}`;
-  
-  // console.log('candidateId: ', candidateId);
-
-  // // 시험 신청 정보 insert
-  // await pool.query(`insert into examinee_applies (exam_id, user_id, candidate_id values (?,?,?)`, [examId, examinee[0].user_id, candidateId]);
-
   res.json({ examInfo: examInfo[0], examineeInfo: examinee[0] });
 };
 
 export const applyCompleteController = async (req, res) => {
+  // 시험 정보, 수험생 정보
   const { examInfo, examineeInfo } = req.body;
 
-  console.log(examInfo);
-  console.log(examineeInfo);
-
+  // 수험 번호 생성
   const examCode = examInfo.exam_code;
   const [row] = await pool.query(`select count(*) AS 'count' from examinee_applies where exam_id = ?`, [examInfo.exam_id]);
-
   const count =  row[0].count + 1;
-
   const candidateId = `${examCode}-${String(count).padStart(4,'0')}`;
   
-  console.log('candidateId: ', candidateId);
-
   // 시험 신청 정보 insert
   await pool.query(`insert into examinee_applies (exam_id, user_id, candidate_id) values (?,?,?)`, [examInfo.exam_id, examineeInfo.user_id, candidateId]);
 

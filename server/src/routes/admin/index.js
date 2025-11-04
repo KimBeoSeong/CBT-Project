@@ -1,6 +1,9 @@
 import { Router } from "express";
 
 import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
+import { getExamineesController } from "#controllers/admin/get-examinees-controller.js";
+import { getExamineeInfo } from "#controllers/admin/get-examinee-info.js";
+import { putBannedController } from "#controllers/admin/put-banned-controller.js";
 
 /**
  * 해당 라우터는 `/admin/*`로 접속
@@ -27,5 +30,20 @@ router.get('/dashboard', (req, res) => {
 router.get('/question', (req, res) => {
   res.render('list');
 });
+
+router.get('/examinee', (req, res) => {
+  res.render('admin/examinees-list');
+});
+
+router.get('/examinee/info', (req, res) => {
+  res.render('admin/examinee-info');
+});
+
+router.get('/examineesList', getExamineesController);
+
+router.get('/examineeInfo', getExamineeInfo);
+
+router.put('/toggleBanned', putBannedController);
+
 
 export default router;
