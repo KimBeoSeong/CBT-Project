@@ -1,8 +1,6 @@
 import { Router } from "express";
 
 import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
-import { pool } from "../../libs/mysql.js";
-import { getAllQuestions } from "../../controllers/questions/list.js";
 
 /**
  * 해당 라우터는 `/admin/*`로 접속
@@ -61,6 +59,21 @@ router.get('/examlist', (req, res) => {
 router.get('/examlist', (req, res) => {
   res.render('admin/admin-examlist');
 });
+
+router.get('/examinee', (req, res) => {
+  res.render('admin/examinees-list');
+});
+
+router.get('/examinee/info', (req, res) => {
+  res.render('admin/examinee-info');
+});
+
+router.get('/examineesList', getExamineesController);
+
+router.get('/examineeInfo', getExamineeInfo);
+
+router.put('/toggleBanned', putBannedController);
+
 
 router.delete('/logout', (req, res) => {
   req.session.destroy((err) => {

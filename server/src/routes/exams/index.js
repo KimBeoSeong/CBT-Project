@@ -3,7 +3,7 @@ import { Router } from "express";
 // 컨트롤러
 import { getExamsController } from "../../controllers/exams/get-exams-controller.js";
 import { examListController } from "../../controllers/exams/exam-list-controller.js"
-import { getExamDetail } from "../../controllers/exams/get-exam-detail.js";
+import { examApplyController } from "../../controllers/exams/exam-apply-controller.js";
 import { examCheckController } from "../../controllers/exams/exam-check-controller.js";
 import { getExamQuestionList } from "../../controllers/exams/get-questionlist.js";
 
@@ -19,6 +19,10 @@ router.post('/examList', examListController);
 router.get('/examApply', getExamDetail);
 
 router.post('/examCheck', examCheckController);
+
+router.post('/applyComplete', applyCompleteController);
+
+router.post('/checkApply', applyCheckController);
 
 //관리자 시험 등록
 router.get('/register',(req,res)=>{

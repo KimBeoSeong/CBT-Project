@@ -27,6 +27,12 @@ router.get("/admin/login", (req, res) => res.render("auth/admin-login"));
 
 router.get("/auth", (req, res) => res.render("auth/email"));
 
+router.get("/logout", (req, res) => {
+  console.log(req.session.user);
+  req.session.destroy();
+  res.redirect("/pages");
+})
+
 router.get('/agreement', (req, res) => res.render('auth/agreementPage'));
 
 /**
