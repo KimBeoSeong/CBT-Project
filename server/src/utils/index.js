@@ -19,7 +19,7 @@ export const formatTime = (time) => String(time).padStart(2, "0");
 //  JSON 파일 읽기 함수
 export async function readJsonFile(fileName) {
   try {
-    console.log("파일이름", fileName);
+    console.log("파일이름 : ", fileName);
     const filePath = path.join(
       __dirname,
       "../mocks/questions",
@@ -63,10 +63,10 @@ export async function examQuestionsLoad(req, res) {
         );
         
         let bankIds = rows[0].bank_ids;
-        console.log("문제고유id 배열:", bankIds);
+        console.log("문제고유id 배열 :", bankIds);
 
         const qBankId = bankIds[qNumber - 1];
-        console.log("문제고유id:", qBankId);
+        console.log("문제고유id :", qBankId);
 
         // 문제 이름 조회
         const [qRows] = await pool.query(
@@ -79,7 +79,7 @@ export async function examQuestionsLoad(req, res) {
         }
 
         const qname = qRows[0].qname;
-        console.log("문제파일명:", qname);
+        //console.log("문제파일명:", qname);
 
         // JSON 파일 읽기
         const data = await readJsonFile(qname);
@@ -89,8 +89,6 @@ export async function examQuestionsLoad(req, res) {
         //console.log(pd)
         //const { title, qType, qScore, description } = data;
         //const pd = { title, qType, qScore, description };
-
-        console.log(qNumber)
 
         res.render('test/examQuestionView.html', { pd, examId, qNumber });
     } catch (err) {
