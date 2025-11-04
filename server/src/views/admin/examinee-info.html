@@ -8,27 +8,7 @@
   </head>
   <body>
     <section class="content-container">
-      <aside class="aside-bar" id="aside-bar">
-        <nav>
-          <ul class="nav-list">
-            <li>
-              <a href="/admin/examinee"><button>수험생 정보</button></a>
-            </li>
-            <li>
-              <a><button>문제 조회</button></a>
-            </li>
-            <li>
-              <a><button>모니터링</button></a>
-            </li>
-            <li>
-              <a><button>시험 목록</button></a>
-            </li>
-            <li>
-              <a><button>로그아웃</button></a>
-            </li>
-          </ul>
-        </nav>
-      </aside>
+      {% include "admin/admin-aside.html" %}
       <main>
         <h1>수험생 상세</h1>
         <table border="" id="examinee-info">

@@ -1,6 +1,4 @@
-//프론트 까지 꾸웃~ 만드사람 칭찬해!!
 import { examCard } from "../components/exam-card.js";
-
 
 const examList = document.querySelector("#exam-list");
 

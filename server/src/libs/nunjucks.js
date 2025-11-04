@@ -24,12 +24,19 @@ env.addFilter("statusLabel", (status) => {
 /**
  * 🕓 날짜 포맷 필터도 같이 등록 (선택)
  */
-env.addFilter("date", (value) => {
+env.addFilter("formatTime", (value) => {
   if (!value) return "-";
   const date = new Date(value);
   const pad = (n) => n.toString().padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())} `
        + `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+});
+
+env.addFilter("formatDate", (value) => {
+  if (!value) return "-";
+  const date = new Date(value);
+  const pad = (n) => n.toString().padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`
 });
 
 export default app;

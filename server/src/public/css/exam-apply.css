@@ -1,0 +1,164 @@
+/* Pretendard + 시스템 폰트 스택 */
+@import url("https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f9fafb;
+  margin: 0;
+  color: #1e293b;
+}
+
+/* =======================
+   컨테이너
+======================= */
+.exam-apply-container {
+  max-width: 1080px;
+  margin: 80px auto;
+  background-color: #ffffff;
+  padding: 40px 48px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+.exam-apply-container:hover {
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  text-align: center;
+  font-weight: 600;
+  font-size: 26px;
+  margin-bottom: 32px;
+  color: #111827;
+}
+
+/* =======================
+   시험 정보 테이블
+======================= */
+.exam-info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 36px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.exam-info-table th {
+  background-color: #e0e7ff;
+  color: #1e3a8a;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 14px;
+  text-align: center;
+}
+
+.exam-info-table td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+}
+
+.exam-info-table tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+/* =======================
+   유의사항 + 약관 섹션
+======================= */
+.exam-guidelines {
+  margin-top: 24px;
+}
+
+.exam-guidelines h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #1e293b;
+}
+
+.exam-guidelines p {
+  font-size: 15px;
+  color: #475569;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.agree-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: #334155;
+  margin-bottom: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.agree-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+/* =======================
+   버튼 스타일
+======================= */
+.apply-btn {
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+.apply-btn:hover:not(:disabled) {
+  background-color: #1d4ed8;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+  transform: translateY(-1px);
+}
+
+.apply-btn:disabled {
+  background-color: #94a3b8;
+  color: #e2e8f0;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* =======================
+   반응형
+======================= */
+@media (max-width: 640px) {
+  .exam-apply-container {
+    padding: 24px;
+    margin: 40px 16px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .exam-info-table th,
+  .exam-info-table td {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .apply-btn {
+    font-size: 15px;
+  }
+}

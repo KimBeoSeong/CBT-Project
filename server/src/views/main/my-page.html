@@ -21,8 +21,6 @@
           <th>블랙리스트 상태</th><td>{{userInfo.status}}</td>
         </tr>
       </thead>
-      <tbody>
-      </tbody>
     </table>
   </section>
 
@@ -49,14 +47,14 @@
           <td>{{fe.candidateId}}</td>
           <td>{{fe.testStatus}}</td>
           <td>
-          <form method="POST" action="/pages/deleteExam" onsubmit="return confirm('삭제함.');" >
-            <input type="hidden" name="application_id" value="{{fe.application_id}}" />
-            <button type="submit">삭제</button>
+            <form method="post" action="/pages/delete-apply" onsubmit="return confirm('삭제함.');" >
+              <input type="hidden" name="application_id" value="{{fe.application_id}}" />
+              <button type="submit">삭제</button>
+            </form>
           </td>
         </tr>
-        {% endfor%}
+        {% endfor %}
       </tbody>
-    </form>
     </table>
   </section>
 

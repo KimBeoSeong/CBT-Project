@@ -1,0 +1,15 @@
+{
+  "qBank_id": 1,
+  "title": "안녕",
+  "subject": "subject1",
+  "qType": "multiple",
+  "answer": "4",
+  "description": "",
+  "qScore": "2",
+  "qname": "subject11",
+  "option1": "사과",
+  "option2": "바나나",
+  "option3": "배",
+  "option4": "이빨",
+  "solution": "몰라"
+}

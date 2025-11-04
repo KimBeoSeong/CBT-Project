@@ -1,8 +1,13 @@
 import session from "express-session";
+import connectRedis from "connect-redis";
 import { config } from "../config/index.js";
+import { redis } from "./redis.js";
+
+const RedisStore = connectRedis(session);
 
 /** @type {import('express-session').SessionOptions} */
 const sessionOptions = {
+  store: new RedisStore({ client: redis, prefix: "session:" }),
   secret: String(config.SESSION_KEY),
   resave: false,
   saveUninitialized: false,

@@ -33,7 +33,7 @@ router.get('/dashboard', (req, res) => {
   res.render('admin/admin-dashboard');
 });
 
-router.get('/test-list', (req, res) => res.render('admin/test-list'));
+router.get('/monitor', (req, res) => res.render('admin/monitor'));
 
 router.get('/get-test', getActiveTest);
 
@@ -89,15 +89,15 @@ router.get('/examineeInfo', getExamineeInfo);
 
 router.put('/toggleBanned', putBannedController);
 
-router.delete('/logout', (req, res) => {
+router.get('/logout', (req, res) => {
   req.session.destroy((err) => {
     if (err) {
       console.error("세션 삭제 중 오류 발생:", err);
-      return res.status(500).json({ message: "로그아웃 실패" });
+      return res.render('error');
     }
-
-    return res.status(200).json({ message: "로그아웃 성공" });
   });
+
+  res.redirect('/pages/admin/login');
 });
 
 export default router;

@@ -7,19 +7,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>메인페이지</title>
   <link rel="stylesheet" href="/public/css/index.css" />
-  <link rel="stylesheet" href="/public/css/main.css" />
+  <link rel="stylesheet" href="/public/css/exam-card.css" />
 </head>
-
 <body>
-  <header id="top-bar" class="top-bar"></header>
-
+  <div id="top-bar" class="top-bar"></div>
   <div class="container">
     <section id="exam-list"></section>
-    </script>
+      {% if data.length > 0 %}
+      {% for exam in data %}
+        {% include "exams/exam-card.html" %}
+      {% endfor %}
+      {% else %}
+        <p>현재 예정된 시험이 없습니다.</p>
+      {% endif %}
   </div>
-
   <script src="/public/js/components/header.js"></script>
-  <script type="module" src="/public/js/patches/get-exam-list.js"></script>
 </body>
-
 </html>

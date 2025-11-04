@@ -11,6 +11,8 @@ import { pool } from "../../libs/mysql.js";
 export const adminLoginController = async (req, res) => {
   const { id, password } = req.body;
 
+  console.log(id, password);
+
   /** @type {[Admin[]]} */
   const [rows] = await pool.query("select * from admin where id = ?", [id]);
 
@@ -23,20 +25,13 @@ export const adminLoginController = async (req, res) => {
 
   const { user_id, password_hash, role } = rows[0];
 
-  if (password_hash !== password) {
+  const match = await bcrypt.compare(password, password_hash);
+  if (!match) {
     return res.json({
       success: false,
       message: "아이디나 비밀번호가 일치하지 않습니다.",
     });
   }
-
-  // const match = await bcrypt.compare(password, password_hash);
-  // if (!match) {
-  //   return res.json({
-  //     success: false,
-  //     message: "아이디나 비밀번호가 일치하지 않습니다.",
-  //   });
-  // }
 
   req.session.user = { userId: user_id, id, role, loginAt: new Date() };
   await setAdminSession(req);

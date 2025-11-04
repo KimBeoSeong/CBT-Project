@@ -14,6 +14,8 @@ export const examListController = async (req, res) => {
     ee.exam_start_time = formatDate(new Date(ee.exam_start_time), "yyyy-MM-dd HH:mm");
     ee.exam_end_time = formatDate(new Date(ee.exam_end_time), "yyyy-MM-dd HH:mm");
   }
+
+  console.log(exams);
   
   res.json({ data: exams });
 };
