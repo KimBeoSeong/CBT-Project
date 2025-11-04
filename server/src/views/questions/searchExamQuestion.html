@@ -1,25 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>시험 문제 검색</title>
-</head>
-<body>
-    <h1>시험 문제 검색</h1>
-    <table>
-        <tr>
-            <td>
-                <select name="subject" required>
-                        <option value="">-- 선택하세요 --</option>
-                        <option value="subject1">subject1</option>
-                        <option value="subject2">subject2</option>
-                        <option value="subject3">subject3</option>
-                        <option value="subject4">subject4</option>
-                        <option value="subject5">subject5</option>
-                    </select>
-            </td>
-        </tr>
-    </table>
-</body>
-</html>
+<table border="1">
+    <tr>
+        <td>{{ subject }} 시험의 문제 목록</td>
+    </tr>
+    {% for item in questions %}
+    <tr align="center">
+        <td>{{item.qBank_id}}</td>
+        <td>{{item.title}}</td>
+        <td>{{item.qType}}</td>
+        <td>{{item.qScore}}</td>
+        
+    </tr>
+    {% endfor %}
+</table>

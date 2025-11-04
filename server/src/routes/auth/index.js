@@ -9,6 +9,7 @@ import { userLoginController } from "../../controllers/auth/user-login-controlle
 import { registerController } from "../../controllers/auth/register-controller.js";
 import { responseEmail } from "../../controllers/auth/response-email.js";
 import { checkLoginId } from "../../controllers/auth/check-login-id.js";
+import { updatePersonal } from "../../controllers/auth/update-personal.js";
 
 /**
  * 해당 라우터는 `/auth/*`로 접속
@@ -35,5 +36,7 @@ router.get('/get-email', responseEmail);
 router.get('/auth', (req, res) => {
   res.json({ message: 'Auth route is working' });
 });
+
+router.put('/update', updatePersonal)
 
 export default router;

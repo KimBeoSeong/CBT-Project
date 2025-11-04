@@ -1,6 +1,6 @@
 import { pool } from "../../libs/mysql.js";
 
-const limit = 3; // 한 페이지당 표시할 문제 수
+const limit = 4; // 한 페이지당 표시할 문제 수
 const pageLimit = 3; // 하단 페이지 번호 개수
 
 /**
@@ -13,15 +13,15 @@ export const getAllQuestions = async (req, res) => {
     let nowpage = parseInt(req.params.nowpage, 10);
     if (isNaN(nowpage) || nowpage < 1) nowpage = 1;
 
-    const limit = 3; // 페이지당 항목 수
+    
     const start = (nowpage - 1) * limit;
 
     try {
         const [rows] = await pool.query(
-            `SELECT * FROM exam_q ORDER BY qBank_id DESC LIMIT ?, ?`,
+            `SELECT * FROM question_bank ORDER BY qBank_id DESC LIMIT ?, ?`,
             [start, limit]
         );
-        const [[{ tot }]] = await pool.query(`SELECT COUNT(*) AS tot FROM exam_q`);
+        const [[{ tot }]] = await pool.query(`SELECT COUNT(*) AS tot FROM question_bank`);
 
     const totalPage = Math.ceil(tot / limit);
     const startPage = Math.floor((nowpage - 1) / pageLimit) * pageLimit + 1;
@@ -35,23 +35,23 @@ export const getAllQuestions = async (req, res) => {
     }
 };
 export const searchQuestions = async (req, res) => {
-    console.log("나 문제검색지나가요");
+    
 
     const subject = req.query.subject || null;
     const qType = req.query.qType || null;
-    const limit = 3;
+    console.log(`나 ${subject}랑 ${qType} 찾으러 검색하러가요`);
     const nowpage = parseInt(req.query.nowpage) || 1;
     const start = (nowpage - 1) * limit;
 
     // 아무 조건도 없으면 전체 목록으로 이동
     if (!subject && !qType) {
-        console.log('필터 없음 → 전체 목록 이동');
+        console.log('둘다 null이라 목록페이지로 돌아가요');
         return res.redirect('/questions/1');
     }
 
     try {
-        let sql = 'SELECT * FROM exam_q';
-        let totSql = 'SELECT COUNT(*) AS tot FROM exam_q';
+        let sql = 'SELECT * FROM question_bank';
+        let totSql = 'SELECT COUNT(*) AS tot FROM question_bank';
         let params = [];
 
         if (subject) {

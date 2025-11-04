@@ -19,7 +19,7 @@ export const formatTime = (time) => String(time).padStart(2, "0");
 //  JSON 파일 읽기 함수
 export async function readJsonFile(fileName) {
   try {
-    console.log("파일이름", fileName);
+    console.log("파일이름 : ", fileName);
     const filePath = path.join(
       __dirname,
       "../mocks/questions",
@@ -49,43 +49,63 @@ export async function createJson(QQ) {
 //  문제 출력 함수
 export async function examQuestionsLoad(req, res) {
     try {
-        const id = req.params.id;
-        //시험지 table에서 문제 번호를 받고 그 문제 번호에 할당된 문제은행 id를 db에 넣어 qname 조회하기
 
-        let qid = id;
+      
+        const qNumber = Number(req.params.testqid || 1)
+        const examId = Number(req.params.examId);
+
+        console.log("시험번호:", examId, "문제번호:", qNumber);
+
+        // 시험 아이디로 문제 배열 가져오기
+        const [rows] = await pool.query(
+          'SELECT bank_ids FROM exam_questions WHERE exam_id = ?',
+          [examId]
+        );
         
-        // DB에서 qname 조회
-        const [rows] = await pool.query('select qname from exam_q where qBank_id = ?', [qid]);
-        if (rows.length === 0) {
-            return res.status(404).send('해당 문제를 찾을 수 없습니다.');
+        let bankIds = rows[0].bank_ids;
+        console.log("문제고유id 배열 :", bankIds);
+
+        const qBankId = bankIds[qNumber - 1];
+        console.log("문제고유id :", qBankId);
+
+        // 문제 이름 조회
+        const [qRows] = await pool.query(
+          'SELECT qname FROM question_bank WHERE qBank_id = ?',
+          [qBankId]
+        );
+
+        if (qRows.length === 0) {
+          return res.status(404).send('해당 문제를 찾을 수 없습니다.');
         }
 
-        const qname = rows[0].qname;
+        const qname = qRows[0].qname;
+        //console.log("문제파일명:", qname);
 
         // JSON 파일 읽기
         const data = await readJsonFile(qname);
 
         //렌더링
         const pd = data;
-        console.log(pd)
+        //console.log(pd)
         //const { title, qType, qScore, description } = data;
         //const pd = { title, qType, qScore, description };
 
-        res.render('questions/exam_question_view.html', { pd });
+        res.render('test/examQuestionView.html', { pd, examId, qNumber });
     } catch (err) {
         console.log('examQuestionsLoad 오류:', err.message);
+        console.log(err)
         res.status(500).send('문제를 불러오는 중 오류 발생');
     }
 }
 
-export async function getExamAnswer(req,res) {
-  try {
-    console.log("저 지금 답받는 펑션에 와있어요",req.body)
+// export async function getExamAnswer(req,res) {
+//   try {
+//     console.log("저 지금 답받는 펑션에 와있어요",req.body)
     
-  } catch (err) {
-    console.log('getExamAnswer 오류 :',err.message)
-    res.status(500).send('답 전송중 오류발생')
+//   } catch (err) {
+//     console.log('getExamAnswer 오류 :',err.message)
+//     res.status(500).send('답 전송중 오류발생')
     
-  }
+//   }
   
-}
+// }

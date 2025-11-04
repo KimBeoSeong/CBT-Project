@@ -56,7 +56,7 @@ router.get('/examlist', (req, res) => {
 
 // TODO: dashboard 하위 라우트 추가
 router.get('/dashboard/exam/register', (req, res) => {
-  res.render('admin/exam-register');
+  res.render('admin/exam-config');
 });
 
 // TODO: dashboard 하위 라우트 추가
