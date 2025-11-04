@@ -35,6 +35,8 @@ router.get('/dashboard', (req, res) => {
 
 router.get('/monitor', (req, res) => res.render('admin/monitor'));
 
+router.get('/monitor/:examId', loadExamineeSession);
+
 router.get('/get-test', getActiveTest);
 
 router.get("/examinee/:examId/data", patchStatus);
@@ -57,9 +59,6 @@ router.get('/get-students', async (req, res) => {
 
 //문제 조회
 router.get('/questions', getAllQuestions);
-
-//모니터링
-router.get('/monitoring/:examId', loadExamineeSession);
 
 //관리자 시험목록
 router.get('/examlist', (req, res) => res.render('admin/admin-examlist'));

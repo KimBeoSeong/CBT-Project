@@ -9,7 +9,7 @@ export const getActiveTest = async (req, res) => {
     const [actives] = await pool.query(/* sql */`
       select * from exam_session 
       where status = 'published' and
-      (exam_start_time < now() and exam_end_time > now())
+      (exam_end_time > now())
     `);
 
     res.status(200).json({ data: actives });

@@ -13,7 +13,7 @@ export const getExamineeSession = async (examId) => {
     FROM examinee_applies AS ea
     JOIN examinee_user AS eu 
       ON ea.user_id = eu.user_id
-    LEFT JOIN examinee_status AS es 
+    LEFT JOIN exam_status AS es 
       ON ea.exam_id = es.exam_id 
       AND ea.user_id = es.user_id
     WHERE ea.exam_id = ?

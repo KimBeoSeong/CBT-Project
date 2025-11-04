@@ -7,8 +7,6 @@ async function fetchExamineeData() {
     const { success, data } = await res.json();
     if (!success) return;
 
-    console.log(data);
-
     renderTable(data);
   } catch (err) {
     console.error("데이터 불러오기 실패:", err);

@@ -35,7 +35,7 @@ export const testList = (data) => {
               <div>${list.exam_code}</div>
               <div>${list.exam_start_time}</div>
               <div>${list.exam_end_time}</div>
-              <a href='/admin/monitoring/${list.exam_id}'>
+              <a href='/admin/monitor/${list.exam_id}'>
                 <button>감독하기</button>
               </a>
             </li>
