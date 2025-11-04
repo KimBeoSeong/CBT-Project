@@ -3,6 +3,10 @@ import { Router } from "express";
 import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
 import { pool } from "../../libs/mysql.js";
 import { getAllQuestions } from "../../controllers/questions/list.js";
+import { getActiveTest } from "../../controllers/test/get-active-test.js";
+import { loadExamineeSession } from "../../controllers/admin/load-examinee-session.js";
+import { getExamineeSession } from "../../services/admin/get-examinee-session.js";
+import { patchStatus } from "../../controllers/admin/patch-status.js";
 
 /**
  * 해당 라우터는 `/admin/*`로 접속
@@ -25,6 +29,12 @@ router.get('/dashboard', (req, res) => {
   res.render('admin/admin-dashboard');
 });
 
+router.get('/test-list', (req, res) => res.render('admin/test-list'));
+
+router.get('/get-test', getActiveTest);
+
+router.get("/examinee/:examId/data", patchStatus);
+
 //수험생 정보
 router.get('/studentInfo', (req, res) => {
   res.render('admin/studentInfo');
@@ -45,14 +55,12 @@ router.get('/get-students', async (req, res) => {
 router.get('/questions',getAllQuestions);
 
 //모니터링
-router.get('/moniterling', (req, res) => {
-  res.render('admin/moniterling');
-});
+router.get('/monitoring/:examId', loadExamineeSession);
 
 //관리자 시험목록
-router.get('/examlist', (req, res) => {
-  res.render('admin/admin-examlist');
-});
+router.get('/examlist', (req, res) => res.render('admin/admin-examlist'));
+
+
 
 //exams/register 로 시험등록 페이지 접속가능 routes/exams/index.js 참조
 

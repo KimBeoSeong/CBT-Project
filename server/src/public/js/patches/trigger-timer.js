@@ -20,8 +20,7 @@ export const triggerTimer = (examSession) => {
   });
 
   // 종료 알림
-  socket.on("exam-finished", ({ message }) => {
-    console.log(message);
+  socket.on("exam-finished", async ({ message }) => {
     timerDisplay.textContent = message;
     alert(message);
   });

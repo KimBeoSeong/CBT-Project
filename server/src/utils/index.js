@@ -16,6 +16,35 @@ export const transUse = (middleware) => (socket, next) =>
  */
 export const formatTime = (time) => String(time).padStart(2, "0");
 
+/**
+ * 에러 메시지 출력 후 리다이렉트하는 헬퍼 함수
+ * @param {string} message - 사용자에게 보여줄 메시지
+ * @param {string} [redirectPath] - 이동할 경로 (생략 시 history.back)
+ * @returns {string} HTML 스크립트 문자열
+ */
+export const catchError = (message, redirectPath) => {
+  const safeMessage = JSON.stringify(message);
+  const safePath = redirectPath ? JSON.stringify(redirectPath) : null;
+
+  return /* html */ `
+    <script>
+      alert(${safeMessage});
+      ${safePath ? `location.href = ${safePath};` : "history.back();"}
+    </script>
+  `;
+};
+
+/**
+ * 수험번호 발급 함수
+ * @returns {string}
+ */
+export const createExamCode = () => {
+  const year = new Date().getFullYear();
+  const suffix = crypto.randomBytes(6)
+    .toString("hex").slice(2).toUpperCase();
+  return `${year}-${suffix}`;
+};
+
 //  JSON 파일 읽기 함수
 export async function readJsonFile(fileName) {
   try {
