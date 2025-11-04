@@ -3,11 +3,8 @@ import { Router } from "express";
 // 컨트롤러
 import { getExamsController } from "../../controllers/exams/get-exams-controller.js";
 import { examListController } from "../../controllers/exams/exam-list-controller.js"
-import { getExamDetail } from "../../controllers/exams/get-exam-detail.js";
+import { examApplyController } from "../../controllers/exams/exam-apply-controller.js";
 import { examCheckController } from "../../controllers/exams/exam-check-controller.js";
-import { getMyExamApplies } from "../../controllers/exams/get-my-exam-applies.js";
-import { loadExamineeInfo } from "../../controllers/auth/load_ExamineeInfo.js";
-import { getExamQuestionList } from "../../controllers/exams/get-questionlist.js";
 
 /**
  * 해당 라우터는 `/exams/*`로 접속
@@ -21,6 +18,10 @@ router.post('/examList', examListController);
 router.get('/examApply', getExamDetail);
 
 router.post('/examCheck', examCheckController);
+
+router.post('/applyComplete', applyCompleteController);
+
+router.post('/checkApply', applyCheckController);
 
 router.get('/my-applies', getMyExamApplies);
 

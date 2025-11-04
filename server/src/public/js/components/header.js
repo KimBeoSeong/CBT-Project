@@ -15,6 +15,7 @@ const header = document.querySelector("#top-bar");
       <div>안녕하세요 ${user.id}님</div>
       <div>
         <ul class="auth-nav">
+          <li><a href="/pages/examList">시험 목록</a></li>
           <li><a href="/pages/admin/login">관리자 로그인</a></li>
           <li><a href="/pages/logout">로그아웃</a></li>
           <li><a href="/pages/my-page">마이페이지</a></li>
