@@ -1,6 +1,10 @@
 import { Router } from "express";
 
 import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
+import { getAllQuestions } from "../../controllers/questions/list.js";
+import { getExamineesController } from "../../controllers/admin/get-examinees-controller.js";
+import { getExamineeInfo } from "../../controllers/admin/get-examinee-info.js";
+import { putBannedController } from "../../controllers/admin/put-banned-controller.js";
 
 /**
  * 해당 라우터는 `/admin/*`로 접속
