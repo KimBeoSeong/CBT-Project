@@ -51,10 +51,10 @@ export async function examQuestionsLoad(req, res) {
     try {
 
       
-        const id = Number(req.params.testqid || 1)
+        const qNumber = Number(req.params.testqid || 1)
         const examId = Number(req.params.examId);
 
-        console.log("시험번호:", examId, "문제번호:", id);
+        console.log("시험번호:", examId, "문제번호:", qNumber);
 
         // 시험 아이디로 문제 배열 가져오기
         const [rows] = await pool.query(
@@ -65,7 +65,7 @@ export async function examQuestionsLoad(req, res) {
         let bankIds = rows[0].bank_ids;
         console.log("문제고유id 배열:", bankIds);
 
-        const qBankId = bankIds[id - 1];
+        const qBankId = bankIds[qNumber - 1];
         console.log("문제고유id:", qBankId);
 
         // 문제 이름 조회
@@ -90,7 +90,9 @@ export async function examQuestionsLoad(req, res) {
         //const { title, qType, qScore, description } = data;
         //const pd = { title, qType, qScore, description };
 
-        res.render('test/examQuestionView.html', { pd,examId,id });
+        console.log(qNumber)
+
+        res.render('test/examQuestionView.html', { pd, examId, qNumber });
     } catch (err) {
         console.log('examQuestionsLoad 오류:', err.message);
         console.log(err)

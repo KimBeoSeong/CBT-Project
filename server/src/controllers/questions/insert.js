@@ -8,7 +8,7 @@ import { createJson } from "../../utils/index.js";
  */
 export const insertQuestion = async (req, res) => {
     console.log(req.body)
-    const { title, subject,qType ,qAnswer,qScore, description } = req.body;
+    const { title, subject,qType ,qAnswer,qScore, description,solution } = req.body;
     let answer = qAnswer;
     if (qType === "array") {
         const { answer1, answer2, answer3 } = req.body;
