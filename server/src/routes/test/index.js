@@ -10,7 +10,7 @@ router.get('/examQuestionsLoad/:examId',examQuestionsLoad)
 router.get('/examQuestionsLoad/:examId/:testqid',examQuestionsLoad)
 
 
-
+//router.get('/:examId/questions', loadQuestions);
 
 router.post('/verify-code', verifyCode);
 
