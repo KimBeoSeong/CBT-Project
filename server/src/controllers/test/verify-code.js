@@ -10,7 +10,7 @@ export const verifyCode = async (req, res) => {
   try {
     const { candidateId } = req.body;
 
-    const { userId } = req.session?.user;
+    const userId = req.session?.user?.userId;
 
     if (!userId || !candidateId) {
       return res.status(401).json({ success: false, message: "인증 실패함" });

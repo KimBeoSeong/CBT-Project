@@ -1,339 +1,367 @@
-
 <!DOCTYPE html>
 <html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>시험설정</title>
+    <link
+      rel="stylesheet"
+      href="/CbtProject/server/src/public/css/exam-config.css"
+    />
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>시험설정</title>
-  <style>
-      .grid-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-        margin-top: 20px;
-      }
+  <body>
+    <section class="content-container">
+      {%include "admin/admin-aside.html" %}
 
-      table {
-        width: 100%;
-        border-collapse: collapse;
-      }
+      <main>
+        <h3>시험 등록 설정</h3>
+        <!-- 시험시간 설정 + 시험기능까지 추가 -->
+        <form id="inputExamDetail">
+          시험이름:
+          <select id="examList" name="examList">
+            <option value="">-시험을선택해주세요-</option>
+            <option value="subject1">정보처리기능사</option>
+            <option value="subject2">컴퓨터활용능력</option>
+            <option value="subject3">정보보안기사</option>
+            <option value="subject4">웹디자인개발기능사</option>
+            <option value="subject5">컴퓨터활용능력1급</option>
+          </select>
+          <br />
+          응시일:
+          <input type="date" name="examTakenDate" id="examTakenDate" /><br />
+          접수기간:
+          <input
+            type="datetime-local"
+            name="examStartDate"
+            id="examStartDate"
+          />
+          ~ <input type="datetime-local" name="examEndDate" id="examEndDate" />
+          <br />
+          시험시간:
+          <input
+            type="range"
+            id="examTime"
+            name="examTime"
+            min="0"
+            max="300"
+            step="5"
+            value="60"
+            oninput="document.getElementById('timeDisplay').textContent = this.value + '분'"
+          />
+          <span id="timeDisplay">60분</span>
+        </form>
+        <button type="submit">등록</button>
+        <hr />
 
-      th,
-      td {
-        border: 1px solid #ccc;
-        padding: 6px;
-        text-align: left;
-        vertical-align: top;
-      }
-
-      input[type="text"] {
-        width: 95%;
-      }
-
-      .section-title {
-        font-weight: bold;
-        margin-bottom: 10px;
-      }
-    </style>
-</head>
-
-<body>
-  <h3>시험 등록 설정</h3>
-  <!-- 시험시간 설정 + 시험기능까지 추가 -->
-  <form id="inputExamDetail">
-    시험이름:
-    <select id = "examList" name="examList">
-      <option value="">-시험을선택해주세요-</option>
-      <option value="subject1">정보처리기능사</option>
-      <option value="subject2">컴퓨터활용능력</option>
-      <option value="subject3">정보보안기사</option>
-      <option value="subject4">웹디자인개발기능사</option>
-      <option value="subject5">컴퓨터활용능력1급</option>
-    </select>
-    <br>
-    응시일: <input type="date" name="examTakenDate" id="examTakenDate"><br>
-    접수기간: <input type="datetime-local" name="examStartDate" id="examStartDate"> ~ <input type="datetime-local"
-      name="examEndDate" id="examEndDate">
-    <br>
-    시험시간: <input type="range" id="examTime" name="examTime" min="0" max="300" step="5" value="60"
-      oninput="document.getElementById('timeDisplay').textContent = this.value + '분'">
-    <span id="timeDisplay">60분</span>
-  </form>
-  <button type="submit">등록</button>
-  <hr>
-  
-
-  <h3>문제 담기</h3>
-  <form id="questionBucket">
-    <!-- 시험 문제 번호 입력칸에 문제 ID입력
+        <h3>문제 담기</h3>
+        <form id="questionBucket">
+          <!-- 시험 문제 번호 입력칸에 문제 ID입력
     문제를 시험문제 입력칸에 입력할 때마다 배점 합계란에 배점이 합산되어 출력됨 -->
-    <!-- 번호 1,2,~20번까지 전부
+          <!-- 번호 1,2,~20번까지 전부
     등록할 문제 (문제 ID) 입력하면 자동 등록 -->
 
+          <div class="grid-container">
+            <!-- 왼쪽: 문제 불러오기 -->
+            <div>
+              <div class="section-title">-- 문제 목록</div>
+              <div id="questionListArea">
+                {%include "questions/searchExamQuestion.html"%}
+              </div>
+            </div>
 
-      <div class="grid-container">
-        <!-- 왼쪽: 문제 불러오기 -->
-        <div>
-          <div class="section-title">-- 문제 목록</div>
-          <div id="questionListArea">{%include "questions/searchExamQuestion.html"%}</div>
-        </div>
-        
-        <!-- 오른쪽: 문제 입력 -->
-        <div>
-          <div class="section-title">-- 문제 입력</div>
-          <table id="inputTable">
-            <thead>
-              <tr>
-                <th>번호</th>
-                <th>문제 ID</th>
-                <th>질문</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- JavaScript로 자동 생성 -->
-            </tbody>
-          </table>
-        </div>
-      </div>
+            <!-- 오른쪽: 문제 입력 -->
+            <div>
+              <div class="section-title">-- 문제 입력</div>
+              <table id="inputTable">
+                <thead>
+                  <tr>
+                    <th>번호</th>
+                    <th>문제 ID</th>
+                    <th>질문</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- JavaScript로 자동 생성 -->
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-     
+          배점:
+          <input
+            type="text"
+            name="questionScore"
+            id="questionScore"
+            readonly
+          /><br />
 
+          <br /><br />
+          담은 문제 목록:<br /><br />
+          <div id="questionList">문제목록은 여기 표시</div>
+          <br />
+          배점 합계: <span id="totalScore">0</span>점
+          <br />
 
-      배점: <input type="text" name="questionScore" id="questionScore" readonly><br>
+          <button type="button" id="addQuestion">문제담기</button>
+          <br />
+        </form>
+        <br />
+        <footer>
+          담은 문제 등록 미구현<br />
+          문제 20개 선택 후 등록하기 버튼 클릭으로 시험 등록, 등록후 시험 목록
+          페이지로 이동 문제 20개 미만 선택, 배점 합이 100점과 불일치, 시험 정보
+          미입력, 시험명 중복, 응시일, 접수기간이 유효하지 않을경우 등록불가
+          메시지로 해당 사유 출력
+          <br />
+          <button type="submit" name="registerQuestion" id="registerQuestion">
+            등록
+          </button>
+        </footer>
+      </main>
+    </section>
 
-      <br><br>
-      담은 문제 목록:<br><br>
-      <div id="questionList">
-        문제목록은 여기 표시
-      </div>
-      <br>
-      배점 합계: <span id="totalScore">0</span>점
-      <br>
-
-      <button type="button" id="addQuestion">문제담기</button>
-      <br>
-
-  </form>
-  <br>
-  <footer>
-    담은 문제 등록 미구현<br>
-    문제 20개 선택 후 등록하기 버튼 클릭으로 시험 등록, 등록후 시험 목록 페이지로 이동
-    문제 20개 미만 선택, 배점 합이 100점과 불일치, 시험 정보 미입력, 시험명 중복, 응시일, 접수기간이 유효하지 않을경우 등록불가 메시지로 해당 사유 출력
-    <br>
-    <button type="submit" name="registerQuestion" id="registerQuestion">등록</button>
-  </footer>
-
-  
-
-<script>
-  
+    <script>
       //문제담기 코드
-        const inputTableBody = document.querySelector("#inputTable tbody");
+      const inputTableBody = document.querySelector("#inputTable tbody");
 
-        for (let i = 1; i <= 20; i++) {
-          const row = document.createElement("tr");
+      for (let i = 1; i <= 20; i++) {
+        const row = document.createElement("tr");
 
-          const numberCell = document.createElement("td");
-          numberCell.textContent = `${i}번`;
+        const numberCell = document.createElement("td");
+        numberCell.textContent = `${i}번`;
 
-          const idCell = document.createElement("td");
-          const idInput = document.createElement("input");
-          idInput.type = "text";
-          idInput.name = `questionId${i}`;
-          idInput.addEventListener("input", (e) => {
-            const value = e.target.value.trim();
-            const questionCell = e.target.closest("tr").querySelector(".question-cell");
-            if (questionData[value]) {
-              questionCell.textContent = questionData[value].question;
-            } else {
-              questionCell.textContent = "";
-            }
-          });
-          idCell.appendChild(idInput);
-
-          const questionCell = document.createElement("td");
-          questionCell.className = "question-cell";
-
-          row.appendChild(numberCell);
-          row.appendChild(idCell);
-          row.appendChild(questionCell);
-
-          inputTableBody.appendChild(row);
-        }
-
-   // 시험일 등록, 응시 가능 일자 값을 post로 /examRegister로 보냄.
-    document.querySelector("#inputExamDetail").addEventListener("submit", async (e) => {
-        e.preventDefault();
-
-        const formData = new FormData(e.target);
-        const data = Object.fromEntries(formData);
-        console.log(data);
-
-        const response = await fetch("admin/exam/register", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data),
+        const idCell = document.createElement("td");
+        const idInput = document.createElement("input");
+        idInput.type = "text";
+        idInput.name = `questionId${i}`;
+        idInput.addEventListener("input", (e) => {
+          const value = e.target.value.trim();
+          const questionCell = e.target
+            .closest("tr")
+            .querySelector(".question-cell");
+          if (questionData[value]) {
+            questionCell.textContent = questionData[value].question;
+          } else {
+            questionCell.textContent = "";
+          }
         });
+        idCell.appendChild(idInput);
 
-        const result = await response.json();
-        alert(result.message);
-      });
+        const questionCell = document.createElement("td");
+        questionCell.className = "question-cell";
 
+        row.appendChild(numberCell);
+        row.appendChild(idCell);
+        row.appendChild(questionCell);
 
-    // 문제 담기 구현 코드
-    const questionList = [];
-    let totalScore = 0;
-
-    // 문제 담기 버튼 클릭 시
-    document.querySelector("#addQuestion").addEventListener("click", async () => {
-      const questionId = document.querySelector("#questionId").value.trim();
-      if (!questionId) return alert("문제 번호를 입력하세요.");
-
-      // 서버에서 배점 받아오기 (예시: fetch)
-      const response = await fetch(`/api/question/${questionId}`);
-      const result = await response.json();
-
-      if (!result || !result.score) return alert("문제 정보를 찾을 수 없습니다.");
-
-      const score = parseInt(result.score);
-      document.querySelector("#questionScore").value = score;
-
-      // 문제 목록에 추가
-      questionList.push({ id: questionId, score });
-      totalScore += score;
-
-      // 화면에 표시
-      const listDiv = document.querySelector("#questionList");
-      const item = document.createElement("div");
-      item.textContent = `문제 ${questionId} - ${score}점`;
-      listDiv.appendChild(item);
-
-      document.querySelector("#totalScore").textContent = totalScore;
-    });
-
-    // 시험 등록 버튼 클릭 시
-    document.querySelector("#registerQuestion").addEventListener("click", async () => {
-      const examForm = document.querySelector("#inputExamDetail");
-      const formData = new FormData(examForm);
-      const examData = Object.fromEntries(formData);
-
-      const {
-        examList,
-        examTakenDate,
-        examStartDate,
-        examEndDate,
-        examType,
-        examTime
-      } = examData;
-
-      const errors = [];
-
-      // 시험 정보 유효성 검사
-      if (!examList) errors.push("시험명을 선택하세요.");
-      if (!examTakenDate) errors.push("응시일을 입력하세요.");
-      if (!examStartDate || !examEndDate) errors.push("접수기간을 입력하세요.");
-      if (new Date(examStartDate) > new Date(examEndDate)) errors.push("접수 시작일이 종료일보다 늦습니다.");
-      if (!examType) errors.push("시험 종류를 선택하세요.");
-      if (!examTime || parseInt(examTime) <= 0) errors.push("시험 시간을 설정하세요.");
-
-      // 문제 수 및 배점 검사
-      if (questionList.length < 20) errors.push("문제는 최소 20개 이상 담아야 합니다.");
-      if (totalScore !== 100) errors.push("배점 합계는 정확히 100점이어야 합니다.");
-
-      // 시험명 중복 검사 (예시: localStorage 사용)
-      const existingExams = JSON.parse(localStorage.getItem("registeredExams") || "[]");
-      if (existingExams.includes(examList)) errors.push("이미 등록된 시험명입니다.");
-
-      if (errors.length > 0) {
-        alert("등록 불가:\n" + errors.join("\n"));
-        return;
+        inputTableBody.appendChild(row);
       }
 
-      // 등록 처리
-      const payload = {
-        ...examData,
-        questions: questionList,
-        totalScore
-      };
+      // 시험일 등록, 응시 가능 일자 값을 post로 /examRegister로 보냄.
+      document
+        .querySelector("#inputExamDetail")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
 
-      const response = await fetch("/admin/exam/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+          const formData = new FormData(e.target);
+          const data = Object.fromEntries(formData);
+          console.log(data);
+
+          const response = await fetch("admin/exam/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+
+          const result = await response.json();
+          alert(result.message);
+        });
+
+      // 문제 담기 구현 코드
+      const questionList = [];
+      let totalScore = 0;
+
+      // 문제 담기 버튼 클릭 시
+      document
+        .querySelector("#addQuestion")
+        .addEventListener("click", async () => {
+          const questionId = document.querySelector("#questionId").value.trim();
+          if (!questionId) return alert("문제 번호를 입력하세요.");
+
+          // 서버에서 배점 받아오기 (예시: fetch)
+          const response = await fetch(`/api/question/${questionId}`);
+          const result = await response.json();
+
+          if (!result || !result.score)
+            return alert("문제 정보를 찾을 수 없습니다.");
+
+          const score = parseInt(result.score);
+          document.querySelector("#questionScore").value = score;
+
+          // 문제 목록에 추가
+          questionList.push({ id: questionId, score });
+          totalScore += score;
+
+          // 화면에 표시
+          const listDiv = document.querySelector("#questionList");
+          const item = document.createElement("div");
+          item.textContent = `문제 ${questionId} - ${score}점`;
+          listDiv.appendChild(item);
+
+          document.querySelector("#totalScore").textContent = totalScore;
+        });
+
+      // 시험 등록 버튼 클릭 시
+      document
+        .querySelector("#registerQuestion")
+        .addEventListener("click", async () => {
+          const examForm = document.querySelector("#inputExamDetail");
+          const formData = new FormData(examForm);
+          const examData = Object.fromEntries(formData);
+
+          const {
+            examList,
+            examTakenDate,
+            examStartDate,
+            examEndDate,
+            examType,
+            examTime,
+          } = examData;
+
+          const errors = [];
+
+          // 시험 정보 유효성 검사
+          if (!examList) errors.push("시험명을 선택하세요.");
+          if (!examTakenDate) errors.push("응시일을 입력하세요.");
+          if (!examStartDate || !examEndDate)
+            errors.push("접수기간을 입력하세요.");
+          if (new Date(examStartDate) > new Date(examEndDate))
+            errors.push("접수 시작일이 종료일보다 늦습니다.");
+          if (!examType) errors.push("시험 종류를 선택하세요.");
+          if (!examTime || parseInt(examTime) <= 0)
+            errors.push("시험 시간을 설정하세요.");
+
+          // 문제 수 및 배점 검사
+          if (questionList.length < 20)
+            errors.push("문제는 최소 20개 이상 담아야 합니다.");
+          if (totalScore !== 100)
+            errors.push("배점 합계는 정확히 100점이어야 합니다.");
+
+          // 시험명 중복 검사 (예시: localStorage 사용)
+          const existingExams = JSON.parse(
+            localStorage.getItem("registeredExams") || "[]"
+          );
+          if (existingExams.includes(examList))
+            errors.push("이미 등록된 시험명입니다.");
+
+          if (errors.length > 0) {
+            alert("등록 불가:\n" + errors.join("\n"));
+            return;
+          }
+
+          // 등록 처리
+          const payload = {
+            ...examData,
+            questions: questionList,
+            totalScore,
+          };
+
+          const response = await fetch("/admin/exam/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          const result = await response.json();
+          alert(result.message);
+
+          // 시험명 저장 (중복 방지용)
+          existingExams.push(examList);
+          localStorage.setItem(
+            "registeredExams",
+            JSON.stringify(existingExams)
+          );
+
+          // 시험 목록 페이지로 이동
+          window.location.href = "/admin/exam/list";
+        });
+      // <![CDATA[  <-- For SVG support
+      if ("WebSocket" in window) {
+        (function () {
+          function refreshCSS() {
+            var sheets = [].slice.call(document.getElementsByTagName("link"));
+            var head = document.getElementsByTagName("head")[0];
+            for (var i = 0; i < sheets.length; ++i) {
+              var elem = sheets[i];
+              var parent = elem.parentElement || head;
+              parent.removeChild(elem);
+              var rel = elem.rel;
+              if (
+                (elem.href && typeof rel != "string") ||
+                rel.length == 0 ||
+                rel.toLowerCase() == "stylesheet"
+              ) {
+                var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, "");
+                elem.href =
+                  url +
+                  (url.indexOf("?") >= 0 ? "&" : "?") +
+                  "_cacheOverride=" +
+                  new Date().valueOf();
+              }
+              parent.appendChild(elem);
+            }
+          }
+          var protocol =
+            window.location.protocol === "http:" ? "ws://" : "wss://";
+          var address =
+            protocol + window.location.host + window.location.pathname + "/ws";
+          var socket = new WebSocket(address);
+          socket.onmessage = function (msg) {
+            if (msg.data == "reload") window.location.reload();
+            else if (msg.data == "refreshcss") refreshCSS();
+          };
+          if (
+            sessionStorage &&
+            !sessionStorage.getItem("IsThisFirstTime_Log_From_LiveServer")
+          ) {
+            console.log("Live reload enabled.");
+            sessionStorage.setItem("IsThisFirstTime_Log_From_LiveServer", true);
+          }
+        })();
+      } else {
+        console.error(
+          "Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading."
+        );
+      }
+      // ]]>
+
+      const examSelect = document.getElementById("examList");
+      const questionListArea = document.getElementById("questionListArea");
+
+      examSelect.addEventListener("change", async (e) => {
+        const subject = e.target.value;
+
+        if (!subject) {
+          questionListArea.innerHTML = "<p>시험을 선택하세요.</p>";
+          return;
+        }
+
+        try {
+          // 서버에서 HTML 조각을 불러오기
+          const res = await fetch(
+            `/exams/searchExamQuestion?subject=${subject}`
+          );
+          if (!res.ok) throw new Error("서버 응답 오류");
+
+          const html = await res.text();
+          questionListArea.innerHTML = html; // 불러온 HTML로 교체
+        } catch (err) {
+          console.error(err);
+          questionListArea.innerHTML =
+            "<p style='color:red'>문제를 불러오는 중 오류가 발생했습니다.</p>";
+        }
       });
-
-      const result = await response.json();
-      alert(result.message);
-
-      // 시험명 저장 (중복 방지용)
-      existingExams.push(examList);
-      localStorage.setItem("registeredExams", JSON.stringify(existingExams));
-
-      // 시험 목록 페이지로 이동
-      window.location.href = "/admin/exam/list";
-    });
-	// <![CDATA[  <-- For SVG support
-	if ('WebSocket' in window) {
-		(function () {
-			function refreshCSS() {
-				var sheets = [].slice.call(document.getElementsByTagName("link"));
-				var head = document.getElementsByTagName("head")[0];
-				for (var i = 0; i < sheets.length; ++i) {
-					var elem = sheets[i];
-					var parent = elem.parentElement || head;
-					parent.removeChild(elem);
-					var rel = elem.rel;
-					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
-						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
-						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
-					}
-					parent.appendChild(elem);
-				}
-			}
-			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
-			var address = protocol + window.location.host + window.location.pathname + '/ws';
-			var socket = new WebSocket(address);
-			socket.onmessage = function (msg) {
-				if (msg.data == 'reload') window.location.reload();
-				else if (msg.data == 'refreshcss') refreshCSS();
-			};
-			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
-				console.log('Live reload enabled.');
-				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
-			}
-		})();
-	}
-	else {
-		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
-	}
-	// ]]>
-
-
-  const examSelect = document.getElementById("examList");
-            const questionListArea = document.getElementById("questionListArea");
-
-            examSelect.addEventListener("change", async (e) => {
-              const subject = e.target.value;
-
-              if (!subject) {
-                questionListArea.innerHTML = "<p>시험을 선택하세요.</p>";
-                return;
-              }
-
-              try {
-                // 서버에서 HTML 조각을 불러오기
-                const res = await fetch(`/exams/searchExamQuestion?subject=${subject}`);
-                if (!res.ok) throw new Error("서버 응답 오류");
-
-                const html = await res.text();
-                questionListArea.innerHTML = html; // 불러온 HTML로 교체
-              } catch (err) {
-                console.error(err);
-                questionListArea.innerHTML = "<p style='color:red'>문제를 불러오는 중 오류가 발생했습니다.</p>";
-              }
-            });
-</script>
-</body>
-
+    </script>
+  </body>
 </html>

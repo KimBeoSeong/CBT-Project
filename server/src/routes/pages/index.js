@@ -1,10 +1,14 @@
 // src/routes/files.js
 
 import { Router } from "express";
-import { getMyExamApplies } from "../../controllers/exams/get-my-exam-applies.js";
 import { loadExamineeInfo } from "../../controllers/auth/load_ExamineeInfo.js";
-import { pool } from "../../libs/mysql.js";
-
+import { getMyExamApplies } from "../../controllers/exams/get-my-exam-applies.js";
+import { getExamsController } from "../../controllers/exams/get-exams-controller.js";
+import { getAllExams } from "../../controllers/exams/get-all-exams.js";
+import { getExamApply } from "../../controllers/exams/get-exam-apply.js";
+import { verifySession } from "../../controllers/auth/verify-session.js";
+import { getExamCheck } from "../../controllers/exams/get-exam-check.js";
+import { deleteAppliedExam } from "../../controllers/exams/delete-applied-exam.js";
 
 /**
  * 해당 라우터는 `/pages/*`로 접속
@@ -15,7 +19,7 @@ const router = Router();
 /**
  * 메인 페이지
  */
-router.get("/", (req, res) => res.render("main/index"));
+router.get("/", getExamsController);
 
 router.get("/my-page", async (req, res) => {
   const userInfo = await loadExamineeInfo(req, res)
@@ -28,28 +32,9 @@ router.get("/my-page", async (req, res) => {
 router.get("/infoMo", (req, res)=> res.render("main/my-pageModify"))
 
 
-router.post("/deleteExam", async (req, res) => {
-  const applicationId = Number(req.body.application_id);
-  if (!applicationId) {
-    return res.status(400).send("잘못된 요청입니다.");
-  }
+router.post("/delete-apply", deleteAppliedExam);
 
-  try {
-    await pool.query("DELETE FROM examinee_exam_session WHERE application_id = ?", [applicationId]);
-    await pool.query("DELETE FROM examinee_applies WHERE application_id = ?", [applicationId]);
-    res.redirect("/pages/my-page");
-  } catch (err) {
-    console.error("삭제 중 오류 발생:", err);
-    res.status(500).send("삭제 중 오류가 발생했습니다.");
-  }
-});
-
-//디버그용
-router.post("/deleteExam", (req, res) => {
-  console.log("req.body:", req.body);
-  res.send("확인");
-});
-
+router.get("/my-page", (req, res) => res.render("main/my-page"));
 
 
 /**
@@ -65,16 +50,22 @@ router.get("/auth", (req, res) => res.render("auth/email"));
 
 router.get('/agreement', (req, res) => res.render('auth/agreementPage'));
 
+router.get("/logout", (req, res) => {
+  console.log(req.session.user);
+  req.session.destroy();
+  res.redirect("/pages");
+})
+
+router.get('/agreement', (req, res) => res.render('auth/agreementPage'));
+
 /**
  * 시험 관련 페이지
  */
-router.get("/examList", (req, res) => res.render("exams/examList"));
+router.get("/exam-list", getAllExams);
 
-router.get("/examList/examApply", (req, res) => res.render("exams/examApply"));
+router.get("/exam-list/exam-apply", verifySession, getExamApply);
 
-router.get("/examList/examApply/examCheck", (req, res) => {
-  res.render("exams/examCheck");
-});
+router.get("/exam-list/exam-apply/exam-check", verifySession, getExamCheck);
 
 
 /**

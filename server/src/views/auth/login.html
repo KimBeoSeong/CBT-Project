@@ -1,29 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    
-  <!--상단바-->
-  <link rel="stylesheet" href="/public/css/index.css">
+    <title>개인 로그인</title>
 
+    <!-- 상단바 -->
+    <link rel="stylesheet" href="/public/css/index.css" />
+    <link rel="stylesheet" href="/public/css/login.css" />
   </head>
-  <body>
-  <!--상단바-->
-  <div id="top-bar"class="top-bar"></div>
-  <section id="date-result"></section>
-  <script src="/public/js/components/header.js"></script>
 
-    <h1>개인 로그인</h1>
-    <form id="login-form">
-      <label for="id">아이디</label>
-      <input type="text" id="id" name="id"/><br />
-      <label for="password">비밀번호</label>
-      <input type="password" id="password" name="password" /><br />
-      <button>제출</button>
-      <a href="/pages/register">회원가입</a>
-    </form>
+  <body>
+    <!-- 상단바 -->
+    <div id="top-bar" class="top-bar"></div>
+    <script src="/public/js/components/header.js"></script>
+
+    <main class="login-container">
+      <section class="login-card">
+        <h1 class="login-title">개인 로그인</h1>
+        <form id="login-form" class="login-form">
+          <div class="form-field">
+            <label for="id">아이디</label>
+            <input type="text" id="id" name="id" placeholder="아이디를 입력하세요" required />
+          </div>
+
+          <div class="form-field">
+            <label for="password">비밀번호</label>
+            <input type="password" id="password" name="password" placeholder="비밀번호를 입력하세요" required />
+          </div>
+
+          <button type="submit" class="login-btn">로그인</button>
+
+          <p class="login-footer">
+            아직 계정이 없으신가요?
+            <a href="/pages/auth">회원가입</a>
+          </p>
+        </form>
+      </section>
+    </main>
+
     <script src="/public/js/auth/user-login.js"></script>
   </body>
 </html>

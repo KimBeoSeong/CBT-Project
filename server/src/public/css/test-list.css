@@ -1,0 +1,83 @@
+/* 전체 레이아웃 */
+main {
+  flex: 1;
+  padding: 2rem;
+  background-color: #f9fafb;
+}
+
+/* 제목 */
+main h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+/* 헤더 (컬럼 타이틀) */
+header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr 1fr 2fr 2fr 1fr;
+  background-color: #f1f5f9;
+  border-bottom: 2px solid #cbd5e1;
+  border-radius: 8px 8px 0 0;
+  font-weight: 600;
+  padding: 1rem;
+  color: #334155;
+}
+
+header .test-header {
+  text-align: center;
+}
+
+/* 시험 리스트 컨테이너 */
+.test-container {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.test-container a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 각 시험 항목 */
+.test-element {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr 1fr 2fr 2fr 1fr;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #fff;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* hover 효과 */
+.test-element:hover {
+  background-color: #f8fafc;
+  transform: translateY(-1px);
+}
+
+/* 각 셀 */
+.test-element > div {
+  text-align: center;
+  word-break: break-all;
+  color: #1e293b;
+}
+
+/* main 컨테이너 내부 정렬 */
+.content-container main {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 반응형 */
+@media (max-width: 900px) {
+  header, .test-element {
+    grid-template-columns: 1.2fr 1.2fr 2fr 1fr;
+  }
+
+  header .test-header:nth-child(n+5),
+  .test-element > div:nth-child(n+5) {
+    display: none; /* 작은 화면에서는 긴 시간 컬럼 숨김 */
+  }
+}

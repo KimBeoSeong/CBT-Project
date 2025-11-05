@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>응시자 세션 현황</title>
+  <link rel="stylesheet" href="/public/css/examinee-session.css" />
+</head>
+<body>
+  <main class="session-container">
+    <h1>응시자 세션 현황</h1>
+    <table class="session-table">
+      <thead>
+        <tr>
+          <th>수험번호</th>
+          <th>이름</th>
+          <th>IP 주소</th>
+          <th>응시 상태</th>
+          <th>진행률</th>
+          <th>로그인 시각</th>
+          <th></th>
+        </tr>
+      </thead>
+      <!-- 응시자 정보는 tbody에서 확인 -->
+      <tbody></tbody>
+    </table>
+  </main>
+  <script type="module" src="/public/js/patches/pulling-session.js"></script>
+</body>
+</html>

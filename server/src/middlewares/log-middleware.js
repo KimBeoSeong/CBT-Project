@@ -22,12 +22,7 @@ export const logMiddleware = (eventType) => {
         ? xff.split(",")[0].trim()
         : req.ip || req.socket.remoteAddress || null;
 
-      if (!userId) {
-        logger.warn("⚠️ 로그 기록 실패: 세션 정보 없음");
-        return next();
-      }
-
-      await pool.query(
+      await pool.query(/* sql */
         `INSERT INTO examinee_logs 
          (exam_id, user_id, application_id, event_type, ip_address)
          VALUES (?, ?, ?, ?, ?)`,

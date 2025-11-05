@@ -2,29 +2,37 @@ import { Router } from "express";
 
 // 컨트롤러
 import { getExamsController } from "../../controllers/exams/get-exams-controller.js";
-import { examListController } from "../../controllers/exams/exam-list-controller.js"
-import { getExamDetail } from "../../controllers/exams/get-exam-detail.js";
-import { examCheckController } from "../../controllers/exams/exam-check-controller.js";
-import { getMyExamApplies } from "../../controllers/exams/get-my-exam-applies.js";
-import { loadExamineeInfo } from "../../controllers/auth/load_ExamineeInfo.js";
 import { getExamQuestionList } from "../../controllers/exams/get-questionlist.js";
+
+import { applyCheckController, examListController } from "../../controllers/exams/exam-list-controller.js"
+import { applyCompleteController, examCheckController } from "../../controllers/exams/exam-check-controller.js";
+import { getExamDetail } from "../../controllers/exams/get-exam-detail.js";
+import { getAllExams } from "../../controllers/exams/get-all-exams.js";
 
 /**
  * 해당 라우터는 `/exams/*`로 접속
  */
 const router = Router();
 
-router.get('/', getExamsController);
+router.get('/examList', examListController);
 
-router.post('/examList', examListController);
+// 시험상세페이지
+router.get('/detail', (req, res) => {
+  res.render('admin/exam-detail');
+});
 
-router.get('/examApply', getExamDetail);
+router.get('/examinfo/:id', getExamDetail);
 
 router.post('/examCheck', examCheckController);
 
-router.get('/my-applies', getMyExamApplies);
+//router.get('/examApply', getExamDetail);
 
-router.get('/examineesInfo', loadExamineeInfo); 
+router.post('/examCheck', examCheckController);
+
+router.post('/applyComplete', applyCompleteController);
+
+router.post('/checkApply', applyCheckController);
+
 //관리자 시험 등록
 router.get('/register',(req,res)=>{
     res.render('admin/exam-config');

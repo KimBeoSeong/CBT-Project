@@ -3,6 +3,14 @@ import { Router } from "express";
 import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
 import { pool } from "../../libs/mysql.js";
 import { getAllQuestions } from "../../controllers/questions/list.js";
+import { getExamineesController } from "../../controllers/admin/get-examinees-controller.js";
+import { getExamineeInfo } from "../../controllers/admin/get-examinee-info.js";
+import { putBannedController } from "../../controllers/admin/put-banned-controller.js";
+
+import { getActiveTest } from "../../controllers/test/get-active-test.js";
+import { loadExamineeSession } from "../../controllers/admin/load-examinee-session.js";
+import { getExamineeSession } from "../../services/admin/get-examinee-session.js";
+import { patchStatus } from "../../controllers/admin/patch-status.js";
 
 /**
  * 해당 라우터는 `/admin/*`로 접속
@@ -25,6 +33,14 @@ router.get('/dashboard', (req, res) => {
   res.render('admin/admin-dashboard');
 });
 
+router.get('/monitor', (req, res) => res.render('admin/monitor'));
+
+router.get('/monitor/:examId', loadExamineeSession);
+
+router.get('/get-test', getActiveTest);
+
+router.get("/examinee/:examId/data", patchStatus);
+
 //수험생 정보
 router.get('/studentInfo', (req, res) => {
   res.render('admin/studentInfo');
@@ -42,38 +58,45 @@ router.get('/get-students', async (req, res) => {
 });
 
 //문제 조회
-router.get('/questions',getAllQuestions);
-
-//모니터링
-router.get('/moniterling', (req, res) => {
-  res.render('admin/moniterling');
-});
+router.get('/questions', getAllQuestions);
 
 //관리자 시험목록
-router.get('/examlist', (req, res) => {
-  res.render('admin/admin-examlist');
-});
+router.get('/examlist', (req, res) => res.render('admin/admin-examlist'));
 
-// TODO: dashboard 하위 라우트 추가
-router.get('/dashboard/exam/register', (req, res) => {
+
+
+//exams/register 로 시험등록 페이지 접속가능 routes/exams/index.js 참조
+
+
+// 시험등록
+router.get('/config', (req, res) => {
   res.render('admin/exam-config');
+  //res.send('fewfewfewfew')
 });
 
-// TODO: dashboard 하위 라우트 추가
-router.get('/examlist', (req, res) => {
-  res.render('admin/admin-examlist');
+router.get('/examinee', (req, res) => {
+  res.render('admin/examinees-list');
 });
 
-router.delete('/logout', (req, res) => {
+router.get('/examinee/info', (req, res) => {
+  res.render('admin/examinee-info');
+});
+
+router.get('/examineesList', getExamineesController);
+
+router.get('/examineeInfo', getExamineeInfo);
+
+router.put('/toggleBanned', putBannedController);
+
+router.get('/logout', (req, res) => {
   req.session.destroy((err) => {
     if (err) {
       console.error("세션 삭제 중 오류 발생:", err);
-      return res.status(500).json({ message: "로그아웃 실패" });
+      return res.render('error');
     }
-
-    return res.status(200).json({ message: "로그아웃 성공" });
   });
-});
 
+  res.redirect('/pages/admin/login');
+});
 
 export default router;
