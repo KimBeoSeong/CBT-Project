@@ -27,8 +27,6 @@ router.post('/examCheck', examCheckController);
 
 //router.get('/examApply', getExamDetail);
 
-router.post('/examCheck', examCheckController);
-
 router.post('/applyComplete', applyCompleteController);
 
 router.post('/checkApply', applyCheckController);
