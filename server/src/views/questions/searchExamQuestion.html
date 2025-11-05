@@ -2,6 +2,12 @@
     <tr>
         <td>{{ subject }} 시험의 문제 목록</td>
     </tr>
+    <tr align="center">
+        <td>문제 id</td>
+        <td>문제 제목</td>
+        <td>문제 유형</td>
+        <td>배점</td>
+    </tr>
     {% for item in questions %}
     <tr align="center">
         <td>{{item.qBank_id}}</td>
