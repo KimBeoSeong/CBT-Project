@@ -12,17 +12,13 @@ import { loadExamineeSession } from "../../controllers/admin/load-examinee-sessi
 import { getExamineeSession } from "../../services/admin/get-examinee-session.js";
 import { patchStatus } from "../../controllers/admin/patch-status.js";
 import { registerOnBan } from "../../controllers/admin/register-on-ban.js";
+import { registerExam } from "../../controllers/admin/register-exam.js";
 
 /**
  * 해당 라우터는 `/admin/*`로 접속
  */
 
 const router = Router();
-
-router.post('/exam/register', (req, res) => {
-  console.log(req.body);
-  res.json({ message: '요청을 받았음' });
-});
 
 /**
  * `/admin/dashboard` 경로를 지나는 모든 하위 패스는 해당 미들웨어를 통과하게 됨
@@ -33,6 +29,8 @@ router.use('/dashboard', adminSessionMiddleware);
 router.get('/dashboard', (req, res) => {
   res.render('admin/admin-dashboard');
 });
+
+router.post('/exam/register', registerExam);
 
 router.get('/monitor', (req, res) => res.render('admin/monitor'));
 

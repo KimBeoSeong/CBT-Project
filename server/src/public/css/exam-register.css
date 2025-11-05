@@ -155,3 +155,89 @@ select:focus {
 .btn-disabled:hover {
   background: #d1d5db;
 }
+
+.exam-question-section {
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+/* 전체를 2열로 나눔 */
+.question-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr; /* 왼쪽 카드 리스트 1, 오른쪽 테이블 2 비율 */
+  gap: 20px;
+}
+
+/* 왼쪽 카드 목록 */
+.question-bank {
+  max-height: 900px;
+  overflow-y: auto;
+  padding-right: 8px;
+  border-right: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 카드 스타일 */
+.question-card {
+  background-color: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.question-card:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.question-card h4 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.question-card p {
+  font-size: 0.875rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.select-btn {
+  background-color: #0078ff;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.select-btn:hover {
+  background-color: #005fcc;
+}
+
+/* 오른쪽 테이블 */
+.question-config {
+  overflow-x: auto;
+}
+
+.question-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.question-table th,
+.question-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.question-table input {
+  width: 100%;
+  padding: 4px 8px;
+}

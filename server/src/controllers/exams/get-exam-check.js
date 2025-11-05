@@ -9,6 +9,8 @@ export const getExamCheck = async (req, res) => {
   const examId = req.query.examNo;
   const userId = req.session?.user?.userId;
 
+  console.log(userId);
+
   if (!examId || !userId) {
     return res.status(400).render("error", {
       message: "잘못된 요청입니다.",

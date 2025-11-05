@@ -48,7 +48,12 @@ export const applyCompleteController = async (req, res) => {
   try {
     const { examId, examCode } = req.body;
 
-    const userId = req.session.userId;
+    const userId = req.session?.user?.userId;
+    const role = req.session?.user?.role;
+
+    if (role !== 'member') {
+      res.json({ success: true, message: '신청할 수 있는 권한이 없습니다.' });
+    }
 
     const [rows] = await pool.query(
       `select count(*) AS 'count' from examinee_applies where exam_id = ?`,

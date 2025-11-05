@@ -1,9 +1,14 @@
 // src/public/js/patches/register-exam-config.js
 
+import { fetchExamRegister } from "./fetch-exam-register.js";
+
 const form = document.querySelector("#examRegisterForm");
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+
+  console.log(123);
+  
   const formData = new FormData(e.target);
   const payload = Object.fromEntries(formData);
 
@@ -27,14 +32,10 @@ form.addEventListener("submit", async (e) => {
     questions,
   };
 
-  console.log(examData);
+  const result = await fetchExamRegister(examData);
 
-  // const res = await fetch("/admin/exam/register", {
-  //   method: "POST",
-  //   headers: { "Content-Type": "application/json" },
-  //   body: JSON.stringify(examData),
-  // });
-
-  // const result = await res.json();
-  // alert(result.message);
+  // 등록 성공 시 리다이렉트
+  if (result.success) {
+    window.location.href = "/admin/examlist";
+  }
 });
