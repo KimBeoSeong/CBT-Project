@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ examInfo.exam_name }} 신청 페이지</title>
+    <link rel="stylesheet" href="/public/css/exam_application.css" />
+    <link rel="stylesheet" href="/public/css/index.css" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="stylesheet" href="/public/css/exam-apply.css">
+  </head>
+  <body>
+    <header id="top-bar" class="top-bar"></header>
+    <script src="/public/js/components/header.js"></script>
+
+    <main class="exam-apply-container">
+      <h1>시험신청 페이지</h1>
+
+      <table class="exam-info-table">
+        <thead>
+          <tr>
+            <th>시험종류</th>
+            <th>시험명</th>
+            <th>접수기간</th>
+            <th>응시시간</th>
+            <th>시험일</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ examInfo.subject_type }}</td>
+            <td>{{ examInfo.exam_name }}</td>
+            <td>{{ examInfo.apply_start_date | formatDate }} ~ {{ examInfo.apply_end_date | formatDate }}</td>
+            <td>{{ examTime }}분</td>
+            <td>{{ examInfo.exam_start_time | formatTime }} ~ {{ examInfo.exam_end_time | formatTime }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <section class="exam-guidelines">
+        <h3>시험 유의사항 안내</h3>
+        <p>부정행위 적발 시 즉시 퇴출되며, 이후 응시 자격이 제한됩니다.</p>
+
+        <h3>시험 신청약관</h3>
+        <p>개인정보 수집 및 이용에 대한 동의가 필요합니다.</p>
+
+        <label class="agree-label">
+          <input type="checkbox" id="termsAgree" /> 위 약관 내용에 동의함
+        </label>
+
+        <button id="apply-complete-btn" class="apply-btn" disabled>신청하기</button>
+      </section>
+    </main>
+
+    <script>
+      const agreeBox = document.querySelector("#termsAgree");
+      const applyBtn = document.querySelector("#apply-complete-btn");
+
+      agreeBox.addEventListener("change", (e) => {
+        applyBtn.disabled = !e.target.checked;
+      });
+
+      applyBtn.addEventListener("click", () => {
+        location.href = `/pages/exam-list/exam-apply/exam-check?examNo={{ examInfo.exam_id }}`;
+      });
+    </script>
+  </body>
+</html>

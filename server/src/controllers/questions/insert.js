@@ -8,7 +8,7 @@ import { createJson } from "../../utils/index.js";
  */
 export const insertQuestion = async (req, res) => {
     console.log(req.body)
-    const { title, subject,qType ,qAnswer,qScore, description } = req.body;
+    const { title, subject,qType ,qAnswer,qScore, description,solution } = req.body;
     let answer = qAnswer;
     if (qType === "array") {
         const { answer1, answer2, answer3 } = req.body;
@@ -19,14 +19,14 @@ export const insertQuestion = async (req, res) => {
 
     try {
         const [result] = await pool.query(
-            `INSERT INTO exam_q (title, subject, qType, answer, qScore, qname) VALUES (?, ?, ?, ?, ?, '')`,
+            `INSERT INTO question_bank (title, subject, qType, answer, qScore, qname) VALUES (?, ?, ?, ?, ?, '')`,
             [title, subject,qType, answer, qScore]
         );
 
     const insertId = result.insertId;
     const qname = subject + insertId;
 
-    await pool.query(`UPDATE exam_q SET qname = ? WHERE qBank_id = ?`, [
+    await pool.query(`UPDATE question_bank SET qname = ? WHERE qBank_id = ?`, [
       qname,
       insertId,
     ]);
@@ -44,7 +44,7 @@ export const insertQuestion = async (req, res) => {
             option3 = m_option3;
             option4 = m_option4;
 
-            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
+            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution};
         }
         else if (qType === "array") {
             const { a_option1, a_option2, a_option3, a_option4 } = req.body;
@@ -53,10 +53,10 @@ export const insertQuestion = async (req, res) => {
             option3 = a_option3;
             option4 = a_option4;
 
-            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4 };
+            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution };
         }
         else {
-            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname };
+            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname ,solution};
         }
 
         await createJson(questionData);

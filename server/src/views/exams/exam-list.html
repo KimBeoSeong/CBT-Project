@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>시험 목록</title>
+  <link rel="stylesheet" href="/public/css/exam-list.css" />
+  <link rel="stylesheet" href="/public/css/index.css" />
+</head>
+<body>
+  <header id="top-bar" class="top-bar"></header>
+  <script src="/public/js/components/header.js"></script>
+  <main>
+    <h1>시험 목록</h1>
+    {% if exams.length > 0 %}
+    <table>
+      <thead>
+        <tr>
+          <th>시험명</th>
+          <th>접수기간</th>
+          <th>시험일</th>
+          <th>상태</th>
+          <th>신청</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for exam in exams %}
+        <tr>
+          <td>{{ exam.exam_name }}</td>
+          <td>{{ exam.apply_start_date | formatDate }} ~ {{ exam.apply_end_date | formatDate }}</td>
+          <td>{{ exam.exam_start_time | formatTime }} ~ {{ exam.exam_end_time | formatTime }}</td>
+          <td>{{ exam.statusLabel }}</td>
+          <td>
+            {% if exam.status == "published" %}
+              <button
+                class="apply-btn enabled"
+                onclick="location.href = '/pages/exam-list/exam-apply?examNo={{ exam.exam_id }}'"
+              >
+                신청하기
+              </button>
+            {% else %}
+              <button class="apply-btn disabled" disabled>
+                {{ exam.statusLabel }}
+              </button>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p>표시할 시험이 없습니다.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

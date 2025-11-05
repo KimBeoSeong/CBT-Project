@@ -1,6 +1,5 @@
 import { format } from "date-fns";
 import { pool } from "../../libs/mysql.js";
-import { examList } from "../../mocks/exam-list.js";
 
 /**
  * 시험 세부사항을 가져오는 컨트롤러

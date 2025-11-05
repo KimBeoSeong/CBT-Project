@@ -1,6 +1,14 @@
 // src/routes/files.js
 
 import { Router } from "express";
+import { loadExamineeInfo } from "../../controllers/auth/load_ExamineeInfo.js";
+import { getMyExamApplies } from "../../controllers/exams/get-my-exam-applies.js";
+import { getExamsController } from "../../controllers/exams/get-exams-controller.js";
+import { getAllExams } from "../../controllers/exams/get-all-exams.js";
+import { getExamApply } from "../../controllers/exams/get-exam-apply.js";
+import { verifySession } from "../../controllers/auth/verify-session.js";
+import { getExamCheck } from "../../controllers/exams/get-exam-check.js";
+import { deleteAppliedExam } from "../../controllers/exams/delete-applied-exam.js";
 
 /**
  * 해당 라우터는 `/pages/*`로 접속
@@ -11,7 +19,20 @@ const router = Router();
 /**
  * 메인 페이지
  */
-router.get("/", (req, res) => res.render("main/index"));
+router.get("/", getExamsController);
+
+router.get("/my-page", async (req, res) => {
+  const userInfo = await loadExamineeInfo(req, res)
+  const finish_exam = await getMyExamApplies(req, res)
+  console.log("/my-page : ", finish_exam)
+  res.render("main/my-page", {userInfo:userInfo[0], finish_exam:finish_exam})
+});
+
+
+router.get("/infoMo", (req, res)=> res.render("main/my-pageModify"))
+
+
+router.post("/delete-apply", deleteAppliedExam);
 
 router.get("/my-page", (req, res) => res.render("main/my-page"));
 
@@ -29,16 +50,22 @@ router.get("/auth", (req, res) => res.render("auth/email"));
 
 router.get('/agreement', (req, res) => res.render('auth/agreementPage'));
 
+router.get("/logout", (req, res) => {
+  console.log(req.session.user);
+  req.session.destroy();
+  res.redirect("/pages");
+})
+
+router.get('/agreement', (req, res) => res.render('auth/agreementPage'));
+
 /**
  * 시험 관련 페이지
  */
-router.get("/examList", (req, res) => res.render("exams/examList"));
+router.get("/exam-list", getAllExams);
 
-router.get("/examList/examApply", (req, res) => res.render("exams/examApply"));
+router.get("/exam-list/exam-apply", verifySession, getExamApply);
 
-router.get("/examList/examApply/examCheck", (req, res) => {
-  res.render("exams/examCheck");
-});
+router.get("/exam-list/exam-apply/exam-check", verifySession, getExamCheck);
 
 
 /**

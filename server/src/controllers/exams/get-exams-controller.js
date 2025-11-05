@@ -1,17 +1,11 @@
-import { parseISO, isAfter, compareAsc } from "date-fns";
+import { isAfter, isBefore, isWithinInterval, compareAsc } from "date-fns";
 import { pool } from "../../libs/mysql.js";
 import { logger } from "../../libs/winston.js";
 
-/**
- * 접수 중이거나 접수 예정인 시험들을 반환하는 컨트롤러
- * @param {import('express').Request} req
- * @param {import('express').Response} res
- */
 export const getExamsController = async (req, res) => {
   try {
-    /** @type {[ExamSession[]]} */
-    const [rows] = await pool.query(
-      `select 
+    const [rows] = await pool.query(`
+      SELECT 
         exam_id, 
         exam_name, 
         apply_start_date, 
@@ -19,34 +13,34 @@ export const getExamsController = async (req, res) => {
         exam_start_time, 
         exam_end_time, 
         status 
-      from exam_session`
-    );
-
-
-    console.log(rows.map(e => [e.exam_name, e.apply_start_date, typeof e.apply_start_date]));
-
+      FROM exam_session
+      ORDER BY apply_start_date ASC
+    `);
 
     const now = new Date();
 
-    // 앞으로 시작하는(예정된) 시험만 필터링: exam_start_time 기준
-    const limit = Number(req.query.limit) || null;
+    const filtered = rows.filter((exam) => {
+      if (!exam.apply_start_date || !exam.apply_end_date) return false;
 
-    const upcomingExams = rows
-      .filter((exam) => exam.apply_start_date && isAfter(exam.apply_start_date, now))
-      .sort((a, b) => compareAsc(a.apply_start_date, b.apply_start_date))
+      const start = new Date(exam.apply_start_date);
+      const end = new Date(exam.apply_end_date);
+
+      const isOngoing = isWithinInterval(now, { start, end });
+      const isUpcoming = isBefore(now, start);
+
+      return isOngoing || isUpcoming;
+    });
+
+    const upcomingExams = filtered
+      .sort((a, b) =>
+        compareAsc(new Date(a.apply_start_date), new Date(b.apply_start_date))
+      )
       .slice(0, 5);
 
-    const limited = limit ? upcomingExams.slice(0, limit) : upcomingExams;
-
-    res.json({ success: true, data: limited });
-
-
-
+    res.render('main/index', { success: true, data: upcomingExams });
   } catch (err) {
     logger.error("Get exams error", err);
-
-    return res.status(500).json({
-      success: false,
+    res.status(500).render("error", {
       message: "서버 오류가 발생했습니다.",
     });
   }

@@ -1,6 +1,5 @@
 import { formatDate } from "date-fns";
 import { pool } from "../../libs/mysql.js";
-import { logger } from "../../libs/winston.js";
 
 export const examListController = async (req, res) => {
   /** @type {[ExamSession[]]} */
@@ -15,6 +14,17 @@ export const examListController = async (req, res) => {
     ee.exam_start_time = formatDate(new Date(ee.exam_start_time), "yyyy-MM-dd HH:mm");
     ee.exam_end_time = formatDate(new Date(ee.exam_end_time), "yyyy-MM-dd HH:mm");
   }
+
+  console.log(exams);
   
   res.json({ data: exams });
 };
+
+export const applyCheckController = async (req, res) => {
+  const { user } = req.body;
+
+  const [applyExamList] = await pool.query(`select * from examinee_applies where user_id = (select user_id from examinee_user where id = ?)`, [user.id])
+
+  res.json({ applyExamList: applyExamList });
+}
+

@@ -1,15 +1,77 @@
-.top-bar {
-  width: 100%;
-  height: 80px;
-  display: flex;
-  border: 1px solid #000;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px;
+@import url("https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap");
+
+body {
+  margin: 0;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.top-bar .auth-nav {
+/* =======================
+   상단 헤더 영역
+======================= */
+.top-bar {
   display: flex;
-  gap: 20px;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 14px 32px;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* 로고 / 인사말 */
+.top-bar > div:first-child {
+  font-weight: 600;
+  color: #1e3a8a;
+  font-size: 18px;
+  letter-spacing: -0.3px;
+}
+
+/* 네비게이션 */
+.auth-nav {
+  display: flex;
   list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 20px;
+}
+
+.auth-nav li a {
+  text-decoration: none;
+  font-size: 15px;
+  color: #1e293b;
+  font-weight: 500;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.auth-nav li a:hover {
+  color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.auth-nav li a:active {
+  transform: translateY(0);
+}
+
+/* =======================
+   반응형 대응
+======================= */
+@media (max-width: 768px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .auth-nav {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .auth-nav li a {
+    font-size: 14px;
+  }
 }

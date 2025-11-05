@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
+  </head>
+  <body>
+    <section class="content-container">
+      {% include "admin/admin-aside.html" %}
+      <main>
+        <h1>수험생 목록</h1>
+        <table border="" id="examinee-list">
+        
+        
+        </table>
+      </main>
+    </section>
+    <script>
+      // 블랙리스트 버튼 value
+      function banBtnValue(status){
+          let blackListBtn = '블랙리스트 등록';
+          if(status == 'banned') blackListBtn = '블랙리스트 해제'
+          return blackListBtn;
+      }
+      // 블랙리스트 버튼 onclick()
+      async function toggleStatus(userId){
+        if(confirm("정말 블랙리스트를 등록/해제 하시겠습니까?")){
+          try {
+            await fetch("/admin/toggleBanned", {
+              method: "PUT",
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({userId: userId}),
+            }).then((res) => res.json());
+            let banBtn = document.querySelector(`#blacklist-btn${userId}`);
+            if(banBtn.value == '블랙리스트 등록'){
+              banBtn.value = '블랙리스트 해제';
+            }else{
+              banBtn.value = '블랙리스트 등록';
+            }
+            alert("블랙리스트 등록/해제 성공");
+          } catch (error) {
+            alert(`에러발생: ${error.message}`);
+          }
+        }else{
+          
+        }
+
+
+      }
+      // 이름 클릭 시 상세정보 이동
+      function goExamineeInfo(userId) {
+        location.href = `examinee/info?userId=${userId}`;
+      }
+
+      (async () => {
+        // 수험생 목록
+        const resExamineesList = await fetch("/admin/examineesList", {
+          method: "GET",
+        }).then((res) => res.json());
+
+        const { examineesList } = resExamineesList;
+
+        let template = `
+                <tr>
+                  <td>아이디</td>
+                  <td>이름</td>
+                  <td>이메일</td>
+                  <td>응시가능여부</td>
+                  <td>블랙리스트</td>
+                </tr>
+              `;
+        template += examineesList
+          .map(({ user_id, id, username, email, status }) => {
+            return `<tr>
+                <td>${id}</td>
+                <td onclick="goExamineeInfo(${user_id})">${username}</td>
+                <td>${email}</td>
+                <td>${status}</td>
+                <td><input type="button" id="blacklist-btn${user_id}" onclick="toggleStatus(${user_id})" value="${banBtnValue(status)}"></td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        document.querySelector('#examinee-list').innerHTML = template;
+
+      })();
+    </script>
+  </body>
+</html>

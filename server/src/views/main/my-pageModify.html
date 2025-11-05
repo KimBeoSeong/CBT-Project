@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>마이페이지 상세</title>
+    <link rel="stylesheet" href="/public/css/index.css">
+  </head>
+
+  <body>
+    <header class="top-bar" id="top-bar"></header>
+    <script src="/public/js/components/header.js"></script>
+    <h1>마이페이지 상세</h1>
+    <form id="personalInformation" name="personalInformation">
+      아이디 : <input type="text" id="id" name="id" /><br />
+      기존 비밀번호 :
+      <input type="text" id="old_password" name="old_password" />
+      비밀번호 : <input type="text" id="password" name="password" />
+      <button type="submit" id="modifyComplete">수정완료</button>
+    </form>
+
+    <script>
+      document
+        .getElementById("modifyComplete")
+        .addEventListener("click", async (e) => {
+          e.preventDefault();
+
+          const id = document.getElementById("id").value.trim();
+          const password = document.getElementById("password").value.trim();
+          const old_password = document
+            .getElementById("old_password")
+            .value.trim();
+
+          if (!id || !password || !old_password) {
+            alert("빈칸 좀 채우자 쫌!!!");
+            return;
+          }
+
+          const form = document.getElementById("personalInformation");
+          const formData = new FormData(form);
+          const data = Object.fromEntries(formData);
+
+          console.log("폼 데이터 확인:", data);
+
+          const response = await fetch("/auth/update", {
+            method: "PUT",
+            headers: { "Content-type": "application/json" },
+            body: JSON.stringify(data),
+          });
+
+          const result = await response.json();
+          alert(result.message);
+        });
+    </script>
+  </body>
+</html>
