@@ -17,11 +17,8 @@ const router = Router();
 router.get('/examList', examListController);
 
 // 시험상세페이지
-router.get('/detail', (req, res) => {
-  res.render('admin/exam-detail');
-});
-
-router.get('/examinfo/:id', getExamDetail);
+router.get('/detail/:id', getExamDetail);
+// router.get('/examinfo/:id', getExamDetail);
 
 router.post('/examCheck', examCheckController);
 
