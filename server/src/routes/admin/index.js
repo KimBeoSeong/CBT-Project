@@ -4,7 +4,7 @@ import { adminSessionMiddleware } from "../../middlewares/admin-session-middlewa
 import { pool } from "../../libs/mysql.js";
 import { getAllQuestions } from "../../controllers/questions/list.js";
 import { getExamineesController } from "../../controllers/admin/get-examinees-controller.js";
-import { getExamineeInfo } from "../../controllers/admin/get-examinee-info.js";
+import { getExamineeDetail } from "../../controllers/admin/get-examinee-detail.js";
 import { putBannedController } from "../../controllers/admin/put-banned-controller.js";
 
 import { getActiveTest } from "../../controllers/test/get-active-test.js";
@@ -78,13 +78,16 @@ router.get('/examinee', (req, res) => {
   res.render('admin/examinees-list');
 });
 
-router.get('/examinee/info', (req, res) => {
-  res.render('admin/examinee-info');
+// 관리자 수험생 상세 페이지
+router.get('/examinee/detail/:userId', async (req, res) => {
+  const examineeInfo = await getExamineeDetail(req, res);
+  
+
+  res.render('admin/examinee-detail', { examineeInfo, });
 });
 
+// 수험생 목록 json 응답
 router.get('/examineesList', getExamineesController);
-
-router.get('/examineeInfo', getExamineeInfo);
 
 router.put('/toggleBanned', putBannedController);
 

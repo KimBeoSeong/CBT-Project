@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
+    <style>
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+      }
+      th {
+        background-color: #f4f4f4;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="content-container">
+      {% include "admin/admin-aside.html" %}
+      <main>
+        <h1>수험생 상세</h1>
+        <table id="examinees-detail">
+          <thead>
+            <tr>
+              <th>아이디</th>
+              <th>이름</th>
+              <th>이메일</th>
+              <th>응시가능여부</th>
+              <th>등록일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ examineeInfo.id }}</td>
+              <td>{{ examineeInfo.username }}</td>
+              <td>{{ examineeInfo.email }}</td>
+              <td>{{ examineeInfo.status }}</td>
+              <td>{{ examineeInfo.created_at }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </main>
+    </section>
+  </body>
+</html>
