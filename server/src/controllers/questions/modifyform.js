@@ -8,7 +8,7 @@ import { readJsonFile } from "../../utils/index.js";
 
 export const modifyForm = async (req, res) => {
     try {
-        const [rows] = await pool.query(`SELECT * FROM exam_q WHERE qname = ?`, [req.params.qname]);
+        const [rows] = await pool.query(`SELECT * FROM question_bank WHERE qname = ?`, [req.params.qname]);
         const md = rows[0];
         const data = await readJsonFile(md.qname);
         if (md.qType === "array" && data.answer) {
