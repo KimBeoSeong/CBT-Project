@@ -1,9 +1,9 @@
 {
-  "qBank_id": 25,
+  "qBank_id": "25",
   "title": "16",
   "subject": "subject1",
   "qType": "array",
-  "answer": "4321",
+  "answer": "4123",
   "description": "123124124",
   "qScore": "11",
   "qname": "subject125",
@@ -11,5 +11,5 @@
   "option2": "2",
   "option3": "3",
   "option4": "4",
-  "solution" : "이건 정답해설"
+  "solution": "이건 정답해설"
 }

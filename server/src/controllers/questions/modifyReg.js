@@ -111,13 +111,13 @@ export const modifyReg = async (req, res) => {
 
         //문제 유형에 따라 json파일에 들어갈 내용 구분
         if(qType === "multiple"){
-            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution};
+            questionData = { qBank_id:qBank_id, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution};
         }
         else if(qType === "array"){
-            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution };
+            questionData = { qBank_id:qBank_id, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution };
         }
         else{
-            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname ,solution};
+            questionData = { qBank_id:qBank_id, title, subject, qType, answer, description, qScore, qname ,solution};
         }
         await createJson(questionData);
         
