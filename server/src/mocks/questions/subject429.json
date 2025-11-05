@@ -1,0 +1,15 @@
+{
+  "qBank_id": 29,
+  "title": "19",
+  "subject": "subject4",
+  "qType": "multiple",
+  "answer": "1",
+  "description": "123",
+  "qScore": "1",
+  "qname": "subject429",
+  "option1": "123",
+  "option2": "14",
+  "option3": "15",
+  "option4": "16",
+  "solution" : "이건 정답해설"
+}
