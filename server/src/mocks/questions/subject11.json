@@ -1,15 +1,15 @@
 {
-  "qBank_id": 1,
-  "title": "안녕",
+  "qBank_id": "1",
+  "title": "다음 중 OSI 7계층에 포함되지 않는 것은?",
   "subject": "subject1",
   "qType": "multiple",
-  "answer": "4",
+  "answer": "트랜잭션 계층",
   "description": "",
-  "qScore": "2",
+  "qScore": "5",
   "qname": "subject11",
-  "option1": "사과",
-  "option2": "바나나",
-  "option3": "배",
-  "option4": "이빨",
-  "solution": "몰라"
+  "option1": "세션 계층",
+  "option2": "네트워크 계층",
+  "option3": "트랜잭션 계층",
+  "option4": "물리 계층",
+  "solution": "트랜잭션 계층은 OSI 7계층 모델에 포함되지 않습니다."
 }

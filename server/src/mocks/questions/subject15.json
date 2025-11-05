@@ -1,0 +1,15 @@
+{
+  "qBank_id": 5,
+  "title": "다음 단계를 올바른 순서로 배열하세요. (요구분석 → 구현 → 설계 → 테스트)",
+  "subject": "subject1",
+  "qType": "array",
+  "answer": "1324",
+  "description": "",
+  "qScore": "20",
+  "qname": "subject15",
+  "option1": "요구분석",
+  "option2": "설계",
+  "option3": "구현",
+  "option4": "테스트",
+  "solution": "올바른 순서는 요구분석 → 설계 → 구현 → 테스트입니다."
+}

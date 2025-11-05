@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>시험 등록</title>
+    <link rel="stylesheet" href="/public/css/exam-register.css" />
+  </head>
+  <body>
+    <section class="content-container">
+      {% include "admin/admin-aside.html" %}
+      <main>
+        <form id="examRegisterForm">
+          <h1>시험 등록</h1>
+
+          <!-- ========================= -->
+          <!-- ① 시험 기본 설정 -->
+          <!-- ========================= -->
+          <fieldset class="exam-basic-section">
+            <legend>시험 기본 설정</legend>
+
+            <div class="form-row">
+              <label for="examName">시험 이름</label>
+              <input
+                id="examName"
+                type="text"
+                name="examName"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="subjectType">시험 종류</label>
+              <select id="subjectType" name="subjectType" required>
+                <option value="">- 시험을 선택하세요 -</option>
+                <option value="정보처리기능사">정보처리기능사</option>
+                <option value="컴퓨터활용능력">컴퓨터활용능력</option>
+                <option value="정보보안기사">정보보안기사</option>
+                <option value="웹디자인개발기능사">웹디자인개발기능사</option>
+                <option value="컴퓨터활용능력1급">컴퓨터활용능력1급</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="examTakenDate">응시일</label>
+              <input
+                id="examTakenDate"
+                type="datetime-local"
+                name="examTakenDate"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label>접수 기간</label>
+              <div class="flex gap-4">
+                <input
+                  id="applyStartDate"
+                  type="date"
+                  name="applyStartDate"
+                  required
+                />
+                <span>~</span>
+                <input
+                  id="examEndDate"
+                  type="date"
+                  name="applyEndDate"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="examTime">시험 시간</label>
+              <input
+                id="examTime"
+                type="number"
+                name="examTime"
+                value="60"
+                readonly
+              />
+              분
+            </div>
+          </fieldset>
+
+          <!-- ========================= -->
+          <!-- ② 문제 구성 -->
+          <!-- ========================= -->
+          <fieldset class="exam-question-section">
+            <legend>문제 구성</legend>
+
+            <table class="question-table">
+              <thead>
+                <tr>
+                  <th>번호</th>
+                  <th>문제 ID</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for i in range(1, 21) %}
+                <tr>
+                  <td>{{ i }}</td>
+                  <td>
+                    <input
+                      type="number"
+                      name="question{{ i }}"
+                      placeholder="문제 고유번호 입력"
+                      required
+                    />
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </fieldset>
+
+          <!-- ========================= -->
+          <!-- ③ 제출 -->
+          <!-- ========================= -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-success">등록하기</button>
+            <button type="reset" class="btn btn-disabled">초기화</button>
+          </div>
+        </form>
+      </main>
+    </section>
+    <script src="/public/js/patches/register-exam-config.js"></script>
+  </body>
+</html>

@@ -1,0 +1,157 @@
+/* ===== 기본 리셋 ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+}
+
+body {
+  background: #f7f8fa;
+  color: #222;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+h3, legend {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* ===== 레이아웃 ===== */
+.content-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+  padding: 40px;
+  background: #fff;
+}
+
+/* ===== 폼 구조 ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+fieldset {
+  border: 1px solid #d4d7db;
+  border-radius: 8px;
+  padding: 24px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+legend {
+  padding: 0 6px;
+  color: #111;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+label {
+  width: 120px;
+  font-weight: 500;
+}
+
+input,
+select {
+  flex: 1;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+}
+
+.gap-4 {
+  gap: 20px;
+}
+
+/* ===== 문제 구성 테이블 ===== */
+.question-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.question-table th {
+  background: #e9edf3;
+  font-weight: 600;
+  padding: 10px;
+  border-bottom: 1px solid #d4d7db;
+}
+
+.question-table td {
+  text-align: center;
+  padding: 8px;
+  border-bottom: 1px solid #e3e3e3;
+}
+
+.question-table tr:nth-child(even) {
+  background: #fafbfc;
+}
+
+.question-table input {
+  width: 80%;
+  text-align: center;
+}
+
+/* ===== 버튼 그룹 ===== */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s ease;
+}
+
+.btn-success {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-success:hover {
+  background: #1e40af;
+}
+
+.btn-disabled {
+  background: #e5e7eb;
+  color: #666;
+}
+
+.btn-disabled:hover {
+  background: #d1d5db;
+}

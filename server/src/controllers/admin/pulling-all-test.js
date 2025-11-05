@@ -4,12 +4,10 @@ import { pool } from '../../libs/mysql.js'
  * @param {import('express').Request}
  * @param {import('express').Response}
  */
-export const getActiveTest = async (req, res) => {
+export const pullingAllTest = async (req, res) => {
   try {
     const [actives] = await pool.query(/* sql */`
       select * from exam_session 
-      where status = 'published' and
-      (exam_end_time > now())
     `);
 
     res.status(200).json({ data: actives });

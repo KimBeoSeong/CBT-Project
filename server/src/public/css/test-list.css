@@ -15,7 +15,7 @@ main h1 {
 /* 헤더 (컬럼 타이틀) */
 header {
   display: grid;
-  grid-template-columns: 1fr 1fr 2fr 1fr 2fr 2fr 1fr;
+  grid-template-columns: 1fr 2fr 3fr 2fr 2fr 2fr 1fr;
   background-color: #f1f5f9;
   border-bottom: 2px solid #cbd5e1;
   border-radius: 8px 8px 0 0;
@@ -43,7 +43,7 @@ header .test-header {
 /* 각 시험 항목 */
 .test-element {
   display: grid;
-  grid-template-columns: 1fr 1fr 2fr 1fr 2fr 2fr 1fr;
+  grid-template-columns: 1fr 2fr 3fr 2fr 2fr 2fr 1fr;
   align-items: center;
   padding: 1rem;
   border-bottom: 1px solid #e2e8f0;

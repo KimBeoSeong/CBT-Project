@@ -1,0 +1,11 @@
+{
+  "qBank_id": 3,
+  "title": "CPU의 연산 속도를 결정하는 기본 단위는 무엇인가?",
+  "subject": "subject1",
+  "qType": "subjective",
+  "answer": "클럭",
+  "description": "",
+  "qScore": "10",
+  "qname": "subject13",
+  "solution": "CPU의 동작 속도는 클럭 주파수(Hz)에 의해 결정됩니다."
+}

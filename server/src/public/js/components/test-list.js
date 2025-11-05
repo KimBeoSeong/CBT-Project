@@ -1,4 +1,8 @@
+
+
 import { html } from "../utils/index.js";
+import { entraceButton } from "./entrace-button.js";
+import { formatDate } from "../utils/index.js";
 
 const listTitle = [
   "시험ID",
@@ -33,10 +37,12 @@ export const testList = (data) => {
               <div>${list.subject_type}</div>
               <div>${list.exam_name}</div>
               <div>${list.exam_code}</div>
-              <div>${list.exam_start_time}</div>
-              <div>${list.exam_end_time}</div>
+              <div>${formatDate(list.exam_start_time, "yyyy-MM-dd hh:mm")}</div>
+              <div>${formatDate(list.exam_end_time, "yyyy-MM-dd hh:mm")}</div>
               <a href='/admin/monitor/${list.exam_id}'>
-                <button>감독하기</button>
+                ${entraceButton(
+                  list.exam_start_time, list.exam_end_time
+                )}
               </a>
             </li>
           `

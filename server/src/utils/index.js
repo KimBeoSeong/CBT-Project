@@ -17,6 +17,21 @@ export const transUse = (middleware) => (socket, next) =>
 export const formatTime = (time) => String(time).padStart(2, "0");
 
 /**
+ * date-fns를 이용한 날짜 포맷팅
+ * @param {string} dateStr - ISO 형태의 문자열
+ * @param {string} format - 원하는 시간 포맷 문자열
+ * @returns {string} "YYYY-MM-DD HH:mm" 형태의 문자열
+ */
+export const formatDate = (dateStr, format) => {
+  if (!dateStr) return '-';
+  const date = new Date(dateStr);
+
+  // 전역 window.dateFns를 통해 접근 가능
+  return window.dateFns.format(date, format);
+};
+
+
+/**
  * 에러 메시지 출력 후 리다이렉트하는 헬퍼 함수
  * @param {string} message - 사용자에게 보여줄 메시지
  * @param {string} [redirectPath] - 이동할 경로 (생략 시 history.back)
@@ -32,17 +47,6 @@ export const catchError = (message, redirectPath) => {
       ${safePath ? `location.href = ${safePath};` : "history.back();"}
     </script>
   `;
-};
-
-/**
- * 수험번호 발급 함수
- * @returns {string}
- */
-export const createExamCode = () => {
-  const year = new Date().getFullYear();
-  const suffix = crypto.randomBytes(6)
-    .toString("hex").slice(2).toUpperCase();
-  return `${year}-${suffix}`;
 };
 
 //  JSON 파일 읽기 함수
