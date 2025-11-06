@@ -90,8 +90,31 @@
                         <td><input type="checkbox" class="itemCheck" name="ids" value="{{item.qBank_id}}"></td>
                         
                         <td><a href="/questions/detail/{{item.qname}}/{{pd.nowpage}}">{{item.title}}</a></td>
-                        <td>{{item.subject}}</td>
-                        <td>{{item.qType}}</td>
+                        
+                        <td>
+                        {% if item.subject == "subject1" %}
+                            정보처리기사
+                        {% elif item.subject == "subject2" %}
+                            컴퓨터활용능력
+                        {% elif item.subject == "subject3" %}
+                            정보보안기사
+                        {% elif item.subject == "subject4" %}
+                            웹디자인개발기능사
+                        {% elif item.subject == "subject5" %}
+                            워드프로세서
+                        {% else %}
+                            미정
+                        {% endif %}
+                        </td>
+                        <td>
+                            {% if item.qType == "multiple" %}
+                            객관식
+                            {% elif item.qType == "subjective" %}
+                            주관식
+                            {% else %}
+                            배열형
+                            {% endif %}
+                        </td>
                         <td>{{item.answer}}</td>
                         
                     </tr>
