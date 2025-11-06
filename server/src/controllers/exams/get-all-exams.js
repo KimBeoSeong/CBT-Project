@@ -1,6 +1,6 @@
 import { pool } from "../../libs/mysql.js";
 import { logger } from "../../libs/winston.js";
-import { getMyExamApplies } from "./get-my-exam-applies.js";
+import { getExamineeExams } from "../admin/get-examinee-exams.js";
 
 export const getAllExams = async (req, res) => {
   try {
@@ -18,7 +18,7 @@ export const getAllExams = async (req, res) => {
     `);
 
     // 내 시험신청 목록
-    const myApplies = await getMyExamApplies(req);
+    const myApplies = await getExamineeExams(req);
     
     // 신청 상태
     const now = new Date();
@@ -29,11 +29,11 @@ export const getAllExams = async (req, res) => {
       let status = '';
       if(now >= start && now <= end){
         status = '신청하기';
-        for (const ma of myApplies) {
-          if(ma.exam_id == exam.exam_id){
-            status = '신청완료';
-          }
-        }
+        // for (const ma of myApplies) {
+        //   if(ma.exam_id == exam.exam_id){
+        //     status = '신청완료';
+        //   }
+        // }
       }else if(now < start){
         status = '접수 전';
       }else{

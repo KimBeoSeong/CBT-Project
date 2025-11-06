@@ -3,7 +3,7 @@ import { Router } from "express";
 import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
 import { pool } from "../../libs/mysql.js";
 import { getAllQuestions } from "../../controllers/questions/list.js";
-import { getExamineesController } from "../../controllers/admin/get-examinees-controller.js";
+import { getExamineesList } from "../../controllers/admin/get-examinees-list.js";
 import { getExamineeDetail } from "../../controllers/admin/get-examinee-detail.js";
 import { putBannedController } from "../../controllers/admin/put-banned-controller.js";
 
@@ -11,6 +11,7 @@ import { getActiveTest } from "../../controllers/test/get-active-test.js";
 import { loadExamineeSession } from "../../controllers/admin/load-examinee-session.js";
 import { getExamineeSession } from "../../services/admin/get-examinee-session.js";
 import { patchStatus } from "../../controllers/admin/patch-status.js";
+import { getExamineeExams } from "../../controllers/admin/get-examinee-exams.js";
 
 /**
  * 해당 라우터는 `/admin/*`로 접속
@@ -74,20 +75,21 @@ router.get('/config', (req, res) => {
   //res.send('fewfewfewfew')
 });
 
-router.get('/examinee', (req, res) => {
-  res.render('admin/examinees-list');
+router.get('/examinee', async (req, res) => {
+  const examinees = await getExamineesList(req, res);
+  console.log(examinees);
+  
+  res.render('admin/examinees-list', { examinees });
 });
 
 // 관리자 수험생 상세 페이지
 router.get('/examinee/detail/:userId', async (req, res) => {
   const examineeInfo = await getExamineeDetail(req, res);
+  const examineeExams = await getExamineeExams(req, res);
   
 
-  res.render('admin/examinee-detail', { examineeInfo, });
+  res.render('admin/examinee-detail', { examineeInfo, examineeExams});
 });
-
-// 수험생 목록 json 응답
-router.get('/examineesList', getExamineesController);
 
 router.put('/toggleBanned', putBannedController);
 
