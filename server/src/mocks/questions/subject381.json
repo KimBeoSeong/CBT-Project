@@ -1,0 +1,15 @@
+{
+  "qBank_id": 81,
+  "title": "다음은 보안 정책 수립 절차이다. 올바른 순서로 배열하시오.",
+  "subject": "subject3",
+  "qType": "array",
+  "answer": "4132",
+  "description": "다음은 보안 정책 수립 절차이다. 올바른 순서로 배열하시오.",
+  "qScore": "5",
+  "qname": "subject381",
+  "option1": "위험 분석",
+  "option2": "보안 정책 문서화",
+  "option3": "보안 목표 설정",
+  "option4": "자산 식별",
+  "solution": "-"
+}

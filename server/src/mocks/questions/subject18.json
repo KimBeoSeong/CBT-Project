@@ -1,11 +1,15 @@
 {
   "qBank_id": 8,
-  "title": "이건주관식예시",
+  "title": "다음 내용이 설명하는 UI설계 도구는?",
   "subject": "subject1",
-  "qType": "subjective",
-  "answer": "사과",
-  "description": "난주관식이고넌답을단답형으로적어야해",
-  "qScore": "10",
+  "qType": "multiple",
+  "answer": "2",
+  "description": "- 디자인, 사용방법설명,평가 등을 위해 실제 화면과 유사하게 만든 정적인 형태의 모형\r\n- 시각적으로만 구성 요소를 배치하는 것으로 일반적으로 실제로 구현되지는 않",
+  "qScore": "5",
   "qname": "subject18",
-  "solution" : "이건 정답해설"
+  "option1": "스토리보드(Storyboard)",
+  "option2": "목업(Mockup)",
+  "option3": "프로토타입(Prototype)",
+  "option4": "유스케이스(Usecase)",
+  "solution": "-"
 }

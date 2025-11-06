@@ -1,0 +1,15 @@
+{
+  "qBank_id": 66,
+  "title": "다음 중 SQL Injection 공격을 방지하기 위한 가장 올바른 방법은?",
+  "subject": "subject3",
+  "qType": "multiple",
+  "answer": "3",
+  "description": "다음 중 SQL Injection 공격을 방지하기 위한 가장 올바른 방법은?",
+  "qScore": "5",
+  "qname": "subject366",
+  "option1": "입력 값을 문자열로 강제 변환",
+  "option2": "사용자 입력 값을 암호화",
+  "option3": "Prepared Statement / 입력 값 검증",
+  "option4": "웹 서버 재부팅",
+  "solution": "-"
+}

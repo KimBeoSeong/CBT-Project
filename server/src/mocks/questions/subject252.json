@@ -1,0 +1,15 @@
+{
+  "qBank_id": 52,
+  "title": "엑셀에서 **셀 서식 변경(숫자를 회계 형식으로 변경)**하는 과정을 배열하시오.",
+  "subject": "subject2",
+  "qType": "array",
+  "answer": "4231",
+  "description": "엑셀에서 **셀 서식 변경(숫자를 회계 형식으로 변경)**하는 과정을 배열하시오.",
+  "qScore": "5",
+  "qname": "subject252",
+  "option1": "회계 형식 선택",
+  "option2": "'셀 서식'을 클릭",
+  "option3": "숫자 탭 선택",
+  "option4": "서식을 변경할 셀 선택",
+  "solution": "-"
+}

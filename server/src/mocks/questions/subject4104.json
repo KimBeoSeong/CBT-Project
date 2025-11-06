@@ -1,0 +1,11 @@
+{
+  "qBank_id": 104,
+  "title": "웹 색상 표현 방식에서 #FF0000 과 같이 16진수로 RGB를 표현하는 방식을 무엇이라고 하는가?",
+  "subject": "subject4",
+  "qType": "subjective",
+  "answer": "HEX",
+  "description": "웹 색상 표현 방식에서 #FF0000 과 같이 16진수로 RGB를 표현하는 방식을 무엇이라고 하는가?",
+  "qScore": "5",
+  "qname": "subject4104",
+  "solution": "-"
+}

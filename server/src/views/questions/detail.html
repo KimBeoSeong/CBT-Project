@@ -15,11 +15,34 @@
             <table border="">
                 <tr>
                     <td>과목</td> 
-                    <td>{{md.subject}}</td>
+                    <td>
+                    {% if md.subject == "subject1" %}
+                        정보처리기사
+                    {% elif md.subject == "subject2" %}
+                        컴퓨터활용능력
+                    {% elif md.subject == "subject3" %}
+                        정보보안기사
+                    {% elif md.subject == "subject4" %}
+                        웹디자인개발기능사
+                    {% elif md.subject == "subject5" %}
+                        워드프로세서
+                    {% else %}
+                        미정
+                    {% endif %}
+                    </td>
                 </tr>
                 <tr>
                     <td>문제 유형</td> 
-                    <td>{{md.qType}}</td>
+                    
+                    <td>
+                            {% if md.qType == "multiple" %}
+                            객관식
+                            {% elif md.qType == "subjective" %}
+                            주관식
+                            {% else %}
+                            배열형
+                            {% endif %}
+                        </td>
                 </tr>
                 <tr>
                     <td>설명</td>    

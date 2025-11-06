@@ -1,0 +1,15 @@
+{
+  "qBank_id": 114,
+  "title": "웹디자인 레이아웃 제작 과정의 순서를 배열하시오.",
+  "subject": "subject4",
+  "qType": "array",
+  "answer": "4231",
+  "description": "웹디자인 레이아웃 제작 과정의 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject4114",
+  "option1": "시안 제작",
+  "option2": "레이아웃 구성",
+  "option3": "프로토타입 제작",
+  "option4": "요구 분석",
+  "solution": "-"
+}

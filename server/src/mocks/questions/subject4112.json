@@ -1,0 +1,15 @@
+{
+  "qBank_id": 112,
+  "title": "웹 접근성 준수 절차를 올바르게 배열하시오.",
+  "subject": "subject4",
+  "qType": "array",
+  "answer": "2413",
+  "description": "웹 접근성 준수 절차를 올바르게 배열하시오.",
+  "qScore": "5",
+  "qname": "subject4112",
+  "option1": "개선 작업",
+  "option2": "콘텐츠 분석",
+  "option3": "테스트 및 검증",
+  "option4": "문제점 도출",
+  "solution": "-"
+}

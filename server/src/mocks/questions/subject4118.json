@@ -1,0 +1,15 @@
+{
+  "qBank_id": 118,
+  "title": "이미지 슬라이더 제작 순서를 배열하시오.",
+  "subject": "subject4",
+  "qType": "array",
+  "answer": "2314",
+  "description": "이미지 슬라이더 제작 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject4118",
+  "option1": "JavaScript 기능 구현",
+  "option2": "슬라이더 HTML 구조 작성",
+  "option3": "CSS로 디자인",
+  "option4": "테스트 및 조정",
+  "solution": "-"
+}

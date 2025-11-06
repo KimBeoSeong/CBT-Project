@@ -1,0 +1,15 @@
+{
+  "qBank_id": 94,
+  "title": "다음 중 해상도가 커질수록 파일 용량이 증가하는 이미지 형식은?",
+  "subject": "subject4",
+  "qType": "multiple",
+  "answer": "1",
+  "description": "다음 중 해상도가 커질수록 파일 용량이 증가하는 이미지 형식은?",
+  "qScore": "5",
+  "qname": "subject494",
+  "option1": "JPG",
+  "option2": "PNG",
+  "option3": "GIF",
+  "option4": "벡터 이미지",
+  "solution": "-"
+}

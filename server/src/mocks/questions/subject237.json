@@ -1,0 +1,15 @@
+{
+  "qBank_id": 37,
+  "title": "엑셀에서 =LEFT(\"COMPUTER\", 3) 의 결과는?",
+  "subject": "subject2",
+  "qType": "multiple",
+  "answer": "1",
+  "description": "엑셀에서 =LEFT(\"COMPUTER\", 3) 의 결과는?",
+  "qScore": "5",
+  "qname": "subject237",
+  "option1": "COM",
+  "option2": "TER",
+  "option3": "COMP",
+  "option4": "OM",
+  "solution": "-"
+}

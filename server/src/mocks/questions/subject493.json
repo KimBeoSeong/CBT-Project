@@ -1,0 +1,15 @@
+{
+  "qBank_id": 93,
+  "title": "다음 중 웹 접근성을 향상시키는 요소는?",
+  "subject": "subject4",
+  "qType": "multiple",
+  "answer": "2",
+  "description": "다음 중 웹 접근성을 향상시키는 요소는?",
+  "qScore": "5",
+  "qname": "subject493",
+  "option1": "텍스트를 이미지로만 제공",
+  "option2": "영상에 자막 제공",
+  "option3": "키보드 사용 금지",
+  "option4": "마우스로만 조작 가능",
+  "solution": "-"
+}

@@ -1,0 +1,15 @@
+{
+  "qBank_id": 144,
+  "title": "문서의 글꼴 관련 편집 순서를 배열하시오.",
+  "subject": "subject5",
+  "qType": "array",
+  "answer": "1243",
+  "description": "문서의 글꼴 관련 편집 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject5144",
+  "option1": "글자 선택",
+  "option2": "글꼴 변경",
+  "option3": "글자 크기 조정",
+  "option4": "굵게/기울임/밑줄 적용",
+  "solution": "-"
+}

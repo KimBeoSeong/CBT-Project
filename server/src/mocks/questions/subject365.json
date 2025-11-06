@@ -1,0 +1,15 @@
+{
+  "qBank_id": 65,
+  "title": "다음 중 악성코드 중 사용자 개입 없이 스스로 전파되는 것은?",
+  "subject": "subject3",
+  "qType": "multiple",
+  "answer": "3",
+  "description": "다음 중 악성코드 중 사용자 개입 없이 스스로 전파되는 것은?",
+  "qScore": "5",
+  "qname": "subject365",
+  "option1": "트로이 목마",
+  "option2": "바이러스",
+  "option3": "웜",
+  "option4": "애드웨어",
+  "solution": "-"
+}

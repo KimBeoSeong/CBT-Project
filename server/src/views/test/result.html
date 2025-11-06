@@ -12,16 +12,31 @@
   <p>합격여부 :{{passedMessage}}</p>
   <table border="1" cellpadding="6">
       <tr>
-        <td>맞춘 갯수</td>
-        <td>{{correctAnswers}}</td>
+        <td colspan="2">맞춘 갯수</td>
+        <td colspan="3">{{correctAnswers}}</td>
         
       </tr>
-      {% for i in range(20) %}
-      <tr>
-        <td>{{i+1}}번</td>
-        <td>{{OX[i]}}</td>
-      </tr>
-      {% endfor %}
+      {% for start in range(0, 20, 5) %}
+
+  {# ---- 숫자를 출력하는 줄 ---- #}
+  <tr>
+    {% for i in range(start, start + 5) %}
+      {% if i < 20 %}
+        <td>{{ i + 1 }}</td>
+      {% endif %}
+    {% endfor %}
+  </tr>
+
+  {# ---- OX를 출력하는 줄 ---- #}
+  <tr>
+    {% for i in range(start, start + 5) %}
+      {% if i < 20 %}
+        <td>{{ OX[i] }}</td>
+      {% endif %}
+    {% endfor %}
+  </tr>
+
+{% endfor %}
     
       
     

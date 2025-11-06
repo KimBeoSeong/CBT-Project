@@ -57,11 +57,12 @@
                         <td>
                             <select name="subject">
                                 <option value="">시험 종류</option>
-                                <option value="subject1"{% if( subject == "subject1")%} selected {% endif %}>subject1</option>
-                                <option value="subject2"{% if( subject == "subject2")%} selected {% endif %}>subject2</option>
-                                <option value="subject3"{% if( subject == "subject3")%} selected {% endif %}>subject3</option>
-                                <option value="subject4"{% if( subject == "subject4")%} selected {% endif %}>subject4</option>
-                                <option value="subject5"{% if( subject == "subject5")%} selected {% endif %}>subject5</option>
+                                <option value="subject1"{% if( subject == "subject1")%} selected {% endif %}>정보처리기사</option>
+                                <option value="subject2"{% if( subject == "subject2")%} selected {% endif %}>컴퓨터활용능력</option>
+                                <option value="subject3"{% if( subject == "subject3")%} selected {% endif %}>정보보안기사</option>
+                                <option value="subject4"{% if( subject == "subject4")%} selected {% endif %}>웹디자인개발기능사</option>
+                                <option value="subject5"{% if( subject == "subject5")%} selected {% endif %}>워드프로세서</option>
+                                
                             </select>
                         </td>
                         <td>
@@ -91,8 +92,30 @@
                         <td><input type="checkbox" class="itemCheck" name="ids" value="{{item.id}}"></td>
                         
                         <td><a href="/questions/detail/{{item.qname}}/{{pd.nowpage}}">{{item.title}}</a></td>
-                        <td>{{item.subject}}</td>
-                        <td>{{item.qType}}</td>
+                        <td>
+                        {% if item.subject == "subject1" %}
+                            정보처리기사
+                        {% elif item.subject == "subject2" %}
+                            컴퓨터활용능력
+                        {% elif item.subject == "subject3" %}
+                            정보보안기사
+                        {% elif item.subject == "subject4" %}
+                            웹디자인개발기능사
+                        {% elif item.subject == "subject5" %}
+                            워드프로세서
+                        {% else %}
+                            미정
+                        {% endif %}
+                        </td>
+                        <td>
+                            {% if item.qType == "multiple" %}
+                            객관식
+                            {% elif item.qType == "subjective" %}
+                            주관식
+                            {% else %}
+                            배열형
+                            {% endif %}
+                        </td>
                         <td>{{item.answer}}</td>
                         
                     </tr>

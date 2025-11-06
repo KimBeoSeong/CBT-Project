@@ -1,0 +1,11 @@
+{
+  "qBank_id": 75,
+  "title": "사용자가 일정 횟수 이상 로그인 실패 시 계정이 잠기는 것은 어떤 공격을 방지하기 위한 방법인가?",
+  "subject": "subject3",
+  "qType": "subjective",
+  "answer": "무차별대입공격",
+  "description": "사용자가 일정 횟수 이상 로그인 실패 시 계정이 잠기는 것은 어떤 공격을 방지하기 위한 방법인가?",
+  "qScore": "5",
+  "qname": "subject375",
+  "solution": "-"
+}

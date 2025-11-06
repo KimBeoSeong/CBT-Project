@@ -1,0 +1,15 @@
+{
+  "qBank_id": 64,
+  "title": "네트워크 침입 탐지 시스템(IDS)의 역할로 적절한 것은?",
+  "subject": "subject3",
+  "qType": "multiple",
+  "answer": "2",
+  "description": "네트워크 침입 탐지 시스템(IDS)의 역할로 적절한 것은?",
+  "qScore": "5",
+  "qname": "subject364",
+  "option1": "암호화 키 관리",
+  "option2": "침입 시도를 탐지하고 로그를 남김",
+  "option3": "시스템 백업 수행",
+  "option4": "개인정보 접근 통제",
+  "solution": "-"
+}

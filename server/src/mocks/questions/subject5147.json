@@ -1,0 +1,15 @@
+{
+  "qBank_id": 147,
+  "title": "표를 작성하고 서식을 적용하는 순서.",
+  "subject": "subject5",
+  "qType": "array",
+  "answer": "2314",
+  "description": "표를 작성하고 서식을 적용하는 순서.",
+  "qScore": "5",
+  "qname": "subject5147",
+  "option1": "표 삽입",
+  "option2": "행/열 설정",
+  "option3": "데이터 입력",
+  "option4": "테두리/채우기 등 서식 적용",
+  "solution": "-"
+}

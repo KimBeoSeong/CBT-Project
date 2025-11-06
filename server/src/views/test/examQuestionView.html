@@ -240,6 +240,7 @@
         </table>
       </div>
     </div>
+<<<<<<< HEAD
     <script type="module" src="/public/js/patches/load-session.js"></script>
     <script type="module" src="/public/js/patches/trigger-timer.js"></script>
     <script type="module" src="/public/js/scripts/store-answer.js"></script>
@@ -251,3 +252,135 @@
     ></script>
   </body>
 </html>
+=======
+    <div class="answerBar">
+      <table name="listTable">
+        <tr>
+          {% if (qNumber-1) != 0 %}
+          <td>
+            <a href="/test/examQuestionsLoad/{{ examId }}/{{ qNumber-1 }}">이전</a>
+          </td>
+          {% else%}
+          <td></td>
+          {% endif %} {% if (qNumber-1) != 19 %}
+          <td>
+            <a href="/test/examQuestionsLoad/{{ examId }}/{{ qNumber+1 }}">다음</a>
+          </td>
+          {% else %}
+          <td></td>
+          {% endif %}
+          <td><input type="button" id="result-button" value="제출" /></td>
+          <td><input type="button" id="reset-button" value="초기화" /></td>
+        </tr>
+        {% for i in range(1, 21) %} {% if loop.first or (i - 1) % 2 == 0 %}
+        <tr>
+          {% endif %}
+          <td style="padding: 10px; text-align: center">
+            <a href="/test/examQuestionsLoad/{{ examId }}/{{ i }}">{{ i }}</a>
+          </td>
+          <td id="qq_{{i}}"></td>
+          {% if i % 2 == 0 or loop.last %}
+        </tr>
+        {% endif %} {% endfor %}
+      </table>
+    </div>
+  </div>
+  <script type="module" src="/public/js/patches/load-session.js"></script>
+  <script type="module" src="/public/js/patches/trigger-timer.js"></script>
+</body>
+<script>
+  console.log('어플 아이디: ', '{{ application_id }}');
+
+  window.addEventListener("DOMContentLoaded", () => {
+    if (!localStorage.getItem("answers")) {
+      const store = new Array(20).fill(null);
+      localStorage.setItem("answers", JSON.stringify(store));
+    }
+
+    const totalQuestions = 20;
+
+    let stored = JSON.parse(localStorage.getItem("answers") || "[]");
+    console.log("저장된 상태:", stored);
+
+    for (let i = 0; i < totalQuestions; i++) {
+      const el = document.querySelector(`#qq_${i + 1}`);
+      if (el) {
+        const item = stored[i];
+
+        // item이 객체라면 값만 추출
+        if (item && typeof item === "object") {
+          const value = Object.values(item)[0] ?? "";
+          el.innerHTML = value;
+        } else {
+          el.innerHTML = item ?? "";
+        }
+      }
+    }
+  });
+
+  // 제출 이벤트
+  document.querySelector("#submit-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const formData = Object.fromEntries(new FormData(e.target));
+    const qNumber = formData.qNumber - 1;
+
+    const qBank_id = formData.qBank_id;
+    const answer = formData.examAnswer;
+
+    // localStorage에서 기존 답 가져오기
+    const allAnswers = JSON.parse(localStorage.getItem("answers") || "[]");
+
+            // 해당 문제 번호의 답 덮어쓰기
+            allAnswers[qNumber] = { [qBank_id]: [answer] };
+
+    // 다시 저장
+    localStorage.setItem("answers", JSON.stringify(allAnswers));
+
+    // 화면 갱신
+    const el = document.querySelector(`#qq_${qNumber + 1}`);
+    if (el) el.innerHTML = answer;
+
+    console.log("현재 저장 상태:", localStorage.getItem("answers"));
+  });
+
+  // 초기화 버튼
+  document.querySelector("#reset-button").addEventListener("click", (e) => {
+    e.preventDefault();
+    localStorage.removeItem("answers"); // 완전 삭제
+    console.log("초기화됨:", localStorage.getItem("answers"));
+    location.reload(); // 새로고침으로 테이블 초기상태 갱신
+  });
+  
+  // 제출 버튼
+  document.querySelector("#result-button").addEventListener("click", (e) => {
+    e.preventDefault();
+    
+    const answers = localStorage.getItem("answers");
+    const application_id = document.querySelector('input[name="application_id"]').value;
+    /// form을 동적으로 만들어서 POST 전송
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = "/test/result"; // result.html로 이동
+
+    const idInput = document.createElement("input");
+    idInput.type = "hidden";
+    idInput.name = "application_id";
+    idInput.value = application_id;
+
+    const answersInput = document.createElement("input");
+    answersInput.type = "hidden";
+    answersInput.name = "answers";
+    answersInput.value = answers;
+
+    form.appendChild(idInput);
+    form.appendChild(answersInput);
+    document.body.appendChild(form);
+
+    form.submit();
+    localStorage.removeItem("answers");
+    });
+</script>
+
+</html>
+>>>>>>> e1753233d8a5352db6d6260cc7e133c78a592b6d

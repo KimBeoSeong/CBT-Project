@@ -1,0 +1,15 @@
+{
+  "qBank_id": 82,
+  "title": "다음은 침해 사고 대응 절차이다. 올바르게 배열하시오.",
+  "subject": "subject3",
+  "qType": "array",
+  "answer": "3412",
+  "description": "다음은 침해 사고 대응 절차이다. 올바르게 배열하시오.",
+  "qScore": "5",
+  "qname": "subject382",
+  "option1": "복구",
+  "option2": "사후 분석",
+  "option3": "사고 확인 및 분류",
+  "option4": "봉쇄",
+  "solution": "-"
+}

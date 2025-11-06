@@ -1,0 +1,15 @@
+{
+  "qBank_id": 146,
+  "title": "머리글/바닥글 편집 과정 순서.",
+  "subject": "subject5",
+  "qType": "array",
+  "answer": "1234",
+  "description": "머리글/바닥글 편집 과정 순서.",
+  "qScore": "5",
+  "qname": "subject5146",
+  "option1": "문서 열기",
+  "option2": "머리글/바닥글 메뉴 선택",
+  "option3": "내용 입력",
+  "option4": "적용 후 닫기",
+  "solution": "-"
+}

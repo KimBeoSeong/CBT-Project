@@ -1,0 +1,15 @@
+{
+  "qBank_id": 123,
+  "title": "아래 설명에 해당하는 정렬 방식은?",
+  "subject": "subject5",
+  "qType": "multiple",
+  "answer": "3",
+  "description": "\"텍스트를 양쪽 끝에 맞춰 균등하게 배치한다.\"",
+  "qScore": "5",
+  "qname": "subject5123",
+  "option1": "왼쪽 정렬",
+  "option2": "가운데 정렬",
+  "option3": "양쪽 맞춤",
+  "option4": "오른쪽 정렬",
+  "solution": "-"
+}

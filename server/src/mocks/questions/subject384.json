@@ -1,0 +1,15 @@
+{
+  "qBank_id": 84,
+  "title": "다음은 리스크 관리 프로세스이다. 순서를 나열하시오.",
+  "subject": "subject3",
+  "qType": "array",
+  "answer": "3124",
+  "description": "다음은 리스크 관리 프로세스이다. 순서를 나열하시오.",
+  "qScore": "5",
+  "qname": "subject384",
+  "option1": "리스크 통제 전략 수립",
+  "option2": "리스크 평가",
+  "option3": "리스크 식별",
+  "option4": "리스크 모니터링",
+  "solution": "-"
+}

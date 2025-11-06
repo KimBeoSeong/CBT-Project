@@ -1,11 +1,15 @@
 {
-  "qBank_id": "10",
-  "title": "빈문제2",
+  "qBank_id": 10,
+  "title": "GoF(Gangs of Four) 디자인 패턴에서 생성(Creational) 패턴에 해당하는 것은?",
   "subject": "subject1",
-  "qType": "subjective",
-  "answer": "2",
-  "description": "2",
-  "qScore": "4",
+  "qType": "multiple",
+  "answer": "3",
+  "description": "GoF(Gangs of Four) 디자인 패턴에서 생성(Creational) 패턴에 해당하는 것은?",
+  "qScore": "5",
   "qname": "subject110",
-  "solution": "이건 정답해설"
+  "option1": "컴퍼지트(Composite)",
+  "option2": "어댑터(Adapter)",
+  "option3": "추상 팩토리(Abstract Factory)",
+  "option4": "옵서버(Observer)",
+  "solution": "-"
 }
