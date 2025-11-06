@@ -12,21 +12,19 @@ export const handleTimer = (socket, examStart, examEnd) => {
   const startTime = examStart.getTime();
   const endTime = examEnd.getTime();
 
-  const interval = setInterval(() => {
+  const sendTime = () => {
     const now = Date.now();
 
-    // 아직 시험이 시작되지 않았을 때
     if (now < startTime) {
       const waitSeconds = Math.floor((startTime - now) / 1000);
-      return socket.emit("exam-timer", {
+      socket.emit("exam-timer", {
         status: "waiting",
         formatted: `시험 시작까지 ${waitSeconds}초`,
       });
+      return;
     }
 
     const remaining = Math.max(0, Math.floor((endTime - now) / 1000));
-
-    // 종료 시간 계산
     const hours = Math.floor(remaining / 3600);
     const minutes = Math.floor((remaining % 3600) / 60);
     const seconds = Math.floor(remaining % 60);
@@ -36,7 +34,6 @@ export const handleTimer = (socket, examStart, examEnd) => {
       formatted: [hours, minutes, seconds].map(formatTime).join(":"),
     });
 
-    // 시험 종료 시점
     if (remaining <= 0) {
       clearInterval(interval);
       socket.emit("exam-finished", {
@@ -44,7 +41,13 @@ export const handleTimer = (socket, examStart, examEnd) => {
         message: "시험이 종료되었습니다.",
       });
     }
-  }, 1000);
+  };
+
+  // ✅ 첫 호출 즉시 실행
+  sendTime();
+
+  // 이후 매 1초마다 반복
+  const interval = setInterval(sendTime, 1000);
 
   socket.on("disconnect", () => clearInterval(interval));
 };

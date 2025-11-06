@@ -15,7 +15,7 @@ import { triggerTimer } from "./trigger-timer.js";
 
 (async () => {
   /** @type {QuestionResponse} */
-  const response = await fetch("/test/1/questions", { method: "GET" }).then(
+  const response = await fetch("/test/1002/questions", { method: "GET" }).then(
     (res) => res.json()
   );
 
