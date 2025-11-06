@@ -37,6 +37,6 @@ router.get('/register',(req,res)=>{
     res.render('admin/exam-config');
 })
 
-router.get('/searchExamQuestion',getExamQuestionList);
+router.get('/searchExamQuestion', getExamQuestionList);
 
 export default router;

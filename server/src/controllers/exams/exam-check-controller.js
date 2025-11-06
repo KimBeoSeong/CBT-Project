@@ -46,7 +46,14 @@ export const examCheckController = async (req, res) => {
  */
 export const applyCompleteController = async (req, res) => {
   try {
-    const { examId, userId, examCode } = req.body;
+    const { examId, examCode } = req.body;
+
+    const userId = req.session?.user?.userId;
+    const role = req.session?.user?.role;
+
+    if (role !== 'member') {
+      res.json({ success: true, message: '신청할 수 있는 권한이 없습니다.' });
+    }
 
     const [rows] = await pool.query(
       `select count(*) AS 'count' from examinee_applies where exam_id = ?`,
@@ -57,14 +64,29 @@ export const applyCompleteController = async (req, res) => {
     const candidateId = `${examCode}-${String(count).padStart(4, "0")}`;
 
     // 시험 신청 정보 insert
-    await pool.query(
+    const [result] = await pool.query(
       `insert into examinee_applies (exam_id, user_id, candidate_id) values (?,?,?)`,
       [examId, userId, candidateId]
     );
 
+    await pool.query(
+      `insert into exam_status (exam_id, user_id, application_id) values (?, ?, ?)`,
+      [examId, userId, result.insertId]
+    );
+
     res.json({ success: true, candidateId });
   } catch (err) {
-    logger.error(`Exam application error: ${err.message || err}`);
-    res.status(500).json({ success: false, message: '서버 에러가 발생했습니다. 다시 시도해주세요.' })
+    if (err.code === "ER_DUP_ENTRY") {
+      // 중복 시 재시도 또는 에러 반환
+      return res.status(409).json({
+        success: false,
+        message: "이미 신청된 사용자입니다.",
+      });
+    }
+
+    logger.error(`Exam application error: ${err.message}`);
+    res
+      .status(500)
+      .json({ success: false, message: "서버 에러가 발생했습니다." });
   }
 };

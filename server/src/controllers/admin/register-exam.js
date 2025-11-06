@@ -1,29 +1,48 @@
+import { pool } from "../../libs/mysql.js";
+import { logger } from "../../libs/winston.js";
+import { createSession } from "../../services/exams/create-session.js";
+import { createExam } from "../../services/exams/create-exam.js";
+
 /**
- * 시험 등록 요청을 처리하는 컨트롤러
- * @param {import('express').Request} req 
- * @param {import('express').Response} res 
+ * 시험 등록 컨트롤러
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
  */
-export const registerExam =  (req, res) => {
-  const registeredExams = [];
-  const { enterExam, examStartDate, examEndDate, registerDate } = req.body;
+export const registerExam = async (req, res) => {
+  try {
+    const {
+      examName,
+      subjectType,
+      applyStartDate,
+      applyEndDate,
+      examStartTime,
+      examEndTime,
+      questions,
+    } = req.body;
 
-  //examConfigView에서 받은 값 여기서 처리.
-  // enterExam : "정보처리기능사"
-  // examEndDate : "2025-10-31T14:38"
-  // examStartDate : "2025-10-29T14:38"
-  // registerDate : "2025-10-02"
+    if (!examName || !subjectType || !applyStartDate || !applyEndDate || !examStartTime || !examEndTime) {
+      return res.status(400).json({ success: false, message: "필수 필드 누락" });
+    }
 
-  const isDuplicate = registeredExams.some(
-    exam =>
-      exam.enterExam === enterExam && exam.registerDate === registerDate
-  );
+    if (!Array.isArray(questions) || questions.length === 0) {
+      return res.status(400).json({ success: false, message: "문항 정보가 유효하지 않습니다." });
+    }
 
-  if (isDuplicate) {
-    return res.status(400).json({ message: '이미 등록된 시험입니다.' });
+    const sessionId = await createSession({
+      subject_type: subjectType,
+      exam_name: examName,
+      apply_start_date: applyStartDate,
+      apply_end_date: applyEndDate,
+      exam_start_time: examStartTime,
+      exam_end_time: examEndTime,
+    });
+
+    await createExam(sessionId, questions);
+
+    logger.info(`✅ 시험 등록 완료: sessionId=${sessionId}, name=${examName}`);
+    res.json({ success: true, message: "시험이 성공적으로 등록되었습니다.", sessionId });
+  } catch (err) {
+    logger.error("❌ 시험 등록 실패:", err);
+    res.status(500).json({ success: false, message: "서버 오류로 시험 등록에 실패했습니다." });
   }
-
-  registeredExams.push({ enterExam, registerDate, examStartDate, examEndDate });
-  console.log('등록 완료:', registeredExams);
-
-  res.json({ message: '등록이 완료되었습니다.' });
-}
+};

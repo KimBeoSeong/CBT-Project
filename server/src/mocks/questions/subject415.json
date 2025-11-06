@@ -1,0 +1,11 @@
+{
+  "qBank_id": "15",
+  "title": "빈문제5",
+  "subject": "subject4",
+  "qType": "subjective",
+  "answer": "25",
+  "description": "5*5는 뭐야",
+  "qScore": "25",
+  "qname": "subject415",
+  "solution" : "이건 정답해설"
+}
