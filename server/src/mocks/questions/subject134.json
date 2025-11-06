@@ -1,0 +1,15 @@
+{
+  "qBank_id": 34,
+  "title": "ㄱㄴㄷㄹ",
+  "subject": "subject1",
+  "qType": "array",
+  "answer": "ㄴㄱㄹㄷ",
+  "description": "ㄱㄴㄷㄹ",
+  "qScore": "10",
+  "qname": "subject134",
+  "option1": "ㄱ",
+  "option2": "ㄴ",
+  "option3": "ㄷ",
+  "option4": "ㄹ",
+  "solution": "ㄴㄱㄹㄷ"
+}
