@@ -92,14 +92,12 @@
           </tr>
           <tr>
             <td>정답</td>
-            <td>
-              <select name="examAnswer">
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-              </select>
-            </td>
+          <td>[
+            <label><input type="radio" name="examAnswer" value="1"> 1</label>][
+            <label><input type="radio" name="examAnswer" value="2"> 2</label>][
+            <label><input type="radio" name="examAnswer" value="3"> 3</label>][
+            <label><input type="radio" name="examAnswer" value="4"> 4</label>]
+          </td>
 
             {%elif pd.qType == "array"%}
             <!--배열형-->

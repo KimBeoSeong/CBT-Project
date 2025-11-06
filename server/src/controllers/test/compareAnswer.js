@@ -5,7 +5,8 @@ import { readJsonFile } from "../../utils/index.js";
 export async function compareAnswer (req, res){
     const { application_id, answers } = req.body;
     //console.log(req.body.application_id)
-    let parsedAnswers = [];
+    let parsedAnswers = []
+    let OX = []
     let score = 0
     let correctAnswers = 0
     let passed,saveResult,passedMessage
@@ -29,10 +30,14 @@ export async function compareAnswer (req, res){
                     console.log('정답이에요')
                     console.log('총점 :',score)
                     console.log('맞춘 갯수 : ',correctAnswers)
+                    OX.push('O')
+                }
+                else{
+                    OX.push('X')
                 }
             } 
         }
-        
+        console.log('정답여부 :' ,OX)
         //수험번호와 총점과 합격 여부를 exam_status에 저장
         if(score>70){
             passed = 1
@@ -60,7 +65,8 @@ export async function compareAnswer (req, res){
             //application_id, 
             score,
             correctAnswers,
-            passedMessage 
+            passedMessage,
+            OX 
         });
 
     } catch (err) {
