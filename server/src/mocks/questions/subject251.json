@@ -1,0 +1,15 @@
+{
+  "qBank_id": 51,
+  "title": "엑셀에서 차트를 만드는 과정을 올바르게 배열하시오.",
+  "subject": "subject2",
+  "qType": "array",
+  "answer": "3412",
+  "description": "엑셀에서 차트를 만드는 과정을 올바르게 배열하시오.",
+  "qScore": "5",
+  "qname": "subject251",
+  "option1": "차트 종류 선택",
+  "option2": "차트 디자인 수정",
+  "option3": "데이터 범위를 선택",
+  "option4": "삽입 탭 클릭",
+  "solution": "-"
+}

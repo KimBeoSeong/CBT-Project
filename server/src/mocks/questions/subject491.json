@@ -1,0 +1,15 @@
+{
+  "qBank_id": 91,
+  "title": "웹 표준을 준수하고 웹 접근성을 고려하기 위해 내용과 디자인, 동작을 분리하는 방식은?",
+  "subject": "subject4",
+  "qType": "multiple",
+  "answer": "2",
+  "description": "웹 표준을 준수하고 웹 접근성을 고려하기 위해 내용과 디자인, 동작을 분리하는 방식은?",
+  "qScore": "5",
+  "qname": "subject491",
+  "option1": "테이블 기반 레이아웃",
+  "option2": "HTML + CSS + JavaScript 분리",
+  "option3": "플래시 기반 제작",
+  "option4": "이미지 슬라이스 방식",
+  "solution": "-"
+}

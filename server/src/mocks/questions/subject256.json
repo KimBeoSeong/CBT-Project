@@ -1,0 +1,15 @@
+{
+  "qBank_id": 56,
+  "title": "**정렬 후 하위 10개 데이터만 표시하는 과정(필터 사용)**을 배열하시오.",
+  "subject": "subject2",
+  "qType": "array",
+  "answer": "2134",
+  "description": "**정렬 후 하위 10개 데이터만 표시하는 과정(필터 사용)**을 배열하시오.",
+  "qScore": "5",
+  "qname": "subject256",
+  "option1": "‘필터’ 기능 클릭",
+  "option2": "데이터 범위 선택",
+  "option3": "고급 옵션에서 ‘상위 또는 하위’ 선택",
+  "option4": "‘하위 10개’ 선택",
+  "solution": "-"
+}

@@ -1,0 +1,15 @@
+{
+  "qBank_id": 116,
+  "title": "사용자 경험(UX) 설계 프로세스를 배열하시오.",
+  "subject": "subject4",
+  "qType": "array",
+  "answer": "2314",
+  "description": "사용자 경험(UX) 설계 프로세스를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject4116",
+  "option1": "프로토타입 테스트",
+  "option2": "사용자 조사",
+  "option3": "와이어프레임 설계",
+  "option4": "결과 분석 및 수정",
+  "solution": "-"
+}

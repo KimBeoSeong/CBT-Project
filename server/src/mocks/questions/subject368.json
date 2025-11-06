@@ -1,0 +1,15 @@
+{
+  "qBank_id": 68,
+  "title": "다음 중 SSL/TLS의 주요 기능이 아닌 것은?",
+  "subject": "subject3",
+  "qType": "multiple",
+  "answer": "4",
+  "description": "다음 중 SSL/TLS의 주요 기능이 아닌 것은?",
+  "qScore": "5",
+  "qname": "subject368",
+  "option1": "암호화된 통신",
+  "option2": "서버 인증",
+  "option3": "데이터 무결성 제공",
+  "option4": "DoS 공격 방어",
+  "solution": "-"
+}

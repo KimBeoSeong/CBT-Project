@@ -1,15 +1,15 @@
 {
-  "qBank_id": 2,
-  "title": "다음 중 DB 트랜잭션의 특성(ACID)에 해당하지 않는 것은?",
+  "qBank_id": "2",
+  "title": "다음 중 애자일(Agile) 소프트웨어 개발에 대한 설명으로 틀린 것은?",
   "subject": "subject1",
   "qType": "multiple",
-  "answer": "4",
-  "description": "",
+  "answer": "2",
+  "description": "다음 중 애자일(Agile) 소프트웨어 개발에 대한 설명으로 틀린 것은?",
   "qScore": "5",
   "qname": "subject12",
-  "option1": "Atomicity",
-  "option2": "onsistency",
-  "option3": "Isolation",
-  "option4": "Distribution",
-  "solution": "트랜잭션의 4대 특성은 ACID로, Distribution은 포함되지 않습니다."
+  "option1": "공정과 도구보다 개인과의 상호작용을 더 가치 있게 여긴다.",
+  "option2": " 동작하는 소프트웨어보다는 포괄적인 문서를 가치 있게 여긴다.",
+  "option3": "계약 협상보다는 고객과의 협력을 가치 있게 여긴다",
+  "option4": "계획을 따르기보다 변화에 대응하기를 가치 있게 여긴다",
+  "solution": "동작하는 소프트웨어보다는 포괄적인 문서를 가치 있게 여긴다"
 }

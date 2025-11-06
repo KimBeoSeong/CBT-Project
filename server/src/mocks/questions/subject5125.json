@@ -1,0 +1,15 @@
+{
+  "qBank_id": 125,
+  "title": "클립보드를 이용하여 잘라낸 데이터를 붙여넣는 단축키는?",
+  "subject": "subject5",
+  "qType": "multiple",
+  "answer": "1",
+  "description": "클립보드를 이용하여 잘라낸 데이터를 붙여넣는 단축키는?",
+  "qScore": "5",
+  "qname": "subject5125",
+  "option1": "Ctrl + V",
+  "option2": "Ctrl + A",
+  "option3": "Ctrl + X",
+  "option4": "Ctrl + S",
+  "solution": "-"
+}

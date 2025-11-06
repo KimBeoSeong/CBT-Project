@@ -1,0 +1,15 @@
+{
+  "qBank_id": 87,
+  "title": "다음은 취약점 관리 프로세스이다. 순서를 배열하시오.",
+  "subject": "subject3",
+  "qType": "array",
+  "answer": "3214",
+  "description": "다음은 취약점 관리 프로세스이다. 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject387",
+  "option1": "패치 적용",
+  "option2": "취약점 분석",
+  "option3": "자산 스캔",
+  "option4": "검증",
+  "solution": "-"
+}

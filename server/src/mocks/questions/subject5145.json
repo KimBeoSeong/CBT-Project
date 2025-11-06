@@ -1,0 +1,15 @@
+{
+  "qBank_id": 145,
+  "title": "문서 템플릿으로 새 문서를 만드는 절차를 배열하시오.",
+  "subject": "subject5",
+  "qType": "array",
+  "answer": "2134",
+  "description": "문서 템플릿으로 새 문서를 만드는 절차를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject5145",
+  "option1": "새 문서 선택",
+  "option2": "템플릿 선택",
+  "option3": "내용 작성",
+  "option4": "저장",
+  "solution": "-"
+}

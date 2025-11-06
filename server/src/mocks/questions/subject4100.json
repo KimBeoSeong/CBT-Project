@@ -1,0 +1,15 @@
+{
+  "qBank_id": 100,
+  "title": "HTML에서 이미지 파일을 삽입하는 태그는?",
+  "subject": "subject4",
+  "qType": "multiple",
+  "answer": "1",
+  "description": "HTML에서 이미지 파일을 삽입하는 태그는?",
+  "qScore": "5",
+  "qname": "subject4100",
+  "option1": "<img>",
+  "option2": "<image>",
+  "option3": "<picture>",
+  "option4": "<src>",
+  "solution": "-"
+}

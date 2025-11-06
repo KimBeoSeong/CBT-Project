@@ -1,11 +1,15 @@
 {
-  "qBank_id": 3,
-  "title": "CPU의 연산 속도를 결정하는 기본 단위는 무엇인가?",
+  "qBank_id": "3",
+  "title": "소프트웨어 설계에서 요구사항 분석에 대한 설명으로 틀린 것은?",
   "subject": "subject1",
-  "qType": "subjective",
-  "answer": "클럭",
-  "description": "",
-  "qScore": "10",
+  "qType": "multiple",
+  "answer": "3",
+  "description": "소프트웨어 설계에서 요구사항 분석에 대한 설명으로 틀린\r\n것은?",
+  "qScore": "5",
   "qname": "subject13",
-  "solution": "CPU의 동작 속도는 클럭 주파수(Hz)에 의해 결정됩니다."
+  "option1": "소프트웨어가 무엇을 해야하는가를 추적하여 요구사항 명 세를 작성하는 작업이다",
+  "option2": "사용자의 요구를 추출하여 목표를 정하고 어떤 방식으로 해결할 것인지 결정하는 단계이다.",
+  "option3": "소프트웨어 시스템이 사용되는 동안 발견되는 오류를 정리하는 단계이다.",
+  "option4": "소프트웨어 개발의 출발점이면서 실질적인 첫 번째 단계 이다.",
+  "solution": "-"
 }

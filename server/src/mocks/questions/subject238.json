@@ -1,0 +1,15 @@
+{
+  "qBank_id": 38,
+  "title": "엑셀에서 자동 채우기 핸들을 끌었을 때 요일/월이 자동 증가하는 이유는?",
+  "subject": "subject2",
+  "qType": "multiple",
+  "answer": "2",
+  "description": "엑셀에서 자동 채우기 핸들을 끌었을 때 요일/월이 자동 증가하는 이유는?",
+  "qScore": "5",
+  "qname": "subject238",
+  "option1": "텍스트 데이터를 반복하기 때문",
+  "option2": "날짜/시간 순서가 정의되어 있기 때문",
+  "option3": "숫자 데이터의 연속성 때문",
+  "option4": "셀 서식이 일반이기 때문",
+  "solution": "-"
+}
