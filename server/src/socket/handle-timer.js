@@ -1,5 +1,4 @@
 // src/socket/timer.js
-
 import { formatTime } from "../utils/index.js";
 
 /**
@@ -9,9 +8,9 @@ import { formatTime } from "../utils/index.js";
  * @param {Date} examEnd - 시험 종료 시각
  */
 export const handleTimer = (socket, examStart, examEnd) => {
-    // 이후 매 1초마다 반복
   const startTime = examStart.getTime();
   const endTime = examEnd.getTime();
+  let hasStarted = false; // ✅ 각 소켓별 상태로 이동
 
   const sendTime = () => {
     const now = Date.now();
@@ -25,17 +24,20 @@ export const handleTimer = (socket, examStart, examEnd) => {
       return;
     }
 
-    const remaining = Math.max(0, Math.floor((endTime - now) / 1000));
-    const hours = Math.floor(remaining / 3600);
-    const minutes = Math.floor((remaining % 3600) / 60);
-    const seconds = Math.floor(remaining % 60);
+    if (now > startTime && now < endTime) {
+      const remaining = Math.floor((endTime - now) / 1000);
+      const hours = Math.floor(remaining / 3600);
+      const minutes = Math.floor((remaining % 3600) / 60);
+      const seconds = Math.floor(remaining % 60);
 
-    socket.emit("exam-timer", {
-      status: "running",
-      formatted: [hours, minutes, seconds].map(formatTime).join(":"),
-    });
+      socket.emit("exam-timer", {
+        status: "running",
+        formatted: [hours, minutes, seconds].map(formatTime).join(":"),
+      });
+      return;
+    }
 
-    if (remaining <= 0) {
+    if (now >= endTime) {
       clearInterval(interval);
       socket.emit("exam-finished", {
         status: "finished",
@@ -45,8 +47,6 @@ export const handleTimer = (socket, examStart, examEnd) => {
   };
 
   const interval = setInterval(sendTime, 1000);
-
-  // ✅ 첫 호출 즉시 실행
   sendTime();
 
   socket.on("disconnect", () => clearInterval(interval));

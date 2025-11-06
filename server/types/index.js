@@ -1,4 +1,8 @@
 /**
+ * @typedef {(req: import('express').Request, res: import('express').Response) => any} RouterHandler
+ */
+
+/**
  * Admin - 관리자 인증 정보
  * @typedef {Object} Admin
  * @property {number} user_id - 관리자 고유 번호

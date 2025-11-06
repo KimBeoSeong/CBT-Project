@@ -8,6 +8,7 @@ import { loadQuestions } from "../../controllers/test/load-questions.js";
 import { compareAnswer } from "../../controllers/test/compareAnswer.js";
 import { logExaminee } from "../../controllers/test/log-examinee.js";
 import { storeIpContext } from "../../middlewares/store-ip-context.js";
+import { examAwait } from "../../controllers/test/exam-await.js";
 
 /**
  * 해당 라우터는 `/test/*`로 접속
@@ -18,6 +19,7 @@ router.get('/examQuestionsLoad/:examId', loadExamQuestions)
 //문제 출력
 router.get('/examQuestionsLoad/:examId/:testqid', loadExamQuestions)
 
+router.get('/exam-await', examAwait);
 
 router.post('/result', compareAnswer);
 

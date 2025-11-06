@@ -7,11 +7,11 @@ import { Router } from "express";
  * Custom modules
  */
 import { getAllQuestions, searchQuestions } from "#controllers/questions/list.js";
-import { insertQuestion } from "#controllers/questions/insert.js";
+import { insertQuestion } from "../../controllers/questions/insert.js";
 import { readJsonFile } from '../../utils/index.js';
-import { deleteQuestion } from "#controllers/questions/delete.js";
-import { modifyForm } from "#controllers/questions/modifyform.js";
-import { modifyReg } from "#controllers/questions/modifyReg.js";
+import { deleteQuestion } from "../../controllers/questions/delete.js";
+import { modifyForm } from "../../controllers/questions/modifyform.js";
+import { modifyReg } from "../../controllers/questions/modifyReg.js";
 import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
 
 

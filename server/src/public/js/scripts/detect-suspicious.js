@@ -1,7 +1,5 @@
-/** @type {HTMLInputElement} */
 const questionNumber = document.querySelector('#qNumber')?.value;
 
-/** @type {HTMLInputElement} */
 const applicationId = document.querySelector('#application-id')?.value;
 
 (async () => {
