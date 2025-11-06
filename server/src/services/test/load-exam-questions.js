@@ -4,6 +4,7 @@ import { readJsonFile } from "../../utils/index.js";
 //  문제 출력 함수
 export async function loadExamQuestions(req, res) {
   try {
+    const application_id = 1
     const qNumber = Number(req.params.testqid || 1);
     const examId = Number(req.params.examId);
 
@@ -45,7 +46,7 @@ export async function loadExamQuestions(req, res) {
     //const { title, qType, qScore, description } = data;
     //const pd = { title, qType, qScore, description };
 
-    res.render("test/examQuestionView.html", { pd, examId, qNumber });
+    res.render("test/examQuestionView.html", { pd, examId, qNumber,application_id });
   } catch (err) {
     console.log("examQuestionsLoad 오류:", err.message);
     console.log(err);

@@ -46,10 +46,12 @@
       <form id="submit-form">
         <table name="mainTable" border="" style="width: 300px; height: 300px">
           <input type="hidden" name="qNumber" value="{{qNumber}}" />
+          <input type="hidden" name="application_id" value="{{application_id}}">
           <tr>
             <td>문제 번호</td>
             <td>{{qNumber}}</td>
           </tr>
+          
           <tr>
             <span id="timer"></span>
           </tr>
@@ -194,7 +196,7 @@
           {% else %}
           <td></td>
           {% endif %}
-          <td><a href="/test/제출">제출</a></td>
+          <td><input type="button" id="result-button" value="제출" /></td>
           <td><input type="button" id="reset-button" value="초기화" /></td>
         </tr>
         {% for i in range(1, 21) %} {% if loop.first or (i - 1) % 2 == 0 %}
@@ -214,6 +216,8 @@
   <script type="module" src="/public/js/patches/trigger-timer.js"></script>
 </body>
 <script>
+  console.log('어플 아이디: ', '{{ application_id }}');
+
   window.addEventListener("DOMContentLoaded", () => {
     if (!localStorage.getItem("answers")) {
       const store = new Array(20).fill(null);
@@ -274,6 +278,34 @@
     console.log("초기화됨:", localStorage.getItem("answers"));
     location.reload(); // 새로고침으로 테이블 초기상태 갱신
   });
+  
+  // 제출 버튼
+  document.querySelector("#result-button").addEventListener("click", (e) => {
+    e.preventDefault();
+    
+    const answers = localStorage.getItem("answers");
+    const application_id = document.querySelector('input[name="application_id"]').value;
+    /// form을 동적으로 만들어서 POST 전송
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = "/test/result"; // result.html로 이동
+
+    const idInput = document.createElement("input");
+    idInput.type = "hidden";
+    idInput.name = "application_id";
+    idInput.value = application_id;
+
+    const answersInput = document.createElement("input");
+    answersInput.type = "hidden";
+    answersInput.name = "answers";
+    answersInput.value = answers;
+
+    form.appendChild(idInput);
+    form.appendChild(answersInput);
+    document.body.appendChild(form);
+
+    form.submit();
+    });
 </script>
 
 </html>

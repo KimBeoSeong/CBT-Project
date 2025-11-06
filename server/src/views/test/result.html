@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>시험 결과</title>
+</head>
+<body>
+  <h1>시험 결과</h1>
+
+  <p>수험번호: {{ candidate_id }}</p>
+
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>점수</th>
+        <th>맞춘 갯수</th>
+        <th>합격여부</th>
+      </tr>
+    </thead>
+    <tbody>
+      <td>{{score}}</td>
+      <td>{{correctAnswers}}</td>
+      <td>{{passedMessage}}</td>
+    </tbody>
+  </table>
+</body>
+</html>
+
