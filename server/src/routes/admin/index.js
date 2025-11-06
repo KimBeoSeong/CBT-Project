@@ -7,21 +7,18 @@ import { getExamineesController } from "../../controllers/admin/get-examinees-co
 import { getExamineeInfo } from "../../controllers/admin/get-examinee-info.js";
 import { putBannedController } from "../../controllers/admin/put-banned-controller.js";
 
-import { getActiveTest } from "../../controllers/test/get-active-test.js";
+import { pullingAllTest } from "../../controllers/admin/pulling-all-test.js";
 import { loadExamineeSession } from "../../controllers/admin/load-examinee-session.js";
 import { getExamineeSession } from "../../services/admin/get-examinee-session.js";
 import { patchStatus } from "../../controllers/admin/patch-status.js";
+import { registerOnBan } from "../../controllers/admin/register-on-ban.js";
+import { registerExam } from "../../controllers/admin/register-exam.js";
 
 /**
  * 해당 라우터는 `/admin/*`로 접속
  */
 
 const router = Router();
-
-router.post('/exam/register', (req, res) => {
-  console.log(req.body);
-  res.json({ message: '요청을 받았음' });
-});
 
 /**
  * `/admin/dashboard` 경로를 지나는 모든 하위 패스는 해당 미들웨어를 통과하게 됨
@@ -33,13 +30,17 @@ router.get('/dashboard', (req, res) => {
   res.render('admin/admin-dashboard');
 });
 
+router.post('/exam/register', registerExam);
+
 router.get('/monitor', (req, res) => res.render('admin/monitor'));
 
 router.get('/monitor/:examId', loadExamineeSession);
 
-router.get('/get-test', getActiveTest);
+router.get('/get-test', pullingAllTest);
 
 router.get("/examinee/:examId/data", patchStatus);
+
+router.put('/examinee/:sessionId/ban/:userId', registerOnBan);
 
 //수험생 정보
 router.get('/studentInfo', (req, res) => {
@@ -70,7 +71,7 @@ router.get('/examlist', (req, res) => res.render('admin/admin-examlist'));
 
 // 시험등록
 router.get('/config', (req, res) => {
-  res.render('admin/exam-config');
+  res.render('admin/exam-register');
   //res.send('fewfewfewfew')
 });
 

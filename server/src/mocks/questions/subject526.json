@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
   "qBank_id": "26",
+=======
+  "qBank_id": 26,
+>>>>>>> merge/unify
   "title": "객관식시험5번",
   "subject": "subject5",
   "qType": "multiple",
@@ -11,5 +15,9 @@
   "option2": "2",
   "option3": "3번",
   "option4": "정다",
+<<<<<<< HEAD
   "solution": "이건 정답해설"
+=======
+  "solution" : "이건 정답해설"
+>>>>>>> merge/unify
 }

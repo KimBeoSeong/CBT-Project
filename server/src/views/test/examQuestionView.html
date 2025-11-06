@@ -2,128 +2,128 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>시험문제 출력 뷰</title>
-    <style>
-        .container {
-            display: flex;
-            
-            align-items: flex-start; /* 상단 기준으로 정렬 */
-            
-        }
-        .answerBar {
-            position: absolute;
-            right: 0;
-            top: 20px;
-            
-            
-        }
-       table[name="listTable"] {
-            border-collapse: collapse;
-            
-            
-            margin: 20px auto;
-            table-layout: fixed; /* 각 칸 너비 균등 분배 */
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시험문제 출력 뷰</title>
+  <style>
+    .container {
+      display: flex;
 
-        table[name="listTable"] td {
-            width: 100px;            /* 한 줄에 5개 */
-            height: 80px;           /* 세로 크기 고정 */
-            border: 1px solid #999;
-            text-align: center;
-            vertical-align: middle;
-            box-sizing: border-box;
-        }
-                
-    </style>
+      align-items: flex-start;
+      /* 상단 기준으로 정렬 */
+    }
+
+    .answerBar {
+      position: absolute;
+      right: 0;
+      top: 20px;
+    }
+
+    table[name="listTable"] {
+      border-collapse: collapse;
+
+      margin: 20px auto;
+      table-layout: fixed;
+      /* 각 칸 너비 균등 분배 */
+    }
+
+    table[name="listTable"] td {
+      width: 100px;
+      /* 한 줄에 5개 */
+      height: 80px;
+      /* 세로 크기 고정 */
+      border: 1px solid #999;
+      text-align: center;
+      vertical-align: middle;
+      box-sizing: border-box;
+    }
+  </style>
 </head>
 
 <body>
-    <div class="container">
-        <div>
-            <form id="submit-form">
-                <table name="mainTable" border="" style="width: 300px; height: 300px;">
-                    <input type="hidden" name="qNumber" value="{{qNumber}}">
-                    <input type="hidden" name="candidate_id" value="{{candidate_id}}">
-                    
-                    <tr>
-                        <td>문제 번호</td>
-                        <td>{{qNumber}}</td>
-                    </tr>
-                    <tr>
-                        <td>문제 제목</td>
-                        <td>{{pd.title}}</td>
-                    </tr>
-                    <tr>
-                        <td>문제 유형</td>
-                        <td>{{pd.qType}}</td>
-                    </tr>
-                    <tr>
-                        <td>배점</td>
-                        <td>{{pd.qScore}}</td>
-                    </tr>
-                    <tr>
-                        <td>문제 본문</td>
-                        <td>{{pd.description}}</td>
-                    </tr>
+  <div class="container">
+    <div>
+      <form id="submit-form">
+        <table name="mainTable" border="" style="width: 300px; height: 300px">
+          <input type="hidden" name="qNumber" value="{{qNumber}}" />
+          <tr>
+            <td>문제 번호</td>
+            <td>{{qNumber}}</td>
+          </tr>
+          <tr>
+            <span id="timer"></span>
+          </tr>
+          <tr>
+            <td>문제 제목</td>
+            <td>{{pd.title}}</td>
+          </tr>
+          <tr>
+            <td>문제 유형</td>
+            <td>{{pd.qType}}</td>
+          </tr>
+          <tr>
+            <td>배점</td>
+            <td>{{pd.qScore}}</td>
+          </tr>
+          <tr>
+            <td>문제 본문</td>
+            <td>{{pd.description}}</td>
+          </tr>
 
+          {%if pd.qType == "multiple"%}
+          <!--객관식-->
+          <tr>
+            <td>1번 보기</td>
+            <td>{{pd.option1}}</td>
+          </tr>
+          <tr>
+            <td>2번 보기</td>
+            <td>{{pd.option2}}</td>
+          </tr>
+          <tr>
+            <td>3번 보기</td>
+            <td>{{pd.option3}}</td>
+          </tr>
+          <tr>
+            <td>4번 보기</td>
+            <td>{{pd.option4}}</td>
+          </tr>
+          <tr>
+            <td>정답</td>
+            <td>
+              <select name="examAnswer">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </td>
 
+            {%elif pd.qType == "array"%}
+            <!--배열형-->
+          </tr>
 
-                    {%if pd.qType == "multiple"%}
-                    <!--객관식-->
-                    <tr>
-                        <td>1번 보기</td>
-                        <td>{{pd.option1}}</td>
-                    </tr>
-                    <tr>
-                        <td>2번 보기</td>
-                        <td>{{pd.option2}}</td>
-                    </tr>
-                    <tr>
-                        <td>3번 보기</td>
-                        <td>{{pd.option3}}</td>
-                    </tr>
-                    <tr>
-                        <td>4번 보기</td>
-                        <td>{{pd.option4}}</td>
-                    </tr>
-                    <tr>
-                        <td>정답</td>
-                        <td>
-                            <select name="examAnswer">
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4">4</option>
-                            </select>
-                        </td>
+          <tr>
+            <td>1번 보기</td>
+            <td>{{pd.option1}}</td>
+          </tr>
+          <tr>
+            <td>2번 보기</td>
+            <td>{{pd.option2}}</td>
+          </tr>
+          <tr>
+            <td>3번 보기</td>
+            <td>{{pd.option3}}</td>
+          </tr>
+          <tr>
+            <td>4번 보기</td>
+            <td>{{pd.option4}}</td>
+          </tr>
 
+          <tr>
+            <td>정답</td>
 
-
-                        {%elif pd.qType == "array"%}
-                        <!--배열형-->
-                    <tr>
-                        <td>1번 보기</td>
-                        <td>{{pd.option1}}</td>
-                    </tr>
-                    <tr>
-                        <td>2번 보기</td>
-                        <td>{{pd.option2}}</td>
-                    </tr>
-                    <tr>
-                        <td>3번 보기</td>
-                        <td>{{pd.option3}}</td>
-                    </tr>
-                    <tr>
-                        <td>4번 보기</td>
-                        <td>{{pd.option4}}</td>
-                    </tr>
-
-                    <tr>
-                        <td>정답</td>
-
-                        <!-- <td>   //베타때 풀고 답 합치기
+            <!-- <td>   //베타때 풀고 답 합치기
                         <select name="examAnswer">
                             <option value="1">1</option>
                             <option value="2">2</option>
@@ -155,128 +155,125 @@
                             <option value="4">4</option>
                         </select>
                     </td> 나중에 밑에 있는 코드 지우고 주석 빼기-->
-                        <td><input type="text" name="examAnswer" value="{{ examAnswer | default('') }}"></td>
+            <td>
+              <input type="text" name="examAnswer" value="{{ examAnswer | default('') }}" />
+            </td>
 
+            {%else%}
+            <!--주관식-->
+          </tr>
 
-                        {%else%}
-                        <!--주관식-->
-                    <tr>
-                        <td>정답</td>
-                        <td><input type="text" name="examAnswer" value="{{ examAnswer | default('') }}"></td>
+          <tr>
+            <td>정답</td>
+            <td>
+              <input type="text" name="examAnswer" value="{{ examAnswer | default('') }}" />
+            </td>
 
-
-                        {%endif%}
-                    </tr>
-                    <tr>
-                        <td><input type="submit" value="작성" id="submit-button"></td>
-                    </tr>
-                </table>
-                <input type="hidden" name="qBank_id" value="{{pd.qBank_id}}"/>
-            </form>
-        </div>
-        <div class="answerBar">
-            <table name="listTable" >
-            <tr>
-                {% if (qNumber-1) != 0 %}
-                <td><a href="/test/examQuestionsLoad/{{ examId }}/{{ qNumber-1 }}">이전</a></td>
-                {% else%}
-                <td></td>
-                {% endif %}
-                {% if (qNumber-1) != 19 %}
-                <td><a href="/test/examQuestionsLoad/{{ examId }}/{{ qNumber+1 }}">다음</a></td>
-                {% else %}
-                <td></td>
-                {% endif %}
-                <td><a href="/test/제출">제출</a></td>
-                <td><input type="button" id="reset-button" value="초기화"></td>
-            </tr>
-            {% for i in range(1, 21) %}
-                {% if loop.first or (i - 1) % 2 == 0 %}
-                <tr>
-                {% endif %}
-                <td style="padding:10px; text-align:center;">
-                    <a href="/test/examQuestionsLoad/{{ examId }}/{{ i }}">{{ i }}</a>
-                </td>
-                <td id="qq_{{i}}"></td>
-                {% if i % 2 == 0 or loop.last %}
-                </tr>
-                {% endif %}
-            {% endfor %}
-
-            
+            {%endif%}
+          </tr>
+          <tr>
+            <td><input type="submit" value="작성" id="submit-button" /></td>
+          </tr>
         </table>
-        </div>
+        <input type="hidden" name="qBank_id" value="{{pd.qBank_id}}" />
+      </form>
     </div>
-    
-    
-    
-    
-    
+    <div class="answerBar">
+      <table name="listTable">
+        <tr>
+          {% if (qNumber-1) != 0 %}
+          <td>
+            <a href="/test/examQuestionsLoad/{{ examId }}/{{ qNumber-1 }}">이전</a>
+          </td>
+          {% else%}
+          <td></td>
+          {% endif %} {% if (qNumber-1) != 19 %}
+          <td>
+            <a href="/test/examQuestionsLoad/{{ examId }}/{{ qNumber+1 }}">다음</a>
+          </td>
+          {% else %}
+          <td></td>
+          {% endif %}
+          <td><a href="/test/제출">제출</a></td>
+          <td><input type="button" id="reset-button" value="초기화" /></td>
+        </tr>
+        {% for i in range(1, 21) %} {% if loop.first or (i - 1) % 2 == 0 %}
+        <tr>
+          {% endif %}
+          <td style="padding: 10px; text-align: center">
+            <a href="/test/examQuestionsLoad/{{ examId }}/{{ i }}">{{ i }}</a>
+          </td>
+          <td id="qq_{{i}}"></td>
+          {% if i % 2 == 0 or loop.last %}
+        </tr>
+        {% endif %} {% endfor %}
+      </table>
+    </div>
+  </div>
+  <script type="module" src="/public/js/patches/load-session.js"></script>
+  <script type="module" src="/public/js/patches/trigger-timer.js"></script>
 </body>
-
 <script>
-        
+  window.addEventListener("DOMContentLoaded", () => {
+    if (!localStorage.getItem("answers")) {
+      const store = new Array(20).fill(null);
+      localStorage.setItem("answers", JSON.stringify(store));
+    }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            if (!localStorage.getItem('answers')) {
-                const store = new Array(20).fill(null);
-                localStorage.setItem('answers', JSON.stringify(store));
-            }
+    const totalQuestions = 20;
 
-            const totalQuestions = 20;
+    let stored = JSON.parse(localStorage.getItem("answers") || "[]");
+    console.log("저장된 상태:", stored);
 
-            let stored = JSON.parse(localStorage.getItem('answers') || '[]');
-            console.log("저장된 상태:", stored);
+    for (let i = 0; i < totalQuestions; i++) {
+      const el = document.querySelector(`#qq_${i + 1}`);
+      if (el) {
+        const item = stored[i];
 
-            for (let i = 0; i < totalQuestions; i++) {
-                const el = document.querySelector(`#qq_${i + 1}`);
-                if (el) {
-                    const item = stored[i];
+        // item이 객체라면 값만 추출
+        if (item && typeof item === "object") {
+          const value = Object.values(item)[0] ?? "";
+          el.innerHTML = value;
+        } else {
+          el.innerHTML = item ?? "";
+        }
+      }
+    }
+  });
 
-                    // item이 객체라면 값만 추출
-                    if (item && typeof item === "object") {
-                        const value = Object.values(item)[0] ?? '';
-                        el.innerHTML = value;
-                    } else {
-                        el.innerHTML = item ?? '';
-                    }
-                }
-            }
-        });
+  // 제출 이벤트
+  document.querySelector("#submit-form").addEventListener("submit", (e) => {
+    e.preventDefault();
 
-        // 제출 이벤트
-        document.querySelector('#submit-form').addEventListener('submit', (e) => {
-            e.preventDefault();
+    const formData = Object.fromEntries(new FormData(e.target));
+    const qNumber = formData.qNumber - 1;
 
-            const formData = Object.fromEntries(new FormData(e.target));
-            const qNumber = formData.qNumber - 1;
+    const qBank_id = formData.qBank_id;
+    const answer = formData.examAnswer;
 
-            const qBank_id = formData.qBank_id;
-            const answer = formData.examAnswer;
-
-            // localStorage에서 기존 답 가져오기
-            const allAnswers = JSON.parse(localStorage.getItem('answers') || '[]');
+    // localStorage에서 기존 답 가져오기
+    const allAnswers = JSON.parse(localStorage.getItem("answers") || "[]");
 
             // 해당 문제 번호의 답 덮어쓰기
             allAnswers[qNumber] = { [qBank_id]: [answer] };
 
-            // 다시 저장
-            localStorage.setItem('answers', JSON.stringify(allAnswers));
+    // 다시 저장
+    localStorage.setItem("answers", JSON.stringify(allAnswers));
 
-            // 화면 갱신
-            const el = document.querySelector(`#qq_${qNumber + 1}`);
-            if (el) el.innerHTML = answer;
+    // 화면 갱신
+    const el = document.querySelector(`#qq_${qNumber + 1}`);
+    if (el) el.innerHTML = answer;
 
-            console.log("현재 저장 상태:", localStorage.getItem('answers'));
-        });
+    console.log("현재 저장 상태:", localStorage.getItem("answers"));
+  });
 
-        // 초기화 버튼
-        document.querySelector('#reset-button').addEventListener('click', (e) => {
-            e.preventDefault();
-            localStorage.removeItem('answers'); // 완전 삭제
-            console.log("초기화됨:", localStorage.getItem('answers'));
-            location.reload(); // 새로고침으로 테이블 초기상태 갱신
-        });
-        
-    </script>
+  // 초기화 버튼
+  document.querySelector("#reset-button").addEventListener("click", (e) => {
+    e.preventDefault();
+    localStorage.removeItem("answers"); // 완전 삭제
+    console.log("초기화됨:", localStorage.getItem("answers"));
+    location.reload(); // 새로고침으로 테이블 초기상태 갱신
+  });
+</script>
+
 </html>

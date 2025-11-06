@@ -1,68 +1,55 @@
-const tableBody = document.querySelector("tbody");
-const examId = window.location.pathname.split("/").pop(); // URL에서 examId 추출
+import { fetchExamineeData } from "./fetch-examinee.js";
+import { examineeStore } from "../stores/examinee-store.js";
+import { formatDate, html } from "../utils/index.js";
+import { banExaminee } from "./ban-examinee.js";
+import { renderExaminee } from "../components/render-examinee.js";
 
-async function fetchExamineeData() {
-  try {
-    const res = await fetch(`/admin/examinee/${examId}/data`);
-    const { success, data } = await res.json();
-    if (!success) return;
+const splitMap = {
+  normal: "#normal-list",
+  banned: "#ban-list",
+  suspicious: "#suspicious-list",
+};
 
-    renderTable(data);
-  } catch (err) {
-    console.error("데이터 불러오기 실패:", err);
-  }
-}
+const examId = window.location.pathname.split("/").pop();
 
-const renderTable = (data) => {
-  tableBody.innerHTML = data
-    .map(
-      (item) => /* html */`
-        <form>
-          <tr class="${item.test_status}">
-            <td>${item.candidate_id}</td>
-            <td>${item.username}</td>
-            <td>${item.ip_address}</td>
-            <td>${translateStatus(item.test_status)}</td>
-            <td>
-              <div class="progress-bar">
-                <div class="progress-fill" style="width: ${
-                  item.progress
-                }%"></div>
-                <span>${item.progress}%</span>
-              </div>
-            </td>
-            <td>${formatDate(item.logged_in_at)}</td>
-            <td><button class="ban-button" name="ban-${
-              item.user_id
-            }">퇴출</button></td>
-          </tr>
-        </form>
-      `
-    )
-    .join("");
-}
+/**
+ * 테이블 렌더링
+ * @param {Record<'normal' | 'banned' | 'suspicious', any[]>} dataMap
+ */
+const renderTables = (dataMap) => {
+  Object.entries(dataMap).forEach(([category, items]) => {
+    const tableBody = document.querySelector(splitMap[category]);
+    if (!tableBody) return;
 
-const translateStatus = (status) => {
-  switch (status) {
-    case "active":
-      return "응시 중";
-    case "submitted":
-      return "제출 완료";
-    case "not_tested":
-      return "미응시";
-    default:
-      return "미정";
-  }
-}
+    tableBody.innerHTML = ""; // 기존 행 초기화
+    const fragment = document.createDocumentFragment();
 
-const formatDate = (dateString) => {
-  const d = new Date(dateString);
-  const pad = (n) => n.toString().padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(
-    d.getHours()
-  )}:${pad(d.getMinutes())}`;
-}
+    items.forEach((item) => {
+      const row = renderExaminee(item, category);
+      fragment.appendChild(row);
+    });
 
-// 2초마다 갱신
-fetchExamineeData();
-setInterval(fetchExamineeData, 2000);
+    tableBody.appendChild(fragment);
+  });
+};
+
+/**
+ * 데이터 로드 및 주기적 갱신
+ */
+fetchExamineeData(examId);
+setInterval(() => fetchExamineeData(examId), 2000);
+
+/**
+ * store 업데이트 이벤트 수신
+ */
+document.addEventListener("examinee:update", (e) => {
+  const allData = e.detail; // rows 전체
+
+  // ✅ category별로 분리
+  const categorized = {
+    suspicious: allData.filter((v) => v.category === "suspicious"),
+    banned: allData.filter((v) => v.category === "banned"),
+    normal: allData.filter((v) => v.category === "normal"),
+  };
+  renderTables(categorized);
+});

@@ -14,11 +14,6 @@
             "date": 1762269037198,
             "name": "logs\\2025-11-05.log",
             "hash": "edb9bfa248bc7915fbafa186e30ea2b2975e94d40ff12c1663f123d670f847cd"
-        },
-        {
-            "date": 1762386743614,
-            "name": "logs\\2025-11-06.log",
-            "hash": "d3c4c515e98208bce1c4efe2aa425238fb4533893f86a6f6cb91ffcb3d36540b"
         }
     ],
     "hashType": "sha256"

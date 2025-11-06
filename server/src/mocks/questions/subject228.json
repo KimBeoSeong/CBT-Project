@@ -1,0 +1,15 @@
+{
+  "qBank_id": 28,
+  "title": "18",
+  "subject": "subject2",
+  "qType": "multiple",
+  "answer": "5",
+  "description": "객관식설명",
+  "qScore": "10",
+  "qname": "subject228",
+  "option1": "1",
+  "option2": "2",
+  "option3": "3",
+  "option4": "4",
+  "solution" : "이건 정답해설"
+}

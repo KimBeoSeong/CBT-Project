@@ -2,14 +2,20 @@ import { pool } from "../../libs/mysql.js";
 
 export const getExamineeSession = async (examId) => {
   const [rows] = await pool.query(/* sql */`
-    SELECT 
+    SELECT
+      es.session_id,
       ea.user_id,
       ea.candidate_id,
       eu.username,
       es.test_status,
       es.progress,
       es.logged_in_at,
-      es.ip_address
+      es.ip_address,
+      CASE
+        WHEN es.test_status = 'banned' THEN 'banned'
+        WHEN es.is_suspicious = 1 THEN 'suspicious'
+        ELSE 'normal'
+      END AS category
     FROM examinee_applies AS ea
     JOIN examinee_user AS eu 
       ON ea.user_id = eu.user_id
