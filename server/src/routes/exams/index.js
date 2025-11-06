@@ -8,6 +8,7 @@ import { applyCheckController, examListController } from "../../controllers/exam
 import { applyCompleteController, examCheckController } from "../../controllers/exams/exam-check-controller.js";
 import { getExamDetail } from "../../controllers/exams/get-exam-detail.js";
 import { getAllExams } from "../../controllers/exams/get-all-exams.js";
+import { deleteExamDetail } from "../../controllers/exams/delete-exam-detail.js";
 
 /**
  * 해당 라우터는 `/exams/*`로 접속
@@ -19,6 +20,9 @@ router.get('/examList', examListController);
 // 시험상세페이지
 router.get('/detail/:id', getExamDetail);
 // router.get('/examinfo/:id', getExamDetail);
+
+//시험삭제
+router.delete('/:id',deleteExamDetail);
 
 router.post('/examCheck', examCheckController);
 
