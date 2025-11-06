@@ -15,10 +15,12 @@ export const getExamDetail = async (req, res) => {
 
     //DB조회
     const [rows] = await pool.query("SELECT*FROM exam_session WHERE exam_id = ?", [examId])
+    const [examinees] = await pool.query("SELECT*FROM examinee_applies WHERE exam_id = ?", [examId])
 
-    if (rows.length === 0) {
+    if (rows.length === 0 ) {
       return res.status(404).json({ error: "해당 시험은 존재하지 않습니다" })
     }
+
     const exam = rows[0]
 
     //날짜 포맷처리
@@ -27,7 +29,7 @@ export const getExamDetail = async (req, res) => {
     exam.apply_end_date = format(new Date(exam.apply_end_date), "yyyy-MM-dd HH:mm")
 
     //ajx 요청에 json 응답
-    res.render("admin/exam-detail", { exam });
+    res.render("admin/exam-detail", { exam, examinees });
   }
   catch (err) {
     console.error("시험 세부정보 불러오기 오류:", err);
