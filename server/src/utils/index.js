@@ -94,9 +94,12 @@ export async function createJson(QQ) {
 
 //  문제 출력 함수
 export async function examQuestionsLoad(req, res) {
-  try {
-    const qNumber = Number(req.params.testqid || 1);
-    const examId = Number(req.params.examId);
+    try {
+        //임시 수험번호
+        const candidate_id = 1
+
+        const qNumber = Number(req.params.testqid || 1)
+        const examId = Number(req.params.examId);
 
     console.log("시험번호:", examId, "문제번호:", qNumber);
 
@@ -134,12 +137,12 @@ export async function examQuestionsLoad(req, res) {
     //const { title, qType, qScore, description } = data;
     //const pd = { title, qType, qScore, description };
 
-    res.render("test/examQuestionView.html", { pd, examId, qNumber });
-  } catch (err) {
-    console.log("examQuestionsLoad 오류:", err.message);
-    console.log(err);
-    res.status(500).send("문제를 불러오는 중 오류 발생");
-  }
+        res.render('test/examQuestionView.html', { pd, examId, qNumber ,candidate_id});
+    } catch (err) {
+        console.log('examQuestionsLoad 오류:', err.message);
+        console.log(err)
+        res.status(500).send('문제를 불러오는 중 오류 발생');
+    }
 }
 
 // export async function getExamAnswer(req,res) {

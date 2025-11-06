@@ -79,7 +79,7 @@
                 <table border="">
                     <tr align="center">
                         <td><input type="checkbox" id="totalCheck"></td>
-                        <td>번호</td>
+                        
                         <td>제목</td>
                         <td>시험 종류</td>
                         <td>문제유형</td>
@@ -88,7 +88,7 @@
                     {% for item in mainData %}
                     <tr align="center">
                         <td><input type="checkbox" class="itemCheck" name="ids" value="{{item.qBank_id}}"></td>
-                        <td>{{loop.index}}</td>
+                        
                         <td><a href="/questions/detail/{{item.qname}}/{{pd.nowpage}}">{{item.title}}</a></td>
                         <td>{{item.subject}}</td>
                         <td>{{item.qType}}</td>

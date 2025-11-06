@@ -12,12 +12,13 @@ import { readJsonFile } from '../../utils/index.js';
 import { deleteQuestion } from "#controllers/questions/delete.js";
 import { modifyForm } from "#controllers/questions/modifyform.js";
 import { modifyReg } from "#controllers/questions/modifyReg.js";
+import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
 
 
 const router = Router();
 
 // 상세 보기
-router.get('/detail/:qname/:nowpage', async (req, res) => {
+router.get('/detail/:qname/:nowpage',adminSessionMiddleware, async (req, res) => {
     const { qname, nowpage } = req.params;
     console.log('qname', qname)
     try {
@@ -29,31 +30,31 @@ router.get('/detail/:qname/:nowpage', async (req, res) => {
 });
 
 // 문제 등록 폼 이동
-router.get('/insert/:nowpage', (req, res) => {
+router.get('/insert/:nowpage',adminSessionMiddleware, (req, res) => {
     res.render('questions/insert.html', { nowpage: req.params.nowpage });
 });
 
 // 문제 등록 정보 전송
-router.post('/insert', insertQuestion);
+router.post('/insert',adminSessionMiddleware, insertQuestion);
 
 //  문제 일괄 삭제
-router.post('/deleteChecked', deleteQuestion);
+router.post('/deleteChecked',adminSessionMiddleware, deleteQuestion);
 
 //  문제 수정 폼 이동
-router.get('/modifyForm/:qname/:nowpage', modifyForm);
+router.get('/modifyForm/:qname/:nowpage',adminSessionMiddleware, modifyForm);
 
 //  문제 수정
-router.post('/modifyReg/:nowpage', modifyReg);
+router.post('/modifyReg/:nowpage', adminSessionMiddleware,modifyReg);
 
 // 문제 검색
-router.get('/searchQuestions', searchQuestions);
+router.get('/searchQuestions', adminSessionMiddleware, searchQuestions);
 
 
 // 문제 목록 보기 제일 밑에 두기
-router.get('/', getAllQuestions);
+router.get('/', adminSessionMiddleware, getAllQuestions);
 
 // 문제 목록 보기
-router.get('/:nowpage', getAllQuestions);
+router.get('/:nowpage', adminSessionMiddleware, getAllQuestions);
 
 
 

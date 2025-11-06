@@ -1,5 +1,5 @@
 {
-  "qBank_id": 10,
+  "qBank_id": "10",
   "title": "빈문제2",
   "subject": "subject1",
   "qType": "subjective",
@@ -7,5 +7,5 @@
   "description": "2",
   "qScore": "4",
   "qname": "subject110",
-  "solution" : "이건 정답해설"
+  "solution": "이건 정답해설"
 }
