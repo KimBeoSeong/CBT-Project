@@ -10,19 +10,16 @@ const STATUS = {
  * @param {string} endTime
  * @returns {string} HTML 버튼 문자열
  */
-export const entraceButton = (startTime, endTime) => {
+export const entranceButton = (startTime, endTime) => {
   const now = new Date();
 
   const start = new Date(startTime);
   const end = new Date(endTime);
-  const beforeEntry = new Date(
-    start.getTime() - 30 * 60 * 1000
-  );
 
   const state = [
     {
       key: "waiting",
-      condition: now >= beforeEntry && now < start,
+      condition: now < start,
       class: "btn-waiting",
     },
     {
@@ -39,9 +36,9 @@ export const entraceButton = (startTime, endTime) => {
 
   return `
     <button 
-      class="exam-btn ${state.class}" 
+      class="exam-btn ${state?.class}" 
     >
-      ${STATUS[state.key]}
+      ${STATUS[state?.key]}
     </button>
   `;
 };

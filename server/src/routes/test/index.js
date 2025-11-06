@@ -15,7 +15,7 @@ router.get('/examQuestionsLoad/:examId', loadExamQuestions)
 router.get('/examQuestionsLoad/:examId/:testqid', loadExamQuestions)
 
 
-//router.get('/:examId/questions', loadQuestions);
+// router.get('/:examId/questions', loadQuestions);
 
 router.post('/verify-code', verifyCode);
 

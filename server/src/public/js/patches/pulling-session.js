@@ -44,6 +44,7 @@ setInterval(() => fetchExamineeData(examId), 2000);
  */
 document.addEventListener("examinee:update", (e) => {
   const allData = e.detail; // rows 전체
+
   // ✅ category별로 분리
   const categorized = {
     suspicious: allData.filter((v) => v.category === "suspicious"),

@@ -1,7 +1,7 @@
 
 
 import { html } from "../utils/index.js";
-import { entraceButton } from "./entrace-button.js";
+import { entranceButton } from "./entrance-button.js";
 import { formatDate } from "../utils/index.js";
 
 const listTitle = [
@@ -40,7 +40,7 @@ export const testList = (data) => {
               <div>${formatDate(list.exam_start_time, "yyyy-MM-dd hh:mm")}</div>
               <div>${formatDate(list.exam_end_time, "yyyy-MM-dd hh:mm")}</div>
               <a href='/admin/monitor/${list.exam_id}'>
-                ${entraceButton(
+                ${entranceButton(
                   list.exam_start_time, list.exam_end_time
                 )}
               </a>
