@@ -1,3 +1,4 @@
+import { pool } from "../../libs/mysql.js";
 import { examList } from "../../mocks/exam-list.js";
 import { getExamPaper } from "../../utils/get-exam-paper.js";
 
@@ -6,24 +7,23 @@ import { getExamPaper } from "../../utils/get-exam-paper.js";
  * @param {import('express').Request} req
  * @param {import('express').Response} res
  */
-export const loadQuestions = (req, res) => {
-  const examId = Number(req.params.examId);
+export const loadQuestions = async (req, res) => {
+  const examId = Number(req.params.examId) || 1;
 
-  const examSession = examList.find((session) => session.exam_id === examId);
+  /** @type {[ExamSession[]]} */
+  const [rows] = await pool.query(/* sql */`
+    select * from exam_session where exam_id = ?
+  `, [examId]);
+
+  const examSession = rows[0];
 
   if (!examSession) {
     return res.json({ success: false, message: "일치하는 시험이 없음" });
   }
 
-  const examPaper = getExamPaper(examId);
-  if (examPaper.length === 0) {
-    return res.json({ success: false, message: "문제들 못 불러옴" });
-  }
-
   res.json({
     success: true,
     examSession,
-    examPaper,
     message: "정상적으로 불러옴",
   });
 };

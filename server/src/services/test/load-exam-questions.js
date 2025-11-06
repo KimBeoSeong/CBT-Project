@@ -15,10 +15,10 @@ export async function loadExamQuestions(req, res) {
       [examId]
     );
 
-    console.log(rows);
+    //console.log(rows);
 
     let bankIds = rows[0].bank_ids;
-    console.log("문제고유id 배열 :", bankIds);
+    //console.log("문제고유id 배열 :", bankIds);
 
     const qBankId = bankIds[qNumber - 1];
     console.log("문제고유id :", qBankId);

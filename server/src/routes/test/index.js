@@ -4,6 +4,7 @@ import { verifyCode } from "../../controllers/test/verify-code.js";
 import { examQuestionsLoad } from "../../utils/index.js";
 import { autoGrade } from '../../controllers/test/auto-grade.js'
 import { loadExamQuestions } from "../../services/test/load-exam-questions.js";
+import { loadQuestions } from "../../controllers/test/load-questions.js";
 
 /**
  * 해당 라우터는 `/test/*`로 접속
@@ -15,7 +16,7 @@ router.get('/examQuestionsLoad/:examId', loadExamQuestions)
 router.get('/examQuestionsLoad/:examId/:testqid', loadExamQuestions)
 
 
-// router.get('/:examId/questions', loadQuestions);
+router.get('/:examId/questions', loadQuestions);
 
 router.post('/verify-code', verifyCode);
 
