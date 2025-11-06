@@ -1,43 +1,40 @@
 <!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>examineeLogin</title>
-  </head>
-  <script>
-    function goToNextPage() {
-      // 다음 페이지로 이동
-      window.location.href = "/pages/examTerms";
-    }
 
-    window.onload = () => {
-      document.getElementById("compareCheck").onclick = (e) => {
-        e.preventDefault();
-        const inputNumber = document
-          .getElementById("ExamineeNumber")
-          .value.trim();
+<head>
+  <meta charset="UTF-8" />
+  <title>시험 로그인</title>
+</head>
 
-        if (inputNumber === "1234") {
-          goToNextPage();
-        } else {
-          alert("응시번호를 다시 확인해주세요.");
-        }
-      };
-    };
-  </script>
+<body>
+  {% if not loggedIn %}
+  <h2>시험 로그인</h2>
+  <label for="candidate_id">수험번호:</label>
+  <form id="loginForm" method="POST" action="/exams/userCheck">
+    <input type="text" id="candidate_id" name="candidate_id" required />
+    <button type="submit">로그인</button>
+  </form>
+  {% endif %}
+  <h2>신청내역확인</h2>
 
-  <body>
-    <h1>examineeLogin</h1>
-    <input
-      type="text"
-      id="ExamineeNumber"
-      name="ExamineeNumber"
-      placeholder="ExamineeNumber"
-    /><br />
-    <button type="submit" id="compareCheck" name="compareCheck">
-      시험시작
-    </button>
-    <!-- compare examineeDB with examineeNumber true? nextpage-->
-  </body>
+  {% if loggedIn %}
+      <ul>
+        <li>응시자명: {{ candidate.username }}</li>
+        <li>응시일자: {{ candidate.exam_date | formatDate }}</li>
+        <li>응시종목: {{ candidate.exam_name }}</li>
+        <li>시험번호: {{ candidate_id }}</li>
+      </ul>
+      <form method="GET" action="/exams/nextStep">
+        <button type="submit">다음</button>
+      </form>
+  {% else %}
+      <p style="color:red;">로그인 후 응시자 정보가 표시됩니다.</p>
+  {% endif %}
+
+  {% if message %}
+  <p style="color:red;">{{ message }}</p>
+  {% endif %}
+
+</body>
+
 </html>
