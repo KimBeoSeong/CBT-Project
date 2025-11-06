@@ -4,7 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>시험문제 출력 뷰</title>
-    <link rel="stylesheet" href="/public/css/exam-session.css" />
+    <style>
+      .container {
+        display: flex;
+
+        align-items: flex-start;
+        /* 상단 기준으로 정렬 */
+      }
+
+      .answerBar {
+        position: absolute;
+        right: 0;
+        top: 20px;
+      }
+
+      table[name="listTable"] {
+        border-collapse: collapse;
+
+        margin: 20px auto;
+        table-layout: fixed;
+        /* 각 칸 너비 균등 분배 */
+      }
+
+      table[name="listTable"] td {
+        width: 100px;
+        /* 한 줄에 5개 */
+        height: 80px;
+        /* 세로 크기 고정 */
+        border: 1px solid #999;
+        text-align: center;
+        vertical-align: middle;
+        box-sizing: border-box;
+      }
+    </style>
   </head>
 
   <body>
@@ -64,12 +96,19 @@
             <tr>
               <td>정답</td>
               <td>
-                <select name="examAnswer">
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                </select>
+                [
+                <label
+                  ><input type="radio" name="examAnswer" value="1" /> 1</label
+                >][
+                <label
+                  ><input type="radio" name="examAnswer" value="2" /> 2</label
+                >][
+                <label
+                  ><input type="radio" name="examAnswer" value="3" /> 3</label
+                >][
+                <label
+                  ><input type="radio" name="examAnswer" value="4" /> 4</label
+                >]
               </td>
 
               {%elif pd.qType == "array"%}
@@ -196,8 +235,11 @@
       </div>
     </div>
     <script type="module" src="/public/js/patches/load-session.js"></script>
+    <script type="module" src="/public/js/patches/trigger-timer.js"></script>
   </body>
   <script>
+    console.log("어플 아이디: ", "{{ application_id }}");
+
     window.addEventListener("DOMContentLoaded", () => {
       if (!localStorage.getItem("answers")) {
         const store = new Array(20).fill(null);
