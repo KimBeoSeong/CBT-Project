@@ -9,11 +9,11 @@ import { catchError, readJsonFile } from "../../utils/index.js";
 export async function loadExamQuestions(req, res) {
   try {
     // ✅ 1. 세션/파라미터 검증
-    const userId = req.session?.user?.userId;
+    const candidateId = req.session?.candidateId;
     const qNumber = Number(req.params.testqid || 1);
     const examId = Number(req.params.examId);
 
-    if (!userId || isNaN(examId)) {
+    if (!candidateId || isNaN(examId)) {
       return res
         .status(400)
         .send(catchError("잘못된 접근입니다. (세션 또는 시험 ID 누락)"));
@@ -21,8 +21,8 @@ export async function loadExamQuestions(req, res) {
 
     // ✅ 2. 응시자 신청 여부 확인
     const [applies] = await pool.query(
-      `SELECT * FROM examinee_applies WHERE exam_id = ? AND user_id = ?`,
-      [examId, userId]
+      `SELECT * FROM examinee_applies WHERE candidate_id = ?`,
+      [candidateId]
     );
 
     if (applies.length === 0) {
