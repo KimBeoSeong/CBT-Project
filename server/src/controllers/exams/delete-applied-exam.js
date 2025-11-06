@@ -8,7 +8,14 @@ export const deleteAppliedExam = async (req, res) => {
   }
 
   try {
-    await pool.query("DELETE FROM examinee_applies WHERE application_id = ?", [
+    await pool.query(
+      "DELETE FROM exam_status WHERE application_id = ?", [
+      applicationId,
+    ]);
+
+    // 2️⃣ 부모 삭제
+    await pool.query(
+      "DELETE FROM examinee_applies WHERE application_id = ?", [
       applicationId,
     ]);
 

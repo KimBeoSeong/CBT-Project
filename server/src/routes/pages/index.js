@@ -34,9 +34,6 @@ router.get("/infoMo", (req, res)=> res.render("main/my-pageModify"))
 
 router.post("/delete-apply", deleteAppliedExam);
 
-router.get("/my-page", (req, res) => res.render("main/my-page"));
-
-
 /**
  * 인증 관련 페이지
  */

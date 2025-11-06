@@ -9,6 +9,7 @@ import { formatTime } from "../utils/index.js";
  * @param {Date} examEnd - 시험 종료 시각
  */
 export const handleTimer = (socket, examStart, examEnd) => {
+    // 이후 매 1초마다 반복
   const startTime = examStart.getTime();
   const endTime = examEnd.getTime();
 
@@ -43,11 +44,10 @@ export const handleTimer = (socket, examStart, examEnd) => {
     }
   };
 
+  const interval = setInterval(sendTime, 1000);
+
   // ✅ 첫 호출 즉시 실행
   sendTime();
-
-  // 이후 매 1초마다 반복
-  const interval = setInterval(sendTime, 1000);
 
   socket.on("disconnect", () => clearInterval(interval));
 };

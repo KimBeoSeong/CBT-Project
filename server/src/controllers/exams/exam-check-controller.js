@@ -70,8 +70,8 @@ export const applyCompleteController = async (req, res) => {
     );
 
     await pool.query(
-      `insert into exam_status (exam_id, user_id, application_id) values (?, ?, ?)`,
-      [examId, userId, result.insertId]
+      `insert into exam_status (application_id) values (?)`,
+      [result.insertId]
     );
 
     res.json({ success: true, candidateId });
@@ -84,6 +84,7 @@ export const applyCompleteController = async (req, res) => {
       });
     }
 
+    console.error(err);
     logger.error(`Exam application error: ${err.message}`);
     res
       .status(500)

@@ -1,9 +1,10 @@
 import { pool } from "../../libs/mysql.js";
 import { logger } from "../../libs/winston.js";
+import { attachExamStatusLabels } from "../../services/exams/exam-status.js";
 
 export const getAllExams = async (req, res) => {
   try {
-    const [rows] = await pool.query(`
+    const [rows] = await pool.query(/* sql */ `
       SELECT 
         exam_id, 
         exam_name, 
@@ -11,22 +12,12 @@ export const getAllExams = async (req, res) => {
         apply_start_date, 
         apply_end_date, 
         exam_start_time, 
-        exam_end_time, 
-        status 
+        exam_end_time
       FROM exam_session
       ORDER BY apply_start_date ASC
     `);
 
-    const exams = rows.map((exam) => ({
-      ...exam,
-      statusLabel:
-        {
-          draft: "준비 중",
-          published: "접수 중",
-          closed: "종료됨",
-        }[exam.status] || "미정",
-    }));
-
+    const exams = attachExamStatusLabels(rows);
     const user = req.session?.user || null;
 
     res.render("exams/exam-list", { exams, user });
