@@ -27,7 +27,7 @@
       {% include "admin/admin-aside.html" %}
       <main>
         <h1>수험생 목록</h1>
-        <div style="margin-bottom: 10px;">
+        <div style="margin-bottom: 10px; float: right;">
           <label>
             이름/이메일 검색:
             <input type="text" id="search-keyword" placeholder="이름 또는 이메일 입력" oninput="applyFilters()">
@@ -57,7 +57,7 @@
               <td onclick="goExamineeInfo('{{examinee.user_id}}')">{{examinee.username}}</td>
               <td>{{examinee.email}}</td>
               <td>{{examinee.role}}</td>
-              <td id="ban-status{{examinee.user_id}}">{{examinee.status}}</td>
+              <td id="ban-status{{examinee.user_id}}">{{examinee.status | bannedLabel}}</td>
               <td>{{examinee.created_at | formatTime }}</td>
               <td>
                 <input 

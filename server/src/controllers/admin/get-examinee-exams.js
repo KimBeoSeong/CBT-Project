@@ -2,7 +2,7 @@ import { formatDate } from "date-fns";
 import { pool } from "../../libs/mysql.js";
 
 export const getExamineeExams = async (req, res) => {
-
+    const userId = req.session?.user?.userId;
 
   // 수험생 시험 목록
   let [examineeExams] = 
@@ -26,7 +26,7 @@ export const getExamineeExams = async (req, res) => {
                         ON ea.exam_id = ex.exam_id
                     LEFT JOIN examinee_user AS eu
                         ON ea.user_id = eu.user_id
-                    WHERE ea.user_id = ?;`, [req.params.userId]);
+                    WHERE ea.user_id = ?;`, [userId]);
 
   return examineeExams;
 };

@@ -19,6 +19,7 @@ export const getAllExams = async (req, res) => {
 
     // 내 시험신청 목록
     const myApplies = await getExamineeExams(req);
+    console.log(myApplies);
     
     // 신청 상태
     const now = new Date();
@@ -29,11 +30,11 @@ export const getAllExams = async (req, res) => {
       let status = '';
       if(now >= start && now <= end){
         status = '신청하기';
-        // for (const ma of myApplies) {
-        //   if(ma.exam_id == exam.exam_id){
-        //     status = '신청완료';
-        //   }
-        // }
+        for (const ma of myApplies) {
+          if(ma.exam_id == exam.exam_id){
+            status = '신청완료';
+          }
+        }
       }else if(now < start){
         status = '접수 전';
       }else{

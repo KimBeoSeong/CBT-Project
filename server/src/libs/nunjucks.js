@@ -33,6 +33,13 @@ env.addFilter("passedLabel", (passed) => {
   }
 });
 
+env.addFilter("bannedLabel", (status) => {
+  switch (status) {
+    case "active": return "활성";
+    case "banned": return "정지";
+  }
+});
+
 /**
  * 🕓 날짜 포맷 필터도 같이 등록 (선택)
  */
