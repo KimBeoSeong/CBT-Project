@@ -1,0 +1,15 @@
+{
+  "qBank_id": 126,
+  "title": "아래 중 글머리 기호(Bullet) 와 가장 관련이 깊은 기능은?",
+  "subject": "subject5",
+  "qType": "multiple",
+  "answer": "1",
+  "description": "아래 중 글머리 기호(Bullet) 와 가장 관련이 깊은 기능은?",
+  "qScore": "5",
+  "qname": "subject5126",
+  "option1": "문단 앞에 점, 그림 등 표시",
+  "option2": "문서 전체 글자 수 계산",
+  "option3": "문서를 다른 프로그램으로 변환",
+  "option4": "글자 간격을 강제로 일정하게 유지",
+  "solution": "-"
+}

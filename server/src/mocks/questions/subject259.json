@@ -1,0 +1,15 @@
+{
+  "qBank_id": 59,
+  "title": "조건부 서식을 적용하는 과정을 배열하시오.",
+  "subject": "subject2",
+  "qType": "array",
+  "answer": "4213",
+  "description": "조건부 서식을 적용하는 과정을 배열하시오.",
+  "qScore": "5",
+  "qname": "subject259",
+  "option1": "조건 설정",
+  "option2": "조건부 서식 클릭",
+  "option3": "규칙 관리 선택",
+  "option4": "범위 선택",
+  "solution": "-"
+}

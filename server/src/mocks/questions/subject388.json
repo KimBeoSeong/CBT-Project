@@ -1,0 +1,15 @@
+{
+  "qBank_id": 88,
+  "title": "다음은 정보 보안 교육/훈련 과정이다. 올바른 순서를 배열하시오.",
+  "subject": "subject3",
+  "qType": "array",
+  "answer": "1234",
+  "description": "다음은 정보 보안 교육/훈련 과정이다. 올바른 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject388",
+  "option1": "교육 계획 수립",
+  "option2": "교육 대상자 선정",
+  "option3": "교육 실행",
+  "option4": "효과 평가",
+  "solution": "-"
+}

@@ -1,0 +1,15 @@
+{
+  "qBank_id": 117,
+  "title": "웹사이트 내비게이션 설계 순서를 배열하시오.",
+  "subject": "subject4",
+  "qType": "array",
+  "answer": "2134",
+  "description": "웹사이트 내비게이션 설계 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject4117",
+  "option1": "페이지 흐름도 제작",
+  "option2": "정보 구조화",
+  "option3": "메뉴 그룹화",
+  "option4": "메인 메뉴 구성",
+  "solution": "-"
+}

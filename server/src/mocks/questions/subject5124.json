@@ -1,0 +1,15 @@
+{
+  "qBank_id": 124,
+  "title": "워드프로세서에서 문서를 저장할 때, 기존 문서를 덮어쓰지 않고 새로운 파일로 저장하는 기능은?",
+  "subject": "subject5",
+  "qType": "multiple",
+  "answer": "3",
+  "description": "워드프로세서에서 문서를 저장할 때, 기존 문서를 덮어쓰지 않고 새로운 파일로 저장하는 기능은?",
+  "qScore": "5",
+  "qname": "subject5124",
+  "option1": "불러오기",
+  "option2": "저장",
+  "option3": "다른 이름으로 저장",
+  "option4": "인쇄",
+  "solution": "-"
+}

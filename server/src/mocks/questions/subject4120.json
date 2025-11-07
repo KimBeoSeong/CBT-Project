@@ -1,0 +1,15 @@
+{
+  "qBank_id": 120,
+  "title": "웹사이트 폰트 적용 절차를 배열하시오.",
+  "subject": "subject4",
+  "qType": "array",
+  "answer": "2134",
+  "description": "웹사이트 폰트 적용 절차를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject4120",
+  "option1": "font-face 선언",
+  "option2": "폰트 파일 다운로드",
+  "option3": "CSS에서 class 또는 id에 적용",
+  "option4": "HTML 요소에 스타일 연결",
+  "solution": "-"
+}

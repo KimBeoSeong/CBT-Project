@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
+  </head>
+  <body>
+    <section class="content-container">
+      {% include "admin/admin-aside.html" %}
+      <main>
+        <h1>수험생 상세</h1>
+        <table border="" id="examinee-info">
+        
+        
+        </table>
+      </main>
+    </section>
+    <script>
+        (async () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        // 수험생 정보
+        const resExamineeInfo = await fetch(`/admin/examineeInfo?userId=${urlParams.get("userId")}`, {
+        method: "GET",
+        }).then((res) => res.json());
+
+        const { examineeInfo } = resExamineeInfo;
+
+        let template = `
+                <tr>
+                    <td>아이디</td>
+                    <td>이름</td>
+                    <td>이메일</td>
+                    <td>응시가능여부</td>
+                    <td>계정생성일자</td>
+                    <td>계정수정일자</td>
+                </tr>
+              `;
+
+        template += `<tr>
+                <td>${examineeInfo.id}</td>
+                <td>${examineeInfo.username}</td>
+                <td>${examineeInfo.email}</td>
+                <td>${examineeInfo.status}</td>
+                <td>${examineeInfo.created_at}</td>
+                <td>${examineeInfo.updated_at}</td>
+              </tr>
+            `;
+
+        document.querySelector('#examinee-info').innerHTML = template;
+        
+      })();
+    </script>
+  </body>
+</html>

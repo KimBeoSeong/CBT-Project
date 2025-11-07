@@ -20,7 +20,7 @@ import { connectRedis } from "./libs/redis.js";
 import { sessionMiddleware } from "./libs/express-session.js";
 import { connectSocket, socketHandler } from "./socket/index.js";
 
-const app = express();
+import app from './libs/nunjucks.js';
 
 app.set('trust proxy', true);
 
@@ -29,17 +29,12 @@ app.set('view engine', 'html');
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-nunjucks.configure(path.join(__dirname, 'views'), {
-  express: app,
-  watch: true,
-  autoescape: true,
-});
-
 const server = createServer(app);
 export const io = new Server(server);
 
 app.use('/public', express.static(path.join(__dirname, 'public')));
 
+//'post' : formdata parsing
 app.use(express.urlencoded({ extended: true }));
 
 app.use(sessionMiddleware);

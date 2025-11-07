@@ -1,0 +1,15 @@
+{
+  "qBank_id": 86,
+  "title": "다음은 백업 및 복구 절차를 나타낸 것이다. 순서를 올바르게 배열하시오.",
+  "subject": "subject3",
+  "qType": "array",
+  "answer": "3142",
+  "description": "다음은 백업 및 복구 절차를 나타낸 것이다. 순서를 올바르게 배열하시오.",
+  "qScore": "5",
+  "qname": "subject386",
+  "option1": "백업 수행",
+  "option2": "복구 테스트",
+  "option3": "백업 정책 수립",
+  "option4": "복구 계획 수립",
+  "solution": "-"
+}

@@ -1,0 +1,15 @@
+{
+  "qBank_id": 89,
+  "title": "다음은 로그 관리 과정이다. 순서를 배열하시오.",
+  "subject": "subject3",
+  "qType": "array",
+  "answer": "1234",
+  "description": "다음은 로그 관리 과정이다. 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject389",
+  "option1": "로그 수집",
+  "option2": "로그 저장",
+  "option3": "로그 분석",
+  "option4": "로그 삭제",
+  "solution": "-"
+}

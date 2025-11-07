@@ -1,0 +1,11 @@
+{
+  "qBank_id": 42,
+  "title": "엑셀에서 데이터를 정리하여 요약된 보고서를 만드는 기능은?",
+  "subject": "subject2",
+  "qType": "subjective",
+  "answer": "피벗테이블",
+  "description": "엑셀에서 데이터를 정리하여 요약된 보고서를 만드는 기능은?",
+  "qScore": "5",
+  "qname": "subject242",
+  "solution": "-"
+}

@@ -1,0 +1,15 @@
+{
+  "qBank_id": 4,
+  "title": "객체지향 기법에서 상위 클래스의 메소드와 속성을 하위 클 래스가 물려받는 것을 의미하는 것은?",
+  "subject": "subject1",
+  "qType": "multiple",
+  "answer": "4",
+  "description": "객체지향 기법에서 상위 클래스의 메소드와 속성을 하위 클\r\n래스가 물려받는 것을 의미하는 것은?",
+  "qScore": "5",
+  "qname": "subject14",
+  "option1": "Abstraction",
+  "option2": "Polymorphism",
+  "option3": "Encapsulation",
+  "option4": "Inheritance",
+  "solution": "-"
+}

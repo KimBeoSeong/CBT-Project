@@ -1,0 +1,15 @@
+{
+  "qBank_id": 53,
+  "title": "Excel에서 정렬 기능을 사용하는 순서를 배열하시오.",
+  "subject": "subject2",
+  "qType": "array",
+  "answer": "4213",
+  "description": "Excel에서 정렬 기능을 사용하는 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject253",
+  "option1": "정렬 기준 선택",
+  "option2": "정렬 버튼 클릭",
+  "option3": "정렬 옵션 설정",
+  "option4": "정렬할 데이터 선택",
+  "solution": "-"
+}

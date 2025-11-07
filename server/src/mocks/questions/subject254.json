@@ -1,0 +1,15 @@
+{
+  "qBank_id": 54,
+  "title": "시트 이름을 변경하는 과정을 배열하시오.",
+  "subject": "subject2",
+  "qType": "array",
+  "answer": "2413",
+  "description": "시트 이름을 변경하는 과정을 배열하시오.",
+  "qScore": "5",
+  "qname": "subject254",
+  "option1": "이름 입력",
+  "option2": "시트 탭 더블클릭",
+  "option3": "Enter 키로 확정",
+  "option4": "기존 이름 삭제",
+  "solution": "-"
+}

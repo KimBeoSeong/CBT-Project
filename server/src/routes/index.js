@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, urlencoded } from "express";
 
 // 페이지 렌더링 전용 라우터
 import pagesRouter from './pages/index.js';
@@ -32,16 +32,12 @@ router.use('/questions', questionsRouter);
 
 router.use('/test', testRouter);
 
+
+
 router.post('/examRegister', (req, res) => {
- // console.log(req.body);
   const registeredExams = [];
   const { enterExam, examStartDate, examEndDate, registerDate } = req.body;
 
-  //examConfigView에서 받은 값 여기서 처리.
-  // enterExam : "정보처리기능사"
-  // examEndDate : "2025-10-31T14:38"
-  // examStartDate : "2025-10-29T14:38"
-  // registerDate : "2025-10-02"
 
   const isDuplicate = registeredExams.some(
     exam =>

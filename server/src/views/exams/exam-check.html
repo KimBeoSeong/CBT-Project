@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>신청정보 확인 페이지</title>
+    <link rel="stylesheet" href="/public/css/index.css" />
+    <link rel="stylesheet" href="/public/css/exam-check.css" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  </head>
+
+  <body>
+    <header id="top-bar" class="top-bar"></header>
+    <script src="/public/js/components/header.js"></script>
+    <main class="exam-apply-container">
+      <h1>신청정보 확인 페이지</h1>
+
+      <section>
+        <h2>수험자 정보</h2>
+        <table class="exam-info-table">
+          <thead>
+            <tr>
+              <th>아이디</th>
+              <th>이름</th>
+              <th>이메일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ examineeInfo.id }}</td>
+              <td>{{ examineeInfo.username }}</td>
+              <td>{{ examineeInfo.email }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>신청시험 정보</h2>
+        <table class="exam-info-table">
+          <thead>
+            <tr>
+              <th>시험종류</th>
+              <th>시험명</th>
+              <th>시험코드</th>
+              <th>접수기간</th>
+              <th>시험일</th>
+              <th>응시시간</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ examInfo.subject_type }}</td>
+              <td>{{ examInfo.exam_name }}</td>
+              <td>{{ examInfo.exam_code }}</td>
+              <td>{{ examInfo.apply_start_date | formatDate }} ~ {{ examInfo.apply_end_date | formatDate }}</td>
+              <td>{{ examInfo.exam_start_time | formatTime }} ~ {{ examInfo.exam_end_time | formatTime }}</td>
+              <td>{{ examTime }}분</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="exam-actions">
+        <button
+          id="back-btn"
+          class="apply-btn"
+          onclick="location.href='/pages/exam-list/exam-apply?examNo={{ examInfo.exam_id }}'"
+        >
+          뒤로가기
+        </button>
+
+        <button
+          id="apply-complete-btn"
+          class="apply-btn enabled"
+          onclick="onApplyComplete('{{ examInfo.exam_id }}')"
+        >
+          신청완료
+        </button>
+      </div>
+    </main>
+
+    <script>
+      async function onApplyComplete(examId) {
+        try {
+          if (!confirm("정말로 시험을 신청하시겠습니까?")) return;
+
+          const response = await fetch("/exams/applyComplete", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              examId,
+              userId: "{{ examineeInfo.user_id }}",
+              examCode: "{{ examInfo.exam_code }}"
+            }),
+          }).then((res) => res.json());
+
+          if (!response.success) throw new Error(response.message);
+
+          alert(`신청이 완료되었습니다. 수험번호: ${response.candidateId}`);
+          location.href = "/pages/my-page";
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+    </script>
+  </body>
+</html>

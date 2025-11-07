@@ -1,0 +1,15 @@
+{
+  "qBank_id": 36,
+  "title": "액세스 쿼리 중 '요약 정보(집계)'를 계산하는 쿼리는?",
+  "subject": "subject2",
+  "qType": "multiple",
+  "answer": "3",
+  "description": "액세스 쿼리 중 '요약 정보(집계)'를 계산하는 쿼리는?",
+  "qScore": "5",
+  "qname": "subject236",
+  "option1": "선택 쿼리",
+  "option2": "매개변수 쿼리",
+  "option3": "크로스탭 쿼리",
+  "option4": "추가 쿼리",
+  "solution": "-"
+}

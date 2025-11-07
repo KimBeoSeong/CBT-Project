@@ -1,0 +1,15 @@
+{
+  "qBank_id": 32,
+  "title": "엑셀에서 조건에 맞는 셀 개수를 세는 함수는?",
+  "subject": "subject2",
+  "qType": "multiple",
+  "answer": "3",
+  "description": "엑셀에서 조건에 맞는 셀 개수를 세는 함수는?",
+  "qScore": "5",
+  "qname": "subject232",
+  "option1": "COUNT",
+  "option2": "COUNTA",
+  "option3": "COUNTIF",
+  "option4": "COUNTBLANK",
+  "solution": "-"
+}

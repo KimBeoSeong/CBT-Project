@@ -1,0 +1,15 @@
+{
+  "qBank_id": 115,
+  "title": "CSS를 적용하는 방법의 순서를 배열하시오.",
+  "subject": "subject4",
+  "qType": "array",
+  "answer": "2341",
+  "description": "CSS를 적용하는 방법의 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject4115",
+  "option1": "외부 CSS 연결",
+  "option2": "HTML 기본 구조 작성",
+  "option3": "CSS 파일 작성",
+  "option4": "태그에 class, id 지정",
+  "solution": "-"
+}

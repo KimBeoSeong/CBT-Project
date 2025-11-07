@@ -1,56 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>시험목록</title>
-    <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
-  </head>
-  <body>
-    <section class="content-container">
-      {%include "admin/admin-aside.html"%}
-      <main>
-        <h1>시험목록</h1>
-        <p>시험목록 나열하기</p>
-        <div id="data-result"></div>
-      </main>
-    </section>
-    <script>
-      (async () => {
-        const response = await fetch("/exams/examList", {
-          method: "POST",
-        }).then((res) => res.json());
 
-        const { data } = response;
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시험목록</title>
+  <link rel="stylesheet" href="/public/css/admin-dashboard.css" /><!-- css 적용하기-->
+</head>
 
-        for (const ee of data) {
-          console.log(ee);
-        }
+<body>
+  <section class="content-container">
+    {%include "admin/admin-aside.html"%}<!-- 사이드바 적용하기 -->
+    <main>
+      <h1>시험목록</h1>
+      <button id="register-btn">시험등록 하기</button>
+      
+      <div id="data-result"></div>
+    </main>
+  </section>
 
-        const template = data
-          .map(({ exam_id, exam_name, exam_date, status }) => {
-            return `
-              <div>응시날짜: ${exam_date}</div>
-              <div>
-                <div>시험이름: ${exam_name}</div>
-                <input type="button" id="apply-btn" name="${exam_id}" value="${status}">
-              </div>
-            `;
-          })
-          .join("<hr />");
+   <script>
+    // onclick 함수 정의
+    function goExamInfo(examId){
+      location.href = `/exams/detail/${examId}`;
+    }
+    (async () => {
+      try {
+        const res = await fetch("/exams/examList", { method: "GET" });
+        const { data } = await res.json();
+        const container = document.getElementById("data-result");
 
-        document.querySelector("#data-result").innerHTML = template;
+        let template = `
+          <table border="1">
+            <thead>
+              <tr>
+                <th>아이디</th>
+                <th>시험종류</th>
+                <th>시험명</th>
+                <th>시험코드</th>
+                <th>접수기간</th>
+                <th>시험일</th>
+                <th>신청상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${data.map(exam => `
+                <tr>
+                  <td>${exam.exam_id}</td>
+                  <td>${exam.subject_type}</td>
+                  <td onclick="goExamInfo(${exam.exam_id})">${exam.exam_name}</td>
+                  <td>${exam.exam_code}</td>
+                  <td>${exam.apply_start_date} ~ ${exam.apply_end_date}</td>
+                  <td>${exam.exam_start_time} ~ ${exam.exam_end_time}</td>
+                  <td>
+                    <input type="button" class="apply-btn" data-id="${exam.exam_id}" value="${exam.status}">
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
 
-        let applyBtns = document.querySelectorAll("#apply-btn");
+        container.innerHTML = template;
 
-        // 신청하기 버튼누르면 신청 페이지로 이동
-        applyBtns.forEach((btn) => {
-          if (btn.value == "시험등록")
+        // 신청 버튼 이벤트
+        document.querySelectorAll(".apply-btn").forEach(btn => {
+          if (btn.value === "published") { // 신청가능 상태
             btn.addEventListener("click", () => {
-              location.href = `/pages/examList/examApply?id=${btn.name}`;
+              location.href = `/pages/examList/examApply?examNo=${btn.dataset.id}`;
             });
+          }
         });
-      })();
-    </script>
-  </body>
+
+      } catch (err) {
+        console.error(err);
+      }
+    })();
+    // 시험등록 버튼 클릭 시
+    document.getElementById("register-btn").addEventListener("click",()=>{
+      location.href = "config"
+    })
+
+  </script>
+</body>
+
 </html>

@@ -1,0 +1,28 @@
+<div class="exam-card">
+  <div class="exam-card-header">
+    <div class="exam-info">
+      <h3 class="exam-name">{{ exam.exam_name }}</h3>
+      <div class="exam-type">{{ exam.subject_type }}</div>
+      <div class="exam-date">
+        응시날짜: {{ exam.exam_start_time | formatDate("yyyy.MM.dd") }}
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="exam-meta">
+    <div>
+      <strong>신청 시작:</strong> {{ exam.apply_start_date | formatDate("yy.MM.dd") }}
+    </div>
+    <div>
+      <strong>신청 마감:</strong> {{ exam.apply_end_date | formatDate("yy.MM.dd") }}
+    </div>
+  </div>
+
+  <div class="exam-actions">
+    <button class="apply-btn" onclick="location.href='/pages/exam-list'">
+      신청하기
+    </button>
+  </div>
+</div>

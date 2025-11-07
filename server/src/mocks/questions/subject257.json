@@ -1,0 +1,15 @@
+{
+  "qBank_id": 57,
+  "title": "엑셀에서 PDF로 저장하는 과정을 배열하시오.",
+  "subject": "subject2",
+  "qType": "array",
+  "answer": "2431",
+  "description": "엑셀에서 PDF로 저장하는 과정을 배열하시오.",
+  "qScore": "5",
+  "qname": "subject257",
+  "option1": "저장 버튼 클릭",
+  "option2": "파일 메뉴 클릭",
+  "option3": "형식 옵션에서 PDF 선택",
+  "option4": "다른 이름으로 저장 선택",
+  "solution": "-"
+}
