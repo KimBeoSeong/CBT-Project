@@ -6,6 +6,7 @@ export const getMyExamApplies = async (req, res) => {
   const [response] = await pool.query(`
     SELECT 
       application_id,
+      ea.exam_id,
       es.exam_name AS examName,
       es.apply_start_date AS applyDate,
       ea.candidate_id AS candidateId,
@@ -15,7 +16,7 @@ export const getMyExamApplies = async (req, res) => {
     WHERE user_id = ?
   `, [userId]);
 
-  console.log(response)
+  // console.log(response)
 
   return response;
 

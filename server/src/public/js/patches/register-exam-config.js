@@ -28,7 +28,7 @@ form.addEventListener("submit", async (e) => {
     applyStartDate: payload.applyStartDate,
     applyEndDate: payload.applyEndDate,
     examStartTime: payload.examTakenDate,
-    examEndTime: endTimeLocal.toLocaleString("sv-SE").replace(" ", "T"),
+    examEndTime: endTime.toLocaleString("sv-SE").replace(" ", "T"),
     questions,
   };
 

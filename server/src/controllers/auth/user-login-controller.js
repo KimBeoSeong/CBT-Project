@@ -22,7 +22,7 @@ export const userLoginController = async (req, res) => {
     /** @type {[ExamineeUser[]]} */
     const [rows] = await pool.query(/* sql */
       `SELECT 
-        user_id, id, username, password_hash, role, email 
+        user_id, id, username, password_hash, role, email, status
       FROM examinee_user WHERE id = ?`,
       [id]
     );
@@ -33,7 +33,7 @@ export const userLoginController = async (req, res) => {
         .json({ success: false, message: "일치하는 정보가 없습니다." });
     }
 
-    const { user_id, username, password_hash, role, email } = rows[0];
+    const { user_id, username, password_hash, role, email, status } = rows[0];
 
     const isMatch = await bcrypt.compare(password, password_hash);
     if (!isMatch) {
@@ -48,6 +48,7 @@ export const userLoginController = async (req, res) => {
       username,
       role,
       email,
+      status,
       loginAt: new Date(),
     };
 

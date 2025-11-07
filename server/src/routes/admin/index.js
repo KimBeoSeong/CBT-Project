@@ -3,14 +3,15 @@ import { Router } from "express";
 import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
 import { pool } from "../../libs/mysql.js";
 import { getAllQuestions } from "../../controllers/questions/list.js";
-import { getExamineesController } from "../../controllers/admin/get-examinees-controller.js";
-import { getExamineeInfo } from "../../controllers/admin/get-examinee-info.js";
+import { getExamineesList } from "../../controllers/admin/get-examinees-list.js";
+import { getExamineeDetail } from "../../controllers/admin/get-examinee-detail.js";
 import { putBannedController } from "../../controllers/admin/put-banned-controller.js";
 
 import { pullingAllTest } from "../../controllers/admin/pulling-all-test.js";
 import { loadExamineeSession } from "../../controllers/admin/load-examinee-session.js";
 import { getExamineeSession } from "../../services/admin/get-examinee-session.js";
 import { patchStatus } from "../../controllers/admin/patch-status.js";
+import { getExamineeExams } from "../../controllers/admin/get-examinee-exams.js";
 import { registerOnBan } from "../../controllers/admin/register-on-ban.js";
 import { registerExam } from "../../controllers/admin/register-exam.js";
 
@@ -75,17 +76,20 @@ router.get('/config', adminSessionMiddleware, (req, res) => {
   //res.send('fewfewfewfew')
 });
 
-router.get('/examinee', adminSessionMiddleware, (req, res) => {
-  res.render('admin/examinees-list');
+router.get('/examinee', adminSessionMiddleware, async (req, res) => {
+  const examinees = await getExamineesList(req, res);
+  
+  res.render('admin/examinees-list', { examinees });
 });
 
-router.get('/examinee/info', adminSessionMiddleware, (req, res) => {
-  res.render('admin/examinee-info');
+// 관리자 수험생 상세 페이지
+router.get('/examinee/detail/:userId', adminSessionMiddleware, async (req, res) => {
+  const examineeInfo = await getExamineeDetail(req, res);
+  const examineeExams = await getExamineeExams(req, res);
+  console.log(examineeExams);
+  
+  res.render('admin/examinee-detail', { examineeInfo, examineeExams});
 });
-
-router.get('/examineesList', adminSessionMiddleware, getExamineesController);
-
-router.get('/examineeInfo', adminSessionMiddleware, getExamineeInfo);
 
 router.put('/toggleBanned', adminSessionMiddleware, putBannedController);
 
