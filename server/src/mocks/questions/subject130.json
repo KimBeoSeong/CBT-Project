@@ -1,0 +1,15 @@
+{
+  "qBank_id": 30,
+  "title": "데이터베이스 정규화 단계",
+  "subject": "subject1",
+  "qType": "array",
+  "answer": "2413",
+  "description": "다음은 데이터베이스 정규화 단계이다. 정규화가 진행되는 올바른 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject130",
+  "option1": "제 3정규형(3NF)",
+  "option2": "제 1정규형(1NF)",
+  "option3": "BCNF",
+  "option4": "제 2정규형(2NF)",
+  "solution": "-"
+}

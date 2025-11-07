@@ -7,22 +7,19 @@ import { getExamineesList } from "../../controllers/admin/get-examinees-list.js"
 import { getExamineeDetail } from "../../controllers/admin/get-examinee-detail.js";
 import { putBannedController } from "../../controllers/admin/put-banned-controller.js";
 
-import { getActiveTest } from "../../controllers/test/get-active-test.js";
+import { pullingAllTest } from "../../controllers/admin/pulling-all-test.js";
 import { loadExamineeSession } from "../../controllers/admin/load-examinee-session.js";
 import { getExamineeSession } from "../../services/admin/get-examinee-session.js";
 import { patchStatus } from "../../controllers/admin/patch-status.js";
 import { getExamineeExams } from "../../controllers/admin/get-examinee-exams.js";
+import { registerOnBan } from "../../controllers/admin/register-on-ban.js";
+import { registerExam } from "../../controllers/admin/register-exam.js";
 
 /**
  * 해당 라우터는 `/admin/*`로 접속
  */
 
 const router = Router();
-
-router.post('/exam/register', (req, res) => {
-  console.log(req.body);
-  res.json({ message: '요청을 받았음' });
-});
 
 /**
  * `/admin/dashboard` 경로를 지나는 모든 하위 패스는 해당 미들웨어를 통과하게 됨
@@ -34,20 +31,24 @@ router.get('/dashboard', (req, res) => {
   res.render('admin/admin-dashboard');
 });
 
-router.get('/monitor', (req, res) => res.render('admin/monitor'));
+router.post('/exam/register', adminSessionMiddleware, registerExam);
 
-router.get('/monitor/:examId', loadExamineeSession);
+router.get('/monitor', adminSessionMiddleware, (req, res) => res.render('admin/monitor'));
 
-router.get('/get-test', getActiveTest);
+router.get('/monitor/:examId', adminSessionMiddleware, loadExamineeSession);
 
-router.get("/examinee/:examId/data", patchStatus);
+router.get('/get-test', adminSessionMiddleware, pullingAllTest);
+
+router.get("/examinee/:examId/data", adminSessionMiddleware, patchStatus);
+
+router.put('/examinee/:sessionId/ban/:userId', adminSessionMiddleware, registerOnBan);
 
 //수험생 정보
-router.get('/studentInfo', (req, res) => {
+router.get('/studentInfo', adminSessionMiddleware, (req, res) => {
   res.render('admin/studentInfo');
 });
 
-router.get('/get-students', async (req, res) => {
+router.get('/get-students', adminSessionMiddleware, async (req, res) => {
   console.log('요청 잘 받음');
   const [response] = await pool.query('select * from examinee_user');
 
@@ -59,10 +60,10 @@ router.get('/get-students', async (req, res) => {
 });
 
 //문제 조회
-router.get('/questions', getAllQuestions);
+router.get('/questions', adminSessionMiddleware, getAllQuestions);
 
 //관리자 시험목록
-router.get('/examlist', (req, res) => res.render('admin/admin-examlist'));
+router.get('/examlist', adminSessionMiddleware, (req, res) => res.render('admin/admin-examlist'));
 
 
 
@@ -70,20 +71,19 @@ router.get('/examlist', (req, res) => res.render('admin/admin-examlist'));
 
 
 // 시험등록
-router.get('/config', (req, res) => {
-  res.render('admin/exam-config');
+router.get('/config', adminSessionMiddleware, (req, res) => {
+  res.render('admin/exam-register');
   //res.send('fewfewfewfew')
 });
 
-router.get('/examinee', async (req, res) => {
+router.get('/examinee', adminSessionMiddleware, async (req, res) => {
   const examinees = await getExamineesList(req, res);
-  console.log(examinees);
   
   res.render('admin/examinees-list', { examinees });
 });
 
 // 관리자 수험생 상세 페이지
-router.get('/examinee/detail/:userId', async (req, res) => {
+router.get('/examinee/detail/:userId', adminSessionMiddleware, async (req, res) => {
   const examineeInfo = await getExamineeDetail(req, res);
   const examineeExams = await getExamineeExams(req, res);
   
@@ -91,7 +91,7 @@ router.get('/examinee/detail/:userId', async (req, res) => {
   res.render('admin/examinee-detail', { examineeInfo, examineeExams});
 });
 
-router.put('/toggleBanned', putBannedController);
+router.put('/toggleBanned', adminSessionMiddleware, putBannedController);
 
 router.get('/logout', (req, res) => {
   req.session.destroy((err) => {

@@ -3,8 +3,6 @@ document.querySelector('#code-field')?.addEventListener('submit', async (e) => {
 
   const codeField = Object.fromEntries(new FormData(e.target));
 
-  console.log(codeField);
-
   const response = await fetch('/test/verify-code', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },

@@ -4,15 +4,14 @@ import { logger } from "../../libs/winston.js";
 
 export const getExamsController = async (req, res) => {
   try {
-    const [rows] = await pool.query(`
+    const [rows] = await pool.query(/* sql */`
       SELECT 
         exam_id, 
         exam_name, 
         apply_start_date, 
         apply_end_date, 
         exam_start_time, 
-        exam_end_time, 
-        status 
+        exam_end_time
       FROM exam_session
       ORDER BY apply_start_date ASC
     `);

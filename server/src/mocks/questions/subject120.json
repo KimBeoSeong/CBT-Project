@@ -1,0 +1,11 @@
+{
+  "qBank_id": 20,
+  "title": "다음 내용이 설명하는 로그 파일은?",
+  "subject": "subject1",
+  "qType": "subjective",
+  "answer": "wtmp",
+  "description": "- 리눅스 시스템에서 사용자의 성공한 로그인/로그아웃 정보기록\r\n- 시스템의 종료/시작 시간 기록",
+  "qScore": "5",
+  "qname": "subject120",
+  "solution": "-"
+}

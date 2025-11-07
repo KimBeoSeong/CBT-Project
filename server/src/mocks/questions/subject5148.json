@@ -1,0 +1,15 @@
+{
+  "qBank_id": 148,
+  "title": "맞춤법/문법 검사 수행 절차.",
+  "subject": "subject5",
+  "qType": "array",
+  "answer": "2431",
+  "description": "맞춤법/문법 검사 수행 절차.",
+  "qScore": "5",
+  "qname": "subject5148",
+  "option1": "검사 실행",
+  "option2": "수정할 단어 선택",
+  "option3": "자동 교정 제안 확인",
+  "option4": "수정 적용",
+  "solution": "-"
+}

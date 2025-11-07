@@ -1,0 +1,15 @@
+{
+  "qBank_id": 113,
+  "title": "이미지 최적화 과정의 순서를 배열하시오.",
+  "subject": "subject4",
+  "qType": "array",
+  "answer": "4231",
+  "description": "이미지 최적화 과정의 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject4113",
+  "option1": "최종 포맷 저장",
+  "option2": "이미지 해상도 조정",
+  "option3": "이미지 압축",
+  "option4": "원본 이미지 불러오기",
+  "solution": "-"
+}

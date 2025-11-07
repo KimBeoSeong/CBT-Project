@@ -1,0 +1,15 @@
+{
+  "qBank_id": 119,
+  "title": "웹 반응형 디자인 제작 순서를 배열하시오.",
+  "subject": "subject4",
+  "qType": "array",
+  "answer": "3124",
+  "description": "웹 반응형 디자인 제작 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject4119",
+  "option1": "모바일 레이아웃 설계",
+  "option2": "CSS 미디어쿼리 작성",
+  "option3": "콘텐츠 우선 순위 정리",
+  "option4": "데스크탑 레이아웃 확장",
+  "solution": "-"
+}

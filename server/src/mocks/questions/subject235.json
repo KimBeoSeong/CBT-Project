@@ -1,0 +1,15 @@
+{
+  "qBank_id": 35,
+  "title": "엑셀에서 숫자 서식 #,### 은 무엇을 의미하는가?",
+  "subject": "subject2",
+  "qType": "multiple",
+  "answer": "2",
+  "description": "엑셀에서 숫자 서식 #,### 은 무엇을 의미하는가?",
+  "qScore": "5",
+  "qname": "subject235",
+  "option1": "소수점 자리 표시",
+  "option2": "천 단위 구분 표시",
+  "option3": "날짜 형태 표시",
+  "option4": "텍스트 표시",
+  "solution": "-"
+}

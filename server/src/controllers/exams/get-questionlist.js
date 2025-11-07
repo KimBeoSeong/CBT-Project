@@ -15,8 +15,7 @@ export const getExamQuestionList = async (req, res) => {
       "SELECT qBank_id, title, qType, qScore FROM question_bank WHERE subject = ?",
       [subject]
     );
-
-    console.log(rows); // 실제 데이터 확인
+    
     res.render("questions/searchExamQuestion.html", {
       questions: rows,
       subject,

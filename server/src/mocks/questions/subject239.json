@@ -1,0 +1,15 @@
+{
+  "qBank_id": "39",
+  "title": "액세스에서 \"관계(Relationship)\"를 설정할 때 기준이 되는 요소는?",
+  "subject": "subject2",
+  "qType": "multiple",
+  "answer": "2",
+  "description": "액세스에서 \"관계(Relationship)\"를 설정할 때 기준이 되는 요소는?",
+  "qScore": "5",
+  "qname": "subject239",
+  "option1": "레코드 수",
+  "option2": "기본키와 외래키",
+  "option3": "테이블 이름",
+  "option4": "보고서 개수",
+  "solution": "-"
+}

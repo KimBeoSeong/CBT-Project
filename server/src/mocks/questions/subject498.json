@@ -1,0 +1,15 @@
+{
+  "qBank_id": 98,
+  "title": "다음은 어떤 디자인 원리에 대한 설명인가?",
+  "subject": "subject4",
+  "qType": "multiple",
+  "answer": "3",
+  "description": "사용자가 사이트 이용 중 어떤 메뉴에 있는지 명확히 알 수 있게 하는 것이다.",
+  "qScore": "5",
+  "qname": "subject498",
+  "option1": "가독성",
+  "option2": "일관성",
+  "option3": "내비게이션",
+  "option4": "가시성",
+  "solution": "-"
+}

@@ -1,0 +1,11 @@
+{
+  "qBank_id": 79,
+  "title": "네트워크에 비정상적인 행동이 있는지 탐지하는 시스템은?",
+  "subject": "subject3",
+  "qType": "subjective",
+  "answer": "IDS",
+  "description": "네트워크에 비정상적인 행동이 있는지 탐지하는 시스템은?",
+  "qScore": "5",
+  "qname": "subject379",
+  "solution": "-"
+}

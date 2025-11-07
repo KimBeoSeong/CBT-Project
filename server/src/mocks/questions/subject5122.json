@@ -1,0 +1,15 @@
+{
+  "qBank_id": 122,
+  "title": "줄 간격을 조절할 수 있는 기능은 어느 메뉴에서 설정하는가?",
+  "subject": "subject5",
+  "qType": "multiple",
+  "answer": "1",
+  "description": "줄 간격을 조절할 수 있는 기능은 어느 메뉴에서 설정하는가?",
+  "qScore": "5",
+  "qname": "subject5122",
+  "option1": "서식",
+  "option2": "파일",
+  "option3": "보기",
+  "option4": "인쇄 미리보기",
+  "solution": "-"
+}

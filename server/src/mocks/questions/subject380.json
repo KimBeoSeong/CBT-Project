@@ -1,0 +1,11 @@
+{
+  "qBank_id": 80,
+  "title": "암호화하지 않은 패킷을 네트워크 상에서 가로채고 분석하는 행위를 무엇이라고 하는가?",
+  "subject": "subject3",
+  "qType": "subjective",
+  "answer": "스니핑",
+  "description": "암호화하지 않은 패킷을 네트워크 상에서 가로채고 분석하는 행위를 무엇이라고 하는가?",
+  "qScore": "5",
+  "qname": "subject380",
+  "solution": "-"
+}

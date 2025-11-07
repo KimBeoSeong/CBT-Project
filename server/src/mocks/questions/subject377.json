@@ -1,0 +1,11 @@
+{
+  "qBank_id": 77,
+  "title": "공개키와 개인키를 이용하여 암호화 및 전자서명을 수행하는 기반 체계를 무엇이라고 하는가?",
+  "subject": "subject3",
+  "qType": "subjective",
+  "answer": "PKI",
+  "description": "공개키와 개인키를 이용하여 암호화 및 전자서명을 수행하는 기반 체계를 무엇이라고 하는가?",
+  "qScore": "5",
+  "qname": "subject377",
+  "solution": "-"
+}

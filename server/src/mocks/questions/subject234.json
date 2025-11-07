@@ -1,0 +1,15 @@
+{
+  "qBank_id": 34,
+  "title": "액세스에서 기본키(Primary Key)의 특징으로 옳지 않은 것은?",
+  "subject": "subject2",
+  "qType": "multiple",
+  "answer": "4",
+  "description": "액세스에서 기본키(Primary Key)의 특징으로 옳지 않은 것은?",
+  "qScore": "5",
+  "qname": "subject234",
+  "option1": "중복될 수 없다",
+  "option2": "NULL 값을 가질 수 없다",
+  "option3": "레코드를 고유하게 식별한다",
+  "option4": "하나의 테이블에 여러 개 설정 가능하다",
+  "solution": "-"
+}

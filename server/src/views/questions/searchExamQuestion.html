@@ -1,14 +1,19 @@
-<table border="1">
-    <tr>
-        <td>{{ subject }} 시험의 문제 목록</td>
-    </tr>
-    {% for item in questions %}
-    <tr align="center">
-        <td>{{item.qBank_id}}</td>
-        <td>{{item.title}}</td>
-        <td>{{item.qType}}</td>
-        <td>{{item.qScore}}</td>
-        
-    </tr>
-    {% endfor %}
-</table>
+{% if questions.length > 0 %}
+  {% for q in questions %}
+  <div class="question-card">
+    <h1>{{ q.qBank_id }}</h1>
+    <h4>{{ q.title }}</h4>
+    <p>
+      {% if q.qType == "multiple" %}
+      객관식
+      {% elif q.qType == "subjective" %}
+      주관식
+      {% else %}
+      배열형
+      {% endif %}
+                        | 배점 {{ q.qScore }}</p>
+  </div>
+  {% endfor %}
+{% else %}
+  <p>등록된 문제가 없습니다.</p>
+{% endif %}

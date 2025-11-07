@@ -11,8 +11,6 @@ import { pool } from "../../libs/mysql.js";
 export const adminLoginController = async (req, res) => {
   const { id, password } = req.body;
 
-  console.log(id, password);
-
   /** @type {[Admin[]]} */
   const [rows] = await pool.query("select * from admin where id = ?", [id]);
 

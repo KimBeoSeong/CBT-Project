@@ -10,12 +10,72 @@ export const insertQuestion = async (req, res) => {
     console.log(req.body)
     const { title, subject,qType ,qAnswer,qScore, description,solution } = req.body;
     let answer = qAnswer;
-    if (qType === "array") {
-        const { answer1, answer2, answer3 } = req.body;
-        answer = qAnswer + answer1 + answer2 + answer3;
+
+    
+    let requiredFields = { 
+        제목: title, 
+        과목: subject, 
+        문제유형: qType, 
+        정답: qAnswer, 
+        배점: qScore, 
+        문제설명: description, 
+        해설: solution
+    };
+    let option1, option2, option3, option4;
+    let questionData;
+    if (qType === "multiple") {
+            const { m_option1, m_option2, m_option3, m_option4 } = req.body;
+            option1 = m_option1;
+            option2 = m_option2;
+            option3 = m_option3;
+            option4 = m_option4;
+            Object.assign(requiredFields, {
+                보기1: m_option1,
+                보기2: m_option2,
+                보기3: m_option3,
+                보기4: m_option4
+            });
+            
+        }
+        else if (qType === "array") {
+            const { answer1, answer2, answer3 } = req.body;
+            
+            const { a_option1, a_option2, a_option3, a_option4 } = req.body;
+            option1 = a_option1;
+            option2 = a_option2;
+            option3 = a_option3;
+            option4 = a_option4;
+            Object.assign(requiredFields, {
+                보기1: a_option1,
+                보기2: a_option2,
+                보기3: a_option3,
+                보기4: a_option4,
+                정답1: qAnswer,
+                정답2: answer1,
+                정답3: answer2,
+                정답4: answer3
+            });
+            answer = qAnswer + answer1 + answer2 + answer3;
+        }
+        else {
+            console.log("주관식이라 여기 지나감")
+        }
+
+    const missing = Object.entries(requiredFields)
+        .filter(([_, value]) => !value || value.trim() === '')
+        .map(([key]) => key);
+
+    if (missing.length > 0) {
+        // 클라이언트로 경고창 스크립트를 바로 응답
+        return res.send(`
+            <script>
+                alert("다음 항목이 입력되지 않았습니다: ${missing.join(', ')}");
+                history.back();
+            </script>
+        `);
     }
     
-    if (!title) return res.send('제목을 입력하세요.');
+
 
     try {
         const [result] = await pool.query(
@@ -30,34 +90,21 @@ export const insertQuestion = async (req, res) => {
       qname,
       insertId,
     ]);
-
+    //문제 유형에 따라 json파일에 들어갈 내용 구분
+    if(qType === "multiple"){
+        questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution};
+    }
+    else if(qType === "array"){
+        questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution };
+    }
+    else{
+        questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname ,solution};
+    }
+        
 
         
 
-        let option1, option2, option3, option4;
-        let questionData;
-
-        if (qType === "multiple") {
-            const { m_option1, m_option2, m_option3, m_option4 } = req.body;
-            option1 = m_option1;
-            option2 = m_option2;
-            option3 = m_option3;
-            option4 = m_option4;
-
-            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution};
-        }
-        else if (qType === "array") {
-            const { a_option1, a_option2, a_option3, a_option4 } = req.body;
-            option1 = a_option1;
-            option2 = a_option2;
-            option3 = a_option3;
-            option4 = a_option4;
-
-            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution };
-        }
-        else {
-            questionData = { qBank_id:insertId, title, subject, qType, answer, description, qScore, qname ,solution};
-        }
+        
 
         await createJson(questionData);
 

@@ -1,15 +1,15 @@
 {
   "qBank_id": 1,
-  "title": "안녕",
+  "title": "User Interface 설계 시 오류 메시지나 경고에 관한 지침으로 가장 거리가 먼 것은?",
   "subject": "subject1",
   "qType": "multiple",
   "answer": "4",
-  "description": "",
-  "qScore": "2",
+  "description": "User Interface 설계 시 오류 메시지나 경고에 관한 지침으로\r\n가장 거리가 먼 것은?",
+  "qScore": "5",
   "qname": "subject11",
-  "option1": "사과",
-  "option2": "바나나",
-  "option3": "배",
-  "option4": "이빨",
-  "solution": "몰라"
+  "option1": "메시지는 이해하기 쉬워야 한다",
+  "option2": "오류로부터 회복을 위한 구체적인 설명이 제공되어야 한 다",
+  "option3": "오류로 인해 발생 될 수 있는 부정적인 내용을 적극적으 로 사용자들에게 알려야 한다.",
+  "option4": "소리나 색의 사용을 줄이고 텍스트로만 전달하도록 한다",
+  "solution": "소리나 색의 사용을 줄이고 텍스트로만 전달하도록 한다"
 }

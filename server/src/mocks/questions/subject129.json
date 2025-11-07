@@ -1,0 +1,15 @@
+{
+  "qBank_id": 29,
+  "title": "소프트웨어 개발 과정 순서",
+  "subject": "subject1",
+  "qType": "array",
+  "answer": "2143",
+  "description": "다음은 소프트웨어 개발 생명주기(SDLC)의 주요 활동이다. 올바른 수행 순서대로 배열하시오.",
+  "qScore": "5",
+  "qname": "subject129",
+  "option1": "시스템 설계",
+  "option2": "타당성 분석",
+  "option3": "유지보수",
+  "option4": "구현 및 테스트",
+  "solution": "-"
+}

@@ -1,0 +1,15 @@
+{
+  "qBank_id": 62,
+  "title": "다음 중 비대칭키(공개키) 암호화 방식의 특징으로 올바른 것은?",
+  "subject": "subject3",
+  "qType": "multiple",
+  "answer": "3",
+  "description": "다음 중 비대칭키(공개키) 암호화 방식의 특징으로 올바른 것은?",
+  "qScore": "5",
+  "qname": "subject362",
+  "option1": "암복호화에 동일한 키 사용",
+  "option2": "속도가 대칭키보다 빠르다",
+  "option3": "키 분배 문제를 해결할 수 있다",
+  "option4": "대량 데이터 암호화에 적합하다",
+  "solution": "-"
+}

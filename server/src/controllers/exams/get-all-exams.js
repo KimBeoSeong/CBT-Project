@@ -1,10 +1,11 @@
 import { pool } from "../../libs/mysql.js";
 import { logger } from "../../libs/winston.js";
+import { attachExamStatusLabels } from "../../services/exams/exam-status.js";
 import { getExamineeExams } from "../admin/get-examinee-exams.js";
 
 export const getAllExams = async (req, res) => {
   try {
-    const [rows] = await pool.query(`
+    const [rows] = await pool.query(/* sql */ `
       SELECT 
         exam_id, 
         exam_name, 
@@ -46,6 +47,7 @@ export const getAllExams = async (req, res) => {
       }
     });
 
+    // const exams = attachExamStatusLabels(rows);
     const user = req.session?.user || null;
     
     res.render("exams/exam-list", { exams, user });

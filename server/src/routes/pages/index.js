@@ -35,9 +35,6 @@ router.get("/infoMo", (req, res)=> res.render("main/my-pageModify"))
 
 router.post("/delete-apply", deleteAppliedExam);
 
-router.get("/my-page", (req, res) => res.render("main/my-page"));
-
-
 /**
  * 인증 관련 페이지
  */
@@ -77,7 +74,7 @@ router.get('/examinee/login', (req,res)=> res.render('test/examineeLogin'));
 
 router.get('/examTerms', (req, res) => res.render('test/examTerms'));
 
-router.get('/test/page', (req, res) => res.render('test/test-page'));
+// router.get('/test/page', (req, res) => res.render('test/test-page'));
 
 router.get('/examAwait', (req,res)=> res.render('test/examAwait'));
 

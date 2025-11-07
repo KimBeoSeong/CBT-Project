@@ -25,12 +25,12 @@ export const createSession = async (session) => {
       insert into exam_session (
         subject_type,
         exam_name,
-        exam_code
+        exam_code,
         apply_start_date, 
         apply_end_date,
         exam_start_time, 
         exam_end_time
-      ) values (?, ?, ?, ?, ?, ?)
+      ) values (?, ?, ?, ?, ?, ?, ?)
     `,
       [
         subject_type,
@@ -48,6 +48,7 @@ export const createSession = async (session) => {
     );
     return result.insertId;
   } catch (err) {
+    console.error(err);
     logger.error("❌ 시험 세션 생성 실패:", err.message);
     throw new Error("서버 오류로 시험 세션 생성에 실패했습니다.");
   }

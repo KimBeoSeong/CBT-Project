@@ -1,0 +1,11 @@
+{
+  "qBank_id": 19,
+  "title": "다음이 설명하는 IT 기술은?",
+  "subject": "subject1",
+  "qType": "subjective",
+  "answer": "Docker",
+  "description": "- 컨테이너 응용프로그램의 배포를 자동화하는 오픈소스 엔진이다.\r\n- 소프트웨어 컨테이너 안에 응용 프로그램들을 배치시키는 일을 자동화해 주는 오픈 소스 프로젝트이자 소프트웨어로 볼 수 있다.",
+  "qScore": "5",
+  "qname": "subject119",
+  "solution": "-"
+}

@@ -1,0 +1,15 @@
+{
+  "qBank_id": 129,
+  "title": "문서를 인쇄하기 전에 실제 출력 형태를 확인하는 기능은?",
+  "subject": "subject5",
+  "qType": "multiple",
+  "answer": "2",
+  "description": "문서를 인쇄하기 전에 실제 출력 형태를 확인하는 기능은?",
+  "qScore": "5",
+  "qname": "subject5129",
+  "option1": "화면 보기",
+  "option2": "인쇄 미리보기",
+  "option3": "문서 보호",
+  "option4": "찾아 바꾸기",
+  "solution": "-"
+}

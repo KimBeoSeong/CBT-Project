@@ -1,0 +1,15 @@
+{
+  "qBank_id": 128,
+  "title": "머리글(Header)에 대한 설명으로 옳지 않은 것은?",
+  "subject": "subject5",
+  "qType": "multiple",
+  "answer": "2",
+  "description": "머리글(Header)에 대한 설명으로 옳지 않은 것은?",
+  "qScore": "5",
+  "qname": "subject5128",
+  "option1": "각 페이지 상단에 반복 적용된다.",
+  "option2": "페이지마다 서로 다른 내용을 넣을 수 없다.",
+  "option3": "페이지 번호를 넣을 수 있다.",
+  "option4": "문서 전체의 정보를 나타낼 수 있다.",
+  "solution": "-"
+}

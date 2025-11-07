@@ -1,0 +1,15 @@
+{
+  "qBank_id": 33,
+  "title": "피벗테이블에서 사용할 수 없는 기능은?",
+  "subject": "subject2",
+  "qType": "multiple",
+  "answer": "4",
+  "description": "피벗테이블에서 사용할 수 없는 기능은?",
+  "qScore": "5",
+  "qname": "subject233",
+  "option1": "행/열 필드 변경",
+  "option2": "슬라이서 추가",
+  "option3": "조건부 서식 적용",
+  "option4": "외부데이터 가져오기",
+  "solution": "-"
+}

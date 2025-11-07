@@ -1,0 +1,15 @@
+{
+  "qBank_id": 143,
+  "title": "워드프로세서 인쇄 시 설정 과정의 순서를 배열하시오.",
+  "subject": "subject5",
+  "qType": "array",
+  "answer": "2143",
+  "description": "워드프로세서 인쇄 시 설정 과정의 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject5143",
+  "option1": "인쇄 범위 설정",
+  "option2": "프린터 선택",
+  "option3": "매수 지정",
+  "option4": "인쇄 실행",
+  "solution": "-"
+}
