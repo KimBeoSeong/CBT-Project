@@ -14,6 +14,7 @@ export const adminLoginController = async (req, res) => {
   /** @type {[Admin[]]} */
   const [rows] = await pool.query("select * from admin where id = ?", [id]);
 
+
   if (rows.length === 0) {
     return res.json({
       success: false,
@@ -22,7 +23,6 @@ export const adminLoginController = async (req, res) => {
   }
 
   const { user_id, password_hash, role } = rows[0];
-
   const match = await bcrypt.compare(password, password_hash);
   if (!match) {
     return res.json({

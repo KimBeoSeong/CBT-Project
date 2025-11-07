@@ -11,6 +11,7 @@ import { getAllExams } from "../../controllers/exams/get-all-exams.js";
 import { examAuthentication } from "../../controllers/auth/exams-authentication.js"
 
 // import { examLoginCheck} from "../../controllers/auth/exams-authentication.js"
+import { deleteExamDetail } from "../../controllers/exams/delete-exam-detail.js";
 
 /**
  * 해당 라우터는 `/exams/*`로 접속
@@ -33,11 +34,12 @@ router.get('/nextStep', (req, res) => {
 router.get('/examList', examListController);
 
 // 시험상세페이지
-router.get('/detail', (req, res) => {
-  res.render('admin/exam-detail');
-});
+router.get('/detail/:id', getExamDetail);
+// router.get('/examinfo/:id', getExamDetail);
 
 // router.get('/examinfo/:id', getExamDetail);
+//시험삭제
+router.delete('/:id',deleteExamDetail);
 
 router.post('/examCheck', examCheckController);
 
