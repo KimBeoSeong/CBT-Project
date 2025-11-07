@@ -1,6 +1,6 @@
 import { pool } from "../../libs/mysql.js";
 import { logger } from "../../libs/winston.js";
-import { attachExamStatusLabels } from "../../services/exams/exam-status.js";
+import { getMyExamApplies } from "./get-my-exam-applies.js";
 
 export const getAllExams = async (req, res) => {
   try {
@@ -14,12 +14,39 @@ export const getAllExams = async (req, res) => {
         exam_start_time, 
         exam_end_time
       FROM exam_session
-      ORDER BY apply_start_date ASC
+      ORDER BY apply_start_date DESC
     `);
 
-    const exams = attachExamStatusLabels(rows);
-    const user = req.session?.user || null;
+    // 내 시험신청 목록
+    const myApplies = await getMyExamApplies(req);
+    
+    // 신청 상태
+    const now = new Date();
+    const exams = rows.map((exam) => {
+      const start = new Date(exam.apply_start_date);
+      const end = new Date(exam.apply_end_date);
 
+      let status = '';
+      if(now >= start && now <= end){
+        status = '신청하기';
+        for (const ma of myApplies) {
+          if(ma.exam_id == exam.exam_id){
+            status = '신청완료';
+          }
+        }
+      }else if(now < start){
+        status = '접수 전';
+      }else{
+        status = '접수마감';
+      }
+      return{
+        ...exam,
+        status,
+      }
+    });
+
+    const user = req.session?.user || null;
+    
     res.render("exams/exam-list", { exams, user });
   } catch (err) {
     logger.error("Get exams error", err);
