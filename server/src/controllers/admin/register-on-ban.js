@@ -23,13 +23,11 @@ export const registerOnBan = async (req, res) => {
       /* sql */ `
         UPDATE exam_status 
         SET 
-          test_status = ?, 
-          score = ?, 
-          correctly_answered = ?, 
-          finished_at = ?
+          status = ?, 
+          score = ?
         WHERE session_id = ?
       `,
-      ["banned", 0, 0, now, sessionId]
+      ["banned", 0, sessionId]
     );
 
     if (updateExamStatus.affectedRows === 0) {

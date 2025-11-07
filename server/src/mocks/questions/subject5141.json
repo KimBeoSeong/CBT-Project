@@ -1,0 +1,15 @@
+{
+  "qBank_id": 141,
+  "title": "문서 작성 과정의 올바른 순서를 배열하시오.",
+  "subject": "subject5",
+  "qType": "array",
+  "answer": "1324",
+  "description": "문서 작성 과정의 올바른 순서를 배열하시오.",
+  "qScore": "5",
+  "qname": "subject5141",
+  "option1": "문서 작성",
+  "option2": "문서 편집",
+  "option3": "문서 저장",
+  "option4": "문서 출력",
+  "solution": "-"
+}

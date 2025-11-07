@@ -1,0 +1,15 @@
+{
+  "qBank_id": 40,
+  "title": "엑셀에서 시트 전체 선택 단축키는?",
+  "subject": "subject2",
+  "qType": "multiple",
+  "answer": "1",
+  "description": "엑셀에서 시트 전체 선택 단축키는?",
+  "qScore": "5",
+  "qname": "subject240",
+  "option1": "Ctrl + A",
+  "option2": "Ctrl + Shift + A",
+  "option3": "Ctrl + S",
+  "option4": "Ctrl + Home",
+  "solution": "-"
+}

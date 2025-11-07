@@ -1,15 +1,15 @@
 {
   "qBank_id": 7,
-  "title": "객관식예시",
+  "title": "다음의 설명에 해당하는 언어는?",
   "subject": "subject1",
   "qType": "multiple",
-  "answer": "4",
-  "description": "객관식이에용",
-  "qScore": "20",
+  "answer": "3",
+  "description": "객체 지향 시스템을 개발할때 산출물을 명세화,시각화,문서화하는데 사용된다.\r\n즉, 개발하는 시스템을 이해하기 쉬운 형태로 표현하여 분석가,의뢰인,설계자가 효율적인 의사소통을 할 수 있게 해준다. 따라서, 개발 방법론이나 개발 프로세스가 아니라 표준화된 모델링 언어이다.",
+  "qScore": "5",
   "qname": "subject17",
-  "option1": "1",
-  "option2": "2131",
-  "option3": "22",
-  "option4": "33",
-  "solution" : "이건 정답해설"
+  "option1": "JAVA",
+  "option2": "C",
+  "option3": "UML",
+  "option4": "Python",
+  "solution": "-"
 }

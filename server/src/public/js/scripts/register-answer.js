@@ -1,0 +1,25 @@
+// 제출 이벤트
+document.querySelector("#submit-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const formData = Object.fromEntries(new FormData(e.target));
+  const qNumber = formData.qNumber - 1;
+
+  const qBank_id = formData.qBank_id;
+  const answer = formData.examAnswer;
+
+  // localStorage에서 기존 답 가져오기
+  const allAnswers = JSON.parse(localStorage.getItem("answers") || "[]");
+
+  // 해당 문제 번호의 답 덮어쓰기
+  allAnswers[qNumber] = { [qBank_id]: [answer] };
+
+  // 다시 저장
+  localStorage.setItem("answers", JSON.stringify(allAnswers));
+
+  // 화면 갱신
+  const el = document.querySelector(`#qq_${qNumber + 1}`);
+  if (el) el.innerHTML = answer;
+
+  console.log("현재 저장 상태:", localStorage.getItem("answers"));
+});

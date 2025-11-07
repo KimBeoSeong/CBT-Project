@@ -1,0 +1,15 @@
+{
+  "qBank_id": 127,
+  "title": "표(테이블)를 삽입하는 주요 목적은?",
+  "subject": "subject5",
+  "qType": "multiple",
+  "answer": "2",
+  "description": "표(테이블)를 삽입하는 주요 목적은?",
+  "qScore": "5",
+  "qname": "subject5127",
+  "option1": "문서를 자동으로 보안 처리하기 위함",
+  "option2": "데이터를 체계적으로 정리하기 위함",
+  "option3": "글꼴을 빠르게 적용하기 위함",
+  "option4": "문서 크기를 줄이기 위함",
+  "solution": "-"
+}

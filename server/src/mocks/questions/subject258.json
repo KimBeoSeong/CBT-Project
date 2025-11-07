@@ -1,0 +1,15 @@
+{
+  "qBank_id": 58,
+  "title": "SUM 함수로 합계를 구하는 과정을 배열하시오.",
+  "subject": "subject2",
+  "qType": "array",
+  "answer": "2341",
+  "description": "SUM 함수로 합계를 구하는 과정을 배열하시오.",
+  "qScore": "5",
+  "qname": "subject258",
+  "option1": "괄호 닫고 Enter",
+  "option2": "합계를 입력할 셀 선택",
+  "option3": "=SUM( 입력",
+  "option4": "범위 선택",
+  "solution": "-"
+}

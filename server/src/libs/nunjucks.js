@@ -17,7 +17,26 @@ env.addFilter("statusLabel", (status) => {
     case "active": return "응시 중";
     case "submitted": return "제출 완료";
     case "not_tested": return "미응시";
+    case "banned": return "퇴출";
     default: return "미정";
+  }
+});
+
+/**
+ * 합격여부 한글 변환 필터 등록
+ */
+env.addFilter("passedLabel", (passed) => {
+  switch (passed) {
+    case 0: return "불합격";
+    case 1: return "합격";
+    default: return "미정";
+  }
+});
+
+env.addFilter("bannedLabel", (status) => {
+  switch (status) {
+    case "active": return "활성";
+    case "banned": return "정지";
   }
 });
 

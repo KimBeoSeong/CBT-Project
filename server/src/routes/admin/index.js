@@ -3,14 +3,15 @@ import { Router } from "express";
 import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
 import { pool } from "../../libs/mysql.js";
 import { getAllQuestions } from "../../controllers/questions/list.js";
-import { getExamineesController } from "../../controllers/admin/get-examinees-controller.js";
-import { getExamineeInfo } from "../../controllers/admin/get-examinee-info.js";
+import { getExamineesList } from "../../controllers/admin/get-examinees-list.js";
+import { getExamineeDetail } from "../../controllers/admin/get-examinee-detail.js";
 import { putBannedController } from "../../controllers/admin/put-banned-controller.js";
 
 import { pullingAllTest } from "../../controllers/admin/pulling-all-test.js";
 import { loadExamineeSession } from "../../controllers/admin/load-examinee-session.js";
 import { getExamineeSession } from "../../services/admin/get-examinee-session.js";
 import { patchStatus } from "../../controllers/admin/patch-status.js";
+import { getExamineeExams } from "../../controllers/admin/get-examinee-exams.js";
 import { registerOnBan } from "../../controllers/admin/register-on-ban.js";
 import { registerExam } from "../../controllers/admin/register-exam.js";
 
@@ -30,24 +31,24 @@ router.get('/dashboard', (req, res) => {
   res.render('admin/admin-dashboard');
 });
 
-router.post('/exam/register', registerExam);
+router.post('/exam/register', adminSessionMiddleware, registerExam);
 
-router.get('/monitor', (req, res) => res.render('admin/monitor'));
+router.get('/monitor', adminSessionMiddleware, (req, res) => res.render('admin/monitor'));
 
-router.get('/monitor/:examId', loadExamineeSession);
+router.get('/monitor/:examId', adminSessionMiddleware, loadExamineeSession);
 
-router.get('/get-test', pullingAllTest);
+router.get('/get-test', adminSessionMiddleware, pullingAllTest);
 
-router.get("/examinee/:examId/data", patchStatus);
+router.get("/examinee/:examId/data", adminSessionMiddleware, patchStatus);
 
-router.put('/examinee/:sessionId/ban/:userId', registerOnBan);
+router.put('/examinee/:sessionId/ban/:userId', adminSessionMiddleware, registerOnBan);
 
 //수험생 정보
-router.get('/studentInfo', (req, res) => {
+router.get('/studentInfo', adminSessionMiddleware, (req, res) => {
   res.render('admin/studentInfo');
 });
 
-router.get('/get-students', async (req, res) => {
+router.get('/get-students', adminSessionMiddleware, async (req, res) => {
   console.log('요청 잘 받음');
   const [response] = await pool.query('select * from examinee_user');
 
@@ -59,10 +60,10 @@ router.get('/get-students', async (req, res) => {
 });
 
 //문제 조회
-router.get('/questions', getAllQuestions);
+router.get('/questions', adminSessionMiddleware, getAllQuestions);
 
 //관리자 시험목록
-router.get('/examlist', (req, res) => res.render('admin/admin-examlist'));
+router.get('/examlist', adminSessionMiddleware, (req, res) => res.render('admin/admin-examlist'));
 
 
 
@@ -70,24 +71,27 @@ router.get('/examlist', (req, res) => res.render('admin/admin-examlist'));
 
 
 // 시험등록
-router.get('/config', (req, res) => {
+router.get('/config', adminSessionMiddleware, (req, res) => {
   res.render('admin/exam-register');
   //res.send('fewfewfewfew')
 });
 
-router.get('/examinee', (req, res) => {
-  res.render('admin/examinees-list');
+router.get('/examinee', adminSessionMiddleware, async (req, res) => {
+  const examinees = await getExamineesList(req, res);
+  
+  res.render('admin/examinees-list', { examinees });
 });
 
-router.get('/examinee/info', (req, res) => {
-  res.render('admin/examinee-info');
+// 관리자 수험생 상세 페이지
+router.get('/examinee/detail/:userId', adminSessionMiddleware, async (req, res) => {
+  const examineeInfo = await getExamineeDetail(req, res);
+  const examineeExams = await getExamineeExams(req, res);
+  console.log(examineeExams);
+  
+  res.render('admin/examinee-detail', { examineeInfo, examineeExams});
 });
 
-router.get('/examineesList', getExamineesController);
-
-router.get('/examineeInfo', getExamineeInfo);
-
-router.put('/toggleBanned', putBannedController);
+router.put('/toggleBanned', adminSessionMiddleware, putBannedController);
 
 router.get('/logout', (req, res) => {
   req.session.destroy((err) => {

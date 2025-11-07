@@ -1,0 +1,15 @@
+{
+  "qBank_id": 23,
+  "title": "요구사항 개발 프로세스의 순서로 옳은 것은?",
+  "subject": "subject1",
+  "qType": "array",
+  "answer": "1234",
+  "description": "요구사항 개발 프로세스의 순서로 옳은 것은?",
+  "qScore": "5",
+  "qname": "subject123",
+  "option1": "도출",
+  "option2": "분석",
+  "option3": "명세",
+  "option4": "확인",
+  "solution": "-"
+}

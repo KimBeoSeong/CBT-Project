@@ -1,0 +1,15 @@
+{
+  "qBank_id": 69,
+  "title": "사용자가 패스워드 대신 지문/홍채 등 신체 특징으로 인증하는 방식은?",
+  "subject": "subject3",
+  "qType": "multiple",
+  "answer": "3",
+  "description": "사용자가 패스워드 대신 지문/홍채 등 신체 특징으로 인증하는 방식은?",
+  "qScore": "5",
+  "qname": "subject369",
+  "option1": "지식 기반 인증",
+  "option2": "소유 기반 인증",
+  "option3": "생체 기반 인증",
+  "option4": "위치 기반 인증",
+  "solution": "-"
+}

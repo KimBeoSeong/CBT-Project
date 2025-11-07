@@ -1,15 +1,15 @@
 {
   "qBank_id": 6,
-  "title": "다음 중 컴파일러(Compiler)에 대한 설명으로 옳은 것은?",
+  "title": "자료흐름도(DFD)의 각 요소별 표기 형태의 연결이 옳지 않은 것은?",
   "subject": "subject1",
   "qType": "multiple",
-  "answer": "2",
-  "description": "",
-  "qScore": "10",
+  "answer": "3",
+  "description": "자료흐름도(DFD)의 각 요소별 표기 형태의 연결이 옳지 않은\r\n것은?",
+  "qScore": "5",
   "qname": "subject16",
-  "option1": "한 줄씩 번역하여 실행한다.",
-  "option2": "전체 소스를 번역 후 실행 파일을 생성한다.",
-  "option3": "기계어 명령을 직접 실행한다.",
-  "option4": "인터프리터보다 실행 속도가 느리다.",
-  "solution": "컴파일러는 전체 소스를 기계어로 변환 후 실행파일을 생성합니다."
+  "option1": "Process : 원",
+  "option2": "Data Flow : 화살표",
+  "option3": "Data Store : 삼각형",
+  "option4": "Terminator : 사각형",
+  "solution": "-"
 }

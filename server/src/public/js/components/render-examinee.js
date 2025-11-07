@@ -24,13 +24,6 @@ export const renderExaminee = (item, category) => {
     <td>${item.ip_address ?? "-"}</td>
     <td>${translateStatus(item.test_status)}</td>
     <td>
-      <div class="progress-bar">
-        <div class="progress-fill" style="width:${item.progress}%"></div>
-        <span>${item.progress}%</span>
-      </div>
-    </td>
-    <td>${formatDate(item.logged_in_at, "yyyy-MM-dd HH:mm")}</td>
-    <td>
       ${category !== "banned"
         ? (/* html */`
           <button 

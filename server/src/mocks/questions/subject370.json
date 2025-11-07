@@ -1,0 +1,15 @@
+{
+  "qBank_id": 70,
+  "title": "다음 중 DDoS 공격의 행위와 가장 관련 있는 것은?",
+  "subject": "subject3",
+  "qType": "multiple",
+  "answer": "1",
+  "description": "다음 중 DDoS 공격의 행위와 가장 관련 있는 것은?",
+  "qScore": "5",
+  "qname": "subject370",
+  "option1": "여러 대의 시스템이 동시에 트래픽을 발생시킴",
+  "option2": "패스워드를 대입하여 로그인 시도",
+  "option3": "데이터 변조를 시도",
+  "option4": "이메일을 대량 발송하여 스팸 처리",
+  "solution": "-"
+}

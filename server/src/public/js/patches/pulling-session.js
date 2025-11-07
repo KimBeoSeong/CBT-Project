@@ -47,9 +47,9 @@ document.addEventListener("examinee:update", (e) => {
 
   // ✅ category별로 분리
   const categorized = {
-    suspicious: allData.filter((v) => v.category === "suspicious"),
-    banned: allData.filter((v) => v.category === "banned"),
-    normal: allData.filter((v) => v.category === "normal"),
+    suspicious: allData.filter((v) => v.status === "suspicious"),
+    banned: allData.filter((v) => v.status === "banned"),
+    normal: allData.filter((v) => v.status === "normal"),
   };
   renderTables(categorized);
 });

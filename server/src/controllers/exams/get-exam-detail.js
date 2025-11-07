@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import { pool } from "../../libs/mysql.js";
-import { getExamineeInfo } from "../admin/get-examinee-info.js";
+// import { getExamineeInfo } from "../admin/get-examinee-info.js";
 import { examList } from "../../mocks/exam-list.js";
 import { catchError } from "../../utils/index.js";
 

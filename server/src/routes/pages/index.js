@@ -9,6 +9,7 @@ import { getExamApply } from "../../controllers/exams/get-exam-apply.js";
 import { verifySession } from "../../controllers/auth/verify-session.js";
 import { getExamCheck } from "../../controllers/exams/get-exam-check.js";
 import { deleteAppliedExam } from "../../controllers/exams/delete-applied-exam.js";
+import { verifyBanned } from "../../controllers/auth/verify-banned.js";
 
 /**
  * 해당 라우터는 `/pages/*`로 접속
@@ -33,9 +34,6 @@ router.get("/infoMo", (req, res)=> res.render("main/my-pageModify"))
 
 
 router.post("/delete-apply", deleteAppliedExam);
-
-router.get("/my-page", (req, res) => res.render("main/my-page"));
-
 
 /**
  * 인증 관련 페이지
@@ -63,9 +61,9 @@ router.get('/agreement', (req, res) => res.render('auth/agreementPage'));
  */
 router.get("/exam-list", getAllExams);
 
-router.get("/exam-list/exam-apply", verifySession, getExamApply);
+router.get("/exam-list/exam-apply", verifySession, verifyBanned, getExamApply);
 
-router.get("/exam-list/exam-apply/exam-check", verifySession, getExamCheck);
+router.get("/exam-list/exam-apply/exam-check", verifySession, verifyBanned, getExamCheck);
 
 
 /**
@@ -76,7 +74,7 @@ router.get('/examinee/login', (req,res)=> res.render('test/examineeLogin'));
 
 router.get('/examTerms', (req, res) => res.render('test/examTerms'));
 
-router.get('/test/page', (req, res) => res.render('test/test-page'));
+// router.get('/test/page', (req, res) => res.render('test/test-page'));
 
 router.get('/examAwait', (req,res)=> res.render('test/examAwait'));
 

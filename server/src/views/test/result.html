@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>시험 결과</title>
+</head>
+<body>
+  <h1>시험 결과</h1>
+
+  <p>수험번호: {{ candidate_id }}</p>
+  <p>점수 : {{score}}</p>
+  <p>합격여부 :{{passedMessage}}</p>
+  <table border="1" cellpadding="6">
+      <tr>
+        <td colspan="2">맞춘 갯수</td>
+        <td colspan="3">{{correctAnswers}}</td>
+        
+      </tr>
+      {% for start in range(0, 20, 5) %}
+
+  {# ---- 숫자를 출력하는 줄 ---- #}
+  <tr>
+    {% for i in range(start, start + 5) %}
+      {% if i < 20 %}
+        <td>{{ i + 1 }}</td>
+      {% endif %}
+    {% endfor %}
+  </tr>
+
+  {# ---- OX를 출력하는 줄 ---- #}
+  <tr>
+    {% for i in range(start, start + 5) %}
+      {% if i < 20 %}
+        <td>{{ OX[i] }}</td>
+      {% endif %}
+    {% endfor %}
+  </tr>
+
+{% endfor %}
+    
+      
+    
+  </table>
+</body>
+</html>
+

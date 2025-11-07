@@ -1,0 +1,15 @@
+{
+  "qBank_id": 55,
+  "title": "셀 병합을 하는 과정을 배열하시오.",
+  "subject": "subject2",
+  "qType": "array",
+  "answer": "1324",
+  "description": "셀 병합을 하는 과정을 배열하시오.",
+  "qScore": "5",
+  "qname": "subject255",
+  "option1": "병합할 셀 범위 선택",
+  "option2": "가운데 정렬 선택",
+  "option3": "병합 및 가운데 맞춤 클릭",
+  "option4": "병합 상태 확인",
+  "solution": "-"
+}

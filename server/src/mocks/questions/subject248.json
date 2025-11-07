@@ -1,0 +1,11 @@
+{
+  "qBank_id": 48,
+  "title": "엑셀에서 특정 셀에 값을 입력하면 다른 셀에 미리 설정된 값이 표시되는 기능은?",
+  "subject": "subject2",
+  "qType": "subjective",
+  "answer": "데이터유효성",
+  "description": "엑셀에서 특정 셀에 값을 입력하면 다른 셀에 미리 설정된 값이 표시되는 기능은?",
+  "qScore": "5",
+  "qname": "subject248",
+  "solution": "-"
+}

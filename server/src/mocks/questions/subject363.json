@@ -1,0 +1,15 @@
+{
+  "qBank_id": 63,
+  "title": "다음 중 무결성(Integrity) 을 검증하는 데 사용하는 기술은?",
+  "subject": "subject3",
+  "qType": "multiple",
+  "answer": "2",
+  "description": "다음 중 무결성(Integrity) 을 검증하는 데 사용하는 기술은?",
+  "qScore": "5",
+  "qname": "subject363",
+  "option1": "암호화",
+  "option2": "전자서명",
+  "option3": "방화벽",
+  "option4": "IDS",
+  "solution": "-"
+}

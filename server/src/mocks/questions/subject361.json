@@ -1,0 +1,15 @@
+{
+  "qBank_id": 61,
+  "title": "암호화에서 기밀성(Confidentiality) 을 보장하는 대표적인 방법은?",
+  "subject": "subject3",
+  "qType": "multiple",
+  "answer": "2",
+  "description": "암호화에서 기밀성(Confidentiality) 을 보장하는 대표적인 방법은?",
+  "qScore": "5",
+  "qname": "subject361",
+  "option1": "해시 함수 사용",
+  "option2": "암호화를 통해 데이터 내용을 숨김",
+  "option3": "백업을 통해 데이터 손실을 방지",
+  "option4": "사용자 인증을 통해 접근 통제",
+  "solution": "-"
+}
