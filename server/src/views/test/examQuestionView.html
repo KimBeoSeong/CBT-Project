@@ -75,7 +75,15 @@
             </tr>
             <tr>
               <td>문제 유형</td>
-              <td>{{pd.qType}}</td>
+              <td>
+                {% if pd.qType == "multiple" %}
+                객관식
+                {% elif pd.qType == "subjective" %}
+                주관식
+                {% else %}
+                배열형
+                {% endif %}
+              </td>
             </tr>
             <tr>
               <td>배점</td>
