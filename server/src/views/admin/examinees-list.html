@@ -17,6 +17,9 @@
         padding: 10px;
         text-align: left;
       }
+      tr > td:nth-child(3){
+        cursor: pointer;
+      }
       th {
         background-color: #f4f4f4;
       }
@@ -127,39 +130,6 @@
       function goExamineeInfo(userId) {
         location.href = `examinee/detail/${userId}`;
       }
-
-      (async () => {
-        // 수험생 목록
-        const resExamineesList = await fetch("/admin/examineesList", {
-          method: "GET",
-        }).then((res) => res.json());
-
-        const { examineesList } = resExamineesList;
-        let template = `
-                <tr>
-                  <td>아이디</td>
-                  <td>이름</td>
-                  <td>이메일</td>
-                  <td>응시가능여부</td>
-                  <td>블랙리스트</td>
-                </tr>
-              `;
-        template += examineesList
-          .map(({ user_id, id, username, email, status }) => {
-            return `<tr>
-                <td>${id}</td>
-                <td onclick="goExamineeInfo(${user_id})">${username}</td>
-                <td>${email}</td>
-                <td>${status}</td>
-                <td><input type="button" id="blacklist-btn${user_id}" onclick="toggleStatus(${user_id})" value="${banBtnValue(status)}"></td>
-              </tr>
-            `;
-          })
-          .join("");
-
-        document.querySelector('#examinee-list').innerHTML = template;
-
-      })();
     </script>
   </body>
 </html>
