@@ -25,43 +25,52 @@
       location.href = `/exams/detail/${examId}`;
     }
     (async () => {
-      try {
-        const res = await fetch("/exams/examList", { method: "GET" });
-        const { data } = await res.json();
-        const container = document.getElementById("data-result");
+  try {
+    const res = await fetch("/exams/examList", { method: "GET" });
+    const { data } = await res.json();
+    const container = document.getElementById("data-result");
 
-        let template = `
-          <table border="1">
-            <thead>
-              <tr>
-                <th>아이디</th>
-                <th>시험종류</th>
-                <th>시험명</th>
-                <th>시험코드</th>
-                <th>접수기간</th>
-                <th>시험일</th>
-                <th>신청상태</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${data.map(exam => `
-                <tr>
-                  <td>${exam.exam_id}</td>
-                  <td>${exam.subject_type}</td>
-                  <td onclick="goExamInfo(${exam.exam_id})">${exam.exam_name}</td>
-                  <td>${exam.exam_code}</td>
-                  <td>${exam.apply_start_date} ~ ${exam.apply_end_date}</td>
-                  <td>${exam.exam_start_time} ~ ${exam.exam_end_time}</td>
-                  <td>
-                    <input type="button" class="apply-btn" data-id="${exam.exam_id}" value="${exam.status}">
-                  </td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        `;
+    // ✅ subject_type → 한글로 변환하는 매핑
+    const subjectNameMap = {
+      subject1: "정보처리기사",
+      subject2: "컴퓨터활용능력",
+      subject3: "정보보안기사",
+      subject4: "웹디자인개발기능사",
+      subject5: "워드프로세서"
+    };
 
-        container.innerHTML = template;
+    let template = `
+      <table border="1">
+        <thead>
+          <tr>
+            <th>아이디</th>
+            <th>시험종류</th>
+            <th>시험명</th>
+            <th>시험코드</th>
+            <th>접수기간</th>
+            <th>시험일</th>
+            <th>신청상태</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.map(exam => `
+            <tr>
+              <td>${exam.exam_id}</td>
+              <td>${subjectNameMap[exam.subject_type] || "미정"}</td> <!-- ✅ 여기 변경됨 -->
+              <td onclick="goExamInfo(${exam.exam_id})">${exam.exam_name}</td>
+              <td>${exam.exam_code}</td>
+              <td>${exam.apply_start_date} ~ ${exam.apply_end_date}</td>
+              <td>${exam.exam_start_time} ~ ${exam.exam_end_time}</td>
+              <td>
+                <input type="button" class="apply-btn" data-id="${exam.exam_id}" value="${exam.status}">
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+
+    container.innerHTML = template;
 
         // 신청 버튼 이벤트
         document.querySelectorAll(".apply-btn").forEach(btn => {
