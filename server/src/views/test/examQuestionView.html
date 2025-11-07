@@ -15,7 +15,7 @@
       .answerBar {
         position: absolute;
         right: 0;
-        top: 20px;
+        
       }
 
       table[name="listTable"] {
@@ -36,86 +36,69 @@
         vertical-align: middle;
         box-sizing: border-box;
       }
+      .topbar{
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        height: 100px;
+        background-color: aqua;
+
+      }
+      .topbar > div {
+        margin: 10px;
+      }
+      .topbar > div:nth-child(3){
+        margin-left: auto; 
+      }
+      .mainView > div{
+        display: flex;
+      }
+      .mainView > div >div {
+        width: 300px;
+        height: 50px;
+        border: 1px solid #000;
+      }
     </style>
   </head>
 
   <body>
-    <div class="container">
-      <div>
-        <form id="submit-form">
-          <table name="mainTable" border="" style="width: 300px; height: 300px">
-            <input
-              type="hidden"
-              id="qNumber"
-              name="qNumber"
-              value="{{qNumber}}"
-            />
-            <input
-              type="hidden"
-              id="application-id"
-              name="application_id"
-              value="{{application_id}}"
-            />
-            <input
-              type="hidden"
-              id="exam-id"
-              value="{{examId}}"
-            />
-            <tr>
-              <td>문제 번호</td>
-              <td>{{qNumber}}</td>
-            </tr>
-
-            <tr>
-              <span id="timer"></span>
-            </tr>
-            <tr>
-              <td>문제 제목</td>
-              <td>{{pd.title}}</td>
-            </tr>
-            <tr>
-              <td>문제 유형</td>
-              <td>
-                {% if pd.qType == "multiple" %}
+    <div class="topbar">
+      <div><h1>{{qNumber}}번</h1></div>
+      <div><h1>{% if pd.qType == "multiple" %}
                 객관식
                 {% elif pd.qType == "subjective" %}
                 주관식
                 {% else %}
                 배열형
-                {% endif %}
-              </td>
-            </tr>
-            <tr>
-              <td>배점</td>
-              <td>{{pd.qScore}}</td>
-            </tr>
-            <tr>
-              <td>문제 본문</td>
-              <td>{{pd.description}}</td>
-            </tr>
-
+                {% endif %}</h1></div>
+      <div id="timer"></div>
+    </div>
+    <div class="container">
+      <div>
+        <form id="submit-form">
+          <input type="hidden" id="qNumber" name="qNumber" value="{{qNumber}}"/>
+          <input type="hidden" id="application-id" name="application_id" value="{{application_id}}"/>
+          <input type="hidden" id="exam-id" value="{{examId}}"/>
+          <input type="hidden" name="qBank_id" value="{{pd.qBank_id}}" />
+          <div class="mainView">
+            <div>
+              <div style="width: 600px;">{{pd.title}}</div>
+              <div>{{pd.qScore}}</div>
+            </div>
+            <div>
+              <div style="width: 800px; height: 300px;">{{pd.description}}</div>
+            </div>
             {%if pd.qType == "multiple"%}
             <!--객관식-->
-            <tr>
-              <td>1번 보기</td>
-              <td>{{pd.option1}}</td>
-            </tr>
-            <tr>
-              <td>2번 보기</td>
-              <td>{{pd.option2}}</td>
-            </tr>
-            <tr>
-              <td>3번 보기</td>
-              <td>{{pd.option3}}</td>
-            </tr>
-            <tr>
-              <td>4번 보기</td>
-              <td>{{pd.option4}}</td>
-            </tr>
-            <tr>
-              <td>정답</td>
-              <td>
-                [
+            <div>
+              <div>{{pd.option1}}</div>
+              <div>{{pd.option2}}</div>
+              <div>{{pd.option3}}</div>
+              <div>{{pd.option4}}</div>
+            </div>
+            <div>
+              <div>정답</div>
+              <div>[
                 <label
                   ><input type="radio" name="examAnswer" value="1" /> 1</label
                 >][
@@ -127,32 +110,39 @@
                 >][
                 <label
                   ><input type="radio" name="examAnswer" value="4" /> 4</label
-                >]
-              </td>
-
-              {%elif pd.qType == "array"%}
-              <!--배열형-->
-            </tr>
-
-            <tr>
-              <td>1번 보기</td>
-              <td>{{pd.option1}}</td>
-            </tr>
-            <tr>
-              <td>2번 보기</td>
-              <td>{{pd.option2}}</td>
-            </tr>
-            <tr>
-              <td>3번 보기</td>
-              <td>{{pd.option3}}</td>
-            </tr>
-            <tr>
-              <td>4번 보기</td>
-              <td>{{pd.option4}}</td>
-            </tr>
-
-            <tr>
-              <td>정답</td>
+                >]</div>
+              <div><input type="submit" value="작성" id="submit-button" /></div>
+            </div>
+            {%elif pd.qType == "array"%}
+            <div>
+              <div>{{pd.option1}}</div>
+              <div>{{pd.option2}}</div>
+              <div>{{pd.option3}}</div>
+              <div>{{pd.option4}}</div>
+            </div>
+            <div>
+              <div>정답</div>
+              <div><input
+                  type="text"
+                  name="examAnswer"
+                  value="{{ examAnswer | default('') }}"
+                /></div>
+              <div><input type="submit" value="작성" id="submit-button" /></div>
+            </div>
+            {%else%}
+              <!--주관식-->
+              <div>
+              <div>정답</div>
+              <div><input
+                  type="text"
+                  name="examAnswer"
+                  value="{{ examAnswer | default('') }}"
+                /></div>
+              <div><input type="submit" value="작성" id="submit-button" /></div>
+            </div>
+            {%endif%}
+          </div>
+          
 
               <!-- <td>   //베타때 풀고 답 합치기
                         <select name="examAnswer">
@@ -186,35 +176,8 @@
                             <option value="4">4</option>
                         </select>
                     </td> 나중에 밑에 있는 코드 지우고 주석 빼기-->
-              <td>
-                <input
-                  type="text"
-                  name="examAnswer"
-                  value="{{ examAnswer | default('') }}"
-                />
-              </td>
-
-              {%else%}
-              <!--주관식-->
-            </tr>
-
-            <tr>
-              <td>정답</td>
-              <td>
-                <input
-                  type="text"
-                  name="examAnswer"
-                  value="{{ examAnswer | default('') }}"
-                />
-              </td>
-
-              {%endif%}
-            </tr>
-            <tr>
-              <td><input type="submit" value="작성" id="submit-button" /></td>
-            </tr>
-          </table>
-          <input type="hidden" name="qBank_id" value="{{pd.qBank_id}}" />
+              
+          
         </form>
       </div>
       <div class="answerBar">
