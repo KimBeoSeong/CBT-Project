@@ -30,7 +30,7 @@ const header = document.querySelector("#top-bar");
           <li><a href="/pages/exam-list">시험목록</a></li>
           <li><a href="/pages/admin/login">관리자 로그인</a></li>
           <li><a href="/pages/login">개인 로그인</a></li>
-          <li><a href="/pages/auth">회원가입</a></li>
+          <li><a href="/pages/agreement">회원가입</a></li>
         </ul>
       </div>
     `;

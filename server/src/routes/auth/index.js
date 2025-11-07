@@ -39,4 +39,8 @@ router.get('/auth', (req, res) => {
 
 router.put('/update', updatePersonal)
 
+router.get('/agreement', (req, res) => {
+  res.render('/views/agreement.Page.html')
+})
+
 export default router;

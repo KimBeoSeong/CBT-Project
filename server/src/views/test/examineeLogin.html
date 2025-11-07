@@ -15,14 +15,15 @@
     <button type="submit">로그인</button>
   </form>
   {% endif %}
-  <h2>신청내역확인</h2>
 
+
+  <!-- 신청내역확인 -->
   {% if loggedIn %}
       <ul>
         <li>응시자명: {{ candidate.username }}</li>
         <li>응시일자: {{ candidate.exam_date | formatDate }}</li>
         <li>응시종목: {{ candidate.exam_name }}</li>
-        <li>시험번호: {{ candidate_id }}</li>
+        <!-- <li>시험번호: {{ candidate_id }}</li> -->
       </ul>
       <form method="GET" action="/exams/nextStep">
         <button type="submit">다음</button>
@@ -31,8 +32,11 @@
       <p style="color:red;">로그인 후 응시자 정보가 표시됩니다.</p>
   {% endif %}
 
-  {% if message %}
-  <p style="color:red;">{{ message }}</p>
+  <!-- 메시지 alert 처리 -->
+  {% if success === false and message %}
+    <script>
+      alert("{{message}}");
+    </script>
   {% endif %}
 
 </body>

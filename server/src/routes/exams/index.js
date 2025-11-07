@@ -21,19 +21,12 @@ const router = Router();
 router.get('/login', (req,res) => {
   res.render('test/examineeLogin.html')
 });
-// router.post('/userCheck', (req, res) => {
-//   const {candidate_id} = req.body;
-//   console.log(candidate_id)
-// });
+
 router.post('/userCheck', examAuthentication)
 
 router.get('/nextStep', (req, res) => {
   res.render('test/agreeService'); 
 });
-
-// router.get('/agreeService', (req,res) => {
-//   res.render('test/agreeService.html')
-// });
 
 
 
