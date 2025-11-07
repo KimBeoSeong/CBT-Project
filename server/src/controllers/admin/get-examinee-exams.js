@@ -2,7 +2,7 @@ import { formatDate } from "date-fns";
 import { pool } from "../../libs/mysql.js";
 
 export const getExamineeExams = async (req, res) => {
-    const userId = req.session?.user?.userId;
+    const userId = req.params.userId;
 
   // 수험생 시험 목록
   let [examineeExams] = 

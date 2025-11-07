@@ -112,10 +112,10 @@
             let banStatus = document.querySelector(`#ban-status${userId}`);
             if(banBtn.value == '등록하기'){
               banBtn.value = '해제하기';
-              banStatus.innerHTML = 'banned';
+              banStatus.innerHTML = '정지';
             }else{
               banBtn.value = '등록하기';
-              banStatus.innerHTML = 'active';
+              banStatus.innerHTML = '활성';
             }
             alert("블랙리스트 등록/해제 성공");
           } catch (error) {

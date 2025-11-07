@@ -35,9 +35,6 @@ router.get('/nextStep', (req, res) => {
 // });
 
 
-
-router.get('/examList', examListController);
-
 // 시험상세페이지
 router.get('/detail', (req, res) => {
   res.render('admin/exam-detail');

@@ -1,7 +1,6 @@
 import { pool } from "../../libs/mysql.js";
 import { logger } from "../../libs/winston.js";
-import { attachExamStatusLabels } from "../../services/exams/exam-status.js";
-import { getExamineeExams } from "../admin/get-examinee-exams.js";
+import { getMyExamApplies } from "./get-my-exam-applies.js";
 
 export const getAllExams = async (req, res) => {
   try {
@@ -19,8 +18,7 @@ export const getAllExams = async (req, res) => {
     `);
 
     // 내 시험신청 목록
-    const myApplies = await getExamineeExams(req);
-    console.log(myApplies);
+    const myApplies = await getMyExamApplies(req);
     
     // 신청 상태
     const now = new Date();
@@ -47,7 +45,6 @@ export const getAllExams = async (req, res) => {
       }
     });
 
-    // const exams = attachExamStatusLabels(rows);
     const user = req.session?.user || null;
     
     res.render("exams/exam-list", { exams, user });
