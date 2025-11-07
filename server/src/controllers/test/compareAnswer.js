@@ -55,8 +55,8 @@ export async function compareAnswer(req, res) {
         const checkSql = `SELECT count(*) AS cnt FROM exam_status where application_id = ?`;
         const [rows] = await pool.query(checkSql, [application_id]);
         if (rows[0].cnt === 0) {
-            saveResult = `INSERT into exam_status (application_id, score, passed) values (?, ?, ?)`
-            await pool.query(saveResult, [application_id, score, passed])
+            saveResult = `UPDATE exam_status SET score = ?, passed = ? WHERE application_id = ?;`
+            await pool.query(saveResult, [score, passed, applicationId])
         }
         let searchCandi = `SELECT candidate_id FROM examinee_applies where application_id = ? `
 
