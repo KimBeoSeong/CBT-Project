@@ -187,24 +187,24 @@
         <!-- 페이지네이션 -->
         <table border="">
           <tr>
-            <td colspan="6" align="center">
-              {% if pd.startPage > 1 %}
-                <a href="/questions/{{pd.startPage-1}}">[이전]</a>
-              {% endif %}
+                        <td colspan="6" align="center">
+                            {% if pd.startPage > 1 %}
+                                <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{pd.startPage - 1}}">[이전]</a>
+                            {% endif %}
 
-              {% for p in range(pd.startPage,pd.endPage) %}
-                {% if p == pd.nowpage %}
-                  [{{p}}]
-                {% else %}
-                  <a href="/questions/{{p}}">{{p}}</a>
-                {% endif %}
-              {% endfor %}
+                            {% for p in range(pd.startPage, pd.endPage) %}
+                                {% if p == pd.nowpage %}
+                                    [{{p}}]
+                                {% else %}
+                                    <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{p}}">{{p}}</a>
+                                {% endif %}
+                            {% endfor %}
 
-              {% if pd.endPage <= pd.totalPage %}
-                <a href="/questions/{{ pd.endPage }}">[다음]</a>
-              {% endif %}
-            </td>
-          </tr>
+                            {% if pd.endPage <= pd.totalPage %}
+                                <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{pd.endPage}}">[다음]</a>
+                            {% endif %}
+                        </td>
+                    </tr>
         </table>
       </form>
 
