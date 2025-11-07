@@ -11,11 +11,14 @@ import { examAuthentication } from "../../controllers/auth/exams-authentication.
 
 // import { examLoginCheck} from "../../controllers/auth/exams-authentication.js"
 import { deleteExamDetail } from "../../controllers/exams/delete-exam-detail.js";
+import { examListController } from "../../controllers/exams/exam-list-controller.js";
 
 /**
  * 해당 라우터는 `/exams/*`로 접속
  */
 const router = Router();
+
+router.get('/examList', examListController);
 
 // 시험로그인
 router.get('/login', (req,res) => {
