@@ -23,7 +23,7 @@
         <li>응시자명: {{ candidate.username }}</li>
         <li>응시일자: {{ candidate.exam_date | formatDate }}</li>
         <li>응시종목: {{ candidate.exam_name }}</li>
-        <li>시험번호: {{ candidate_id }}</li>
+        <!-- <li>시험번호: {{ candidate_id }}</li> -->
       </ul>
       <form method="GET" action="/exams/nextStep">
         <button type="submit">다음</button>
