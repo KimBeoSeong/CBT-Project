@@ -1,157 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>문제목록</title>
-    <script>
-        window.onload = () => {
-            const btn = document.querySelector("#insertQ");
-            const delBtn = document.querySelector("#deleteQ");
-            const totCheck = document.querySelector('#totalCheck');
-            const itemChecks = document.querySelectorAll('.itemCheck');
-            const deleteForm = document.querySelector('#deleteForm');
-            
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>문제목록</title>
 
-            if (btn) {
-                btn.onclick = (e) => {
-                    window.location.href = `/questions/insert/{{pd.nowpage}}`; // "/"로 이동
-                };
-            }
-            
+  <style>
+    /* 카드 컨테이너 */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
 
-            if (totCheck) {
-                totCheck.addEventListener('change', (e) => {
-                    // totCheck.checked가 true면 모두 체크, false면 모두 해제
-                    itemChecks.forEach(checkbox => {
-                        checkbox.checked = totCheck.checked;
-                    });
-                });
-            }
-            if (delBtn) {
-                delBtn.onclick = () => {
-                const checked = [...itemChecks].filter(chk => chk.checked);
+    /* 카드 스타일 */
+    .card {
+      flex: 0 0 calc(50% - 8px);
+      border: 1px solid #ccc;
+      padding: 16px;
+      box-sizing: border-box;
+      border-radius: 8px;
+      position: relative;
+    }
 
-                if (checked.length === 0) {
-                    alert('삭제할 항목을 선택하세요!');
-                    return;
-                }
+    /* 카드 체크박스 */
+    .card .itemCheck {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+    }
 
-                if (confirm(`${checked.length}개의 항목을 삭제하시겠습니까?`)) {
-                    deleteForm.submit(); // 선택된 항목들 전송
-                }
-                };
-            }
+    /* 카드 제목 */
+    .card .card-title {
+      margin-bottom: 8px;
+      text-align: center;
+      font-weight: bold;
+      text-decoration: none;
+      color: #333;
+    }
 
+    /* 카드 항목 (시험 종류 / 문제 유형 / 정답) */
+    .card .card-item {
+      margin-bottom: 4px;
+    }
+
+    /* 테이블 하단 페이지네이션 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table td {
+      padding: 4px 8px;
+    }
+
+    /* 버튼 스타일 */
+    input[type="button"], input[type="submit"] {
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid #666;
+      background-color: #f0f0f0;
+      cursor: pointer;
+    }
+
+    input[type="button"]:hover, input[type="submit"]:hover {
+      background-color: #ddd;
+    }
+  </style>
+
+  <script>
+    window.onload = () => {
+      const btn = document.querySelector("#insertQ");
+      const delBtn = document.querySelector("#deleteQ");
+      const totCheck = document.querySelector('#totalCheck');
+      const itemChecks = document.querySelectorAll('.itemCheck');
+      const deleteForm = document.querySelector('#deleteForm');
+
+      if (btn) {
+        btn.onclick = () => {
+          window.location.href = `/questions/insert/{{pd.nowpage}}`;
         };
-    </script>
+      }
+
+      if (totCheck) {
+        totCheck.addEventListener('change', () => {
+          itemChecks.forEach(checkbox => checkbox.checked = totCheck.checked);
+        });
+      }
+
+      if (delBtn) {
+        delBtn.onclick = () => {
+          const checked = [...itemChecks].filter(chk => chk.checked);
+          if (checked.length === 0) {
+            alert('삭제할 항목을 선택하세요!');
+            return;
+          }
+          if (confirm(`${checked.length}개의 항목을 삭제하시겠습니까?`)) {
+            deleteForm.submit();
+          }
+        };
+      }
+    };
+  </script>
 </head>
+
 <body>
-    <section class="content-container">
-        {%include "admin/admin-aside.html"%}
-        <main>
-            <h1>문제목록</h1>
-            <form id="searchQuestions" method="get" action="/questions/searchQuestions">
-                <table>
-                    <tr>
-                        <td>
-                            <select name="subject">
-                                <option value="">시험 종류</option>
-                                <option value="subject1"{% if( subject == "subject1")%} selected {% endif %}>정보처리기사</option>
-                                <option value="subject2"{% if( subject == "subject2")%} selected {% endif %}>컴퓨터활용능력</option>
-                                <option value="subject3"{% if( subject == "subject3")%} selected {% endif %}>정보보안기사</option>
-                                <option value="subject4"{% if( subject == "subject4")%} selected {% endif %}>웹디자인개발기능사</option>
-                                <option value="subject5"{% if( subject == "subject5")%} selected {% endif %}>워드프로세서</option>
-                                
-                            </select>
-                        </td>
-                        <td>
-                            <select name="qType">
-                                <option value="">문제 유형</option>
-                                <option value="multiple" {% if( qType == "multiple")%} selected {% endif %}>객관식</option>
-                                <option value="subjective"{% if( qType == "subjective")%} selected {% endif %}>주관식</option>
-                                <option value="array"{% if( qType == "array")%} selected {% endif %}>배열형</option>
-                            </select>
-                        </td>
-                        <td><input type="submit" value="필터링"></td> 
-                    </tr>
-                </table>
-            </form>
-            <form id="deleteForm" method="post" action="/questions/deleteChecked">
-                <table border="">
-                    <tr align="center">
-                        <td><input type="checkbox" id="totalCheck"></td>
-                        
-                        <td>제목</td>
-                        <td>시험 종류</td>
-                        <td>문제유형</td>
-                        <td>정답</td>
-                    </tr>
-                    {% for item in mainData %}
-                    <tr align="center">
-                        <td><input type="checkbox" class="itemCheck" name="ids" value="{{item.id}}"></td>
-                        
-                        <td><a href="/questions/detail/{{item.qname}}/{{pd.nowpage}}">{{item.title}}</a></td>
-                        <td>
-                        {% if item.subject == "subject1" %}
-                            정보처리기사
-                        {% elif item.subject == "subject2" %}
-                            컴퓨터활용능력
-                        {% elif item.subject == "subject3" %}
-                            정보보안기사
-                        {% elif item.subject == "subject4" %}
-                            웹디자인개발기능사
-                        {% elif item.subject == "subject5" %}
-                            워드프로세서
-                        {% else %}
-                            미정
-                        {% endif %}
-                        </td>
-                        <td>
-                            {% if item.qType == "multiple" %}
-                            객관식
-                            {% elif item.qType == "subjective" %}
-                            주관식
-                            {% else %}
-                            배열형
-                            {% endif %}
-                        </td>
-                        <td>{{item.answer}}</td>
-                        
-                    </tr>
-                    {% endfor %}
-                    <tr>
-                        <td colspan="6" align="center">
-                            {% if pd.startPage > 1 %}
-                                <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{pd.startPage - 1}}">[이전]</a>
-                            {% endif %}
+  <section class="content-container">
+    {% include "admin/admin-aside.html" %}
+    <main>
+      <h1>문제목록</h1>
 
-                            {% for p in range(pd.startPage, pd.endPage) %}
-                                {% if p == pd.nowpage %}
-                                    [{{p}}]
-                                {% else %}
-                                    <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{p}}">{{p}}</a>
-                                {% endif %}
-                            {% endfor %}
+      <!-- 버튼 행 -->
+      <form id="buttonForm">
+        <table>
+          <tr>
+            <td colspan="6" style="text-align:right;">
+              <input type="button" id="insertQ" value="문제등록">
+              <input type="button" id="deleteQ" value="선택삭제">
+            </td>
+          </tr>
+        </table>
+      </form>
 
-                            {% if pd.endPage <= pd.totalPage %}
-                                <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{pd.endPage}}">[다음]</a>
-                            {% endif %}
-                        </td>
-                    </tr>
-                                <tr>
-                        <td colspan="3" align="left">
-                            <input type="button" id="deleteQ" value="선택삭제">
-                        </td>
-                        <td colspan="3" align="left">
-                            <input type="button" id="insertQ" value="문제등록">
-                        </td>
-                    </tr>
-                </table>
-            </form>
-        </main>
-    </section>
-    
-    
+      <!-- 체크박스 + 필터 행 -->
+      <form id="searchQuestions" method="get" action="/questions/searchQuestions">
+        <table>
+          <tr>
+            <td style="text-align:left;">
+              <input type="checkbox" id="totalCheck">
+            </td>
+            <td colspan="5" style="text-align:right;">
+              <select name="subject">
+                <option value="">시험 종류</option>
+                <option value="subject1"{% if(subject=="subject1") %} selected {% endif %}>정보처리기사</option>
+                <option value="subject2"{% if(subject=="subject2") %} selected {% endif %}>컴퓨터활용능력</option>
+                <option value="subject3"{% if(subject=="subject3") %} selected {% endif %}>정보보안기사</option>
+                <option value="subject4"{% if(subject=="subject4") %} selected {% endif %}>웹디자인개발기능사</option>
+                <option value="subject5"{% if(subject=="subject5") %} selected {% endif %}>워드프로세서</option>
+              </select>
+
+              <select name="qType">
+                <option value="">문제 유형</option>
+                <option value="multiple"{% if(qType=="multiple") %} selected {% endif %}>객관식</option>
+                <option value="subjective"{% if(qType=="subjective") %} selected {% endif %}>주관식</option>
+                <option value="array"{% if(qType=="array") %} selected {% endif %}>배열형</option>
+              </select>
+
+              <input type="submit" value="필터링">
+            </td>
+          </tr>
+        </table>
+      </form>
+
+      <!-- 카드 컨테이너 -->
+      <form id="deleteForm" method="post" action="/questions/deleteChecked">
+        <div class="card-container">
+          {% for item in mainData %}
+            <div class="card">
+              <input type="checkbox" class="itemCheck" name="ids" value="{{item.qBank_id}}">
+              <div class="card-title">
+                <a href="/questions/detail/{{item.qname}}/{{pd.nowpage}}" class="card-title">{{item.title}}</a>
+              </div>
+              <div class="card-item">
+                시험 종류:
+                {% if item.subject == "subject1" %} 정보처리기사
+                {% elif item.subject == "subject2" %} 컴퓨터활용능력
+                {% elif item.subject == "subject3" %} 정보보안기사
+                {% elif item.subject == "subject4" %} 웹디자인개발기능사
+                {% elif item.subject == "subject5" %} 워드프로세서
+                {% else %} 미정
+                {% endif %}
+              </div>
+              <div class="card-item">
+                문제 유형:
+                {% if item.qType == "multiple" %} 객관식
+                {% elif item.qType == "subjective" %} 주관식
+                {% else %} 배열형
+                {% endif %}
+              </div>
+              <div class="card-item">정답: {{item.answer}}</div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- 페이지네이션 -->
+        <table border="">
+          <tr>
+            <td colspan="6" align="center">
+              {% if pd.startPage > 1 %}
+                <a href="/questions/{{pd.startPage-1}}">[이전]</a>
+              {% endif %}
+
+              {% for p in range(pd.startPage,pd.endPage) %}
+                {% if p == pd.nowpage %}
+                  [{{p}}]
+                {% else %}
+                  <a href="/questions/{{p}}">{{p}}</a>
+                {% endif %}
+              {% endfor %}
+
+              {% if pd.endPage <= pd.totalPage %}
+                <a href="/questions/{{ pd.endPage }}">[다음]</a>
+              {% endif %}
+            </td>
+          </tr>
+        </table>
+      </form>
+
+    </main>
+  </section>
 </body>
 </html>

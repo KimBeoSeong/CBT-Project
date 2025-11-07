@@ -4,19 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>상세보기</title>
-    
+    <style>
+        .wrapper{
+            width: 1000px;
+            
+            border: 1px solid #000;
+        }
+        .container{
+            width: 800px;
+            
+            display: flex;
+            background-color: aqua;
+            margin: 10px;
+        }
+        .container > div {
+            width: 200px;
+            height: 30px;
+            border: 1px solid #000;
+            margin: 10px;
+        }
+        #submitbox > div{
+            width: 100px;
+            height: 30px;
+            border: 1px solid #000;
+        }
+    </style>
     
 </head>
 <body>
     <section class="content-container">
         {%include "admin/admin-aside.html"%}
         <main>
-            <h1>{{md.title}}</h1>
-            <table border="">
-                <tr>
-                    <td>과목</td> 
-                    <td>
-                    {% if md.subject == "subject1" %}
+            <div class="wrapper">
+                    <div class="container">
+                        <div>문제 제목</div>
+                        <div>{{md.title}}</div>
+                        <div>시험 종류</div>
+                        <div>{% if md.subject == "subject1" %}
                         정보처리기사
                     {% elif md.subject == "subject2" %}
                         컴퓨터활용능력
@@ -28,87 +52,61 @@
                         워드프로세서
                     {% else %}
                         미정
-                    {% endif %}
-                    </td>
-                </tr>
-                <tr>
-                    <td>문제 유형</td> 
-                    
-                    <td>
-                            {% if md.qType == "multiple" %}
+                    {% endif %}</div>
+                    </div>
+                    <div class="container">
+                        <div>문제 유형</div>
+                        <div>{% if md.qType == "multiple" %}
                             객관식
                             {% elif md.qType == "subjective" %}
                             주관식
                             {% else %}
                             배열형
-                            {% endif %}
-                        </td>
-                </tr>
-                <tr>
-                    <td>설명</td>    
-                    <td>{{md.description}}</td>
-                </tr>
-                <!-- 객관식용 출력란 -->
-                <tr class="multipleRow" style="display:none;">
-                    <td>1번 보기</td>
-                    <td>{{md.option1}}</td>
-                </tr>
-                <tr class="multipleRow" style="display:none;">
-                    <td>2번 보기</td>
-                    <td>{{md.option2}}</td>
-                </tr>
-                <tr class="multipleRow" style="display:none;">
-                    <td>3번 보기</td>
-                    <td>{{md.option3}}</td>
-                </tr>
-                <tr class="multipleRow" style="display:none;">
-                    <td>4번 보기</td>
-                    <td>{{md.option4}}</td>
-                </tr>
-                
-                
-
-                <!-- 배열형 출력란 -->
-                <tr class="arrayRow" style="display:none;">
-                    <td>1번 보기</td>
-                    <td>{{md.option1}}</td>
-                </tr>
-                <tr class="arrayRow" style="display:none;">
-                    <td>2번 보기</td>
-                    <td>{{md.option2}}</td>
-                </tr>
-                <tr class="arrayRow" style="display:none;">
-                    <td>3번 보기</td>
-                    <td>{{md.option3}}</td>
-                </tr>
-                <tr class="arrayRow" style="display:none;">
-                    <td>4번 보기</td>
-                    <td>{{md.option4}}</td>
-                </tr>
-                <tr>
-                    <td>정답</td> 
-                    <td>{{md.answer}}</td>
-                
-                </tr>
-                <tr>
-                    <td>정답 해설</td> 
-                    <td>{{md.solution}}</td>
-                
-                </tr>
-                <tr>
-                    <td>배점</td> 
-                    <td>{{md.qScore}}</td>
-                
-                </tr>
-
-                <tr>
-                    <td colspan="2" align="right">
-                        <a href="/questions/modifyForm/{{md.qname}}/{{nowpage}}">수정</a>
-                        <a href="/questions/{{nowpage}}">목록으로</a>
+                            {% endif %}</div>
+                        <div>문제 배점</div>
+                        <div>{{md.qScore}}</div>
+                    </div>
+                    <div class="container">
+                        <div>문제 본문</div>
+                        <div>{{md.description}}</div>
                         
-                    </td>
-                </tr>
-            </table>
+                    </div>
+
+                    <!--보기 -->
+                    
+                    <div class="multipleRow container" style="display:none;">
+                        <div>보기 1번</div>
+                        <div>{{md.option1}}</div>
+                    </div>
+                    <div class="multipleRow container" style="display:none;">
+                        <div>보기 2번</div>
+                        <div>{{md.option2}}</div>
+                    </div>
+                    <div class="multipleRow container" style="display:none;">
+                        <div>보기 3번</div>
+                        <div>{{md.option3}}</div>
+                    </div>
+                    <div class="multipleRow container" style="display:none;">
+                        <div>보기 4번</div>
+                        <div>{{md.option4}}</div>
+                    </div>
+                    <div class="container">
+                        <div>문제 정답</div>
+                        <div>{{md.answer}}</div>
+                        
+                    </div>
+                    <div class="container">
+                        <div id="submitbox">
+                            <div>정답 해설</div>
+                            <div><a href="/questions/modifyForm/{{md.qname}}/{{nowpage}}">수정</a></div>
+                            <div><a href="/questions/{{nowpage}}">뒤로</a></div>
+                        </div>
+                        <div style="height: 200px;">{{md.solution}}</div>
+                        
+                    </div>
+                </div>
+            
+            
         </main>
     </section>
     
@@ -121,10 +119,8 @@
             .forEach(el => el.style.display = "none");
 
         // 해당 유형만 표시
-        if (qType === "multiple") {
+        if (qType !== "subjective") {
             document.querySelectorAll(".multipleRow").forEach(el => el.style.display = "");
-        } else if (qType === "array") {
-            document.querySelectorAll(".arrayRow").forEach(el => el.style.display = "");
         }
     });
   </script>
