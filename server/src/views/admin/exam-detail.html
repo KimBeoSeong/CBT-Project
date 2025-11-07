@@ -36,8 +36,8 @@
               <td>{{ exam.subject_type }}</td>
               <td onclick="goExamInfo()">{{ exam.exam_name }}</td>
               <td>{{ exam.exam_code }}</td>
-              <td>{{ exam.apply_start_date }} ~ {{ exam.apply_end_date }}</td>
-              <td>{{ exam.exam_start_time }} ~ {{ exam.exam_end_time }}</td>
+              <td>{{ exam.apply_start_date |formatTime }} ~ {{ exam.apply_end_date |formatTime }}</td>
+              <td>{{ exam.exam_start_time | formatTime}} ~ {{ exam.exam_end_time | formatTime }}</td>
               <td>
                 <input type="button" class="apply-btn" data-id="{{ exam.exam_id }}" value="{{ exam.status }}">
               </td>
@@ -60,6 +60,11 @@
               <th>시험일</th>
             </tr>
 
+            {% if  examinees.length== 0 %}
+              <tr class="">
+                <td colspan="7" >현재 응시한 수험생이 없습니다</td>
+              </tr>
+            {% endif %}
             {% for examinee in examinees %}
             <tr>
               <td>{{ examinee.application_id }}</td>
@@ -71,6 +76,7 @@
               <td>{{ examinee.applied_at }}</td>
             </tr>
             {% endfor %}
+            
           </table>
         </div>
 

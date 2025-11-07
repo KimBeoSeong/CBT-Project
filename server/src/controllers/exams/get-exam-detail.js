@@ -25,8 +25,8 @@ export const getExamDetail = async (req, res) => {
 
     //날짜 포맷처리
     // exam.exam_date = format(new Date(exam.exam_date),"yyyy-mm-dd HH:mm")
-    exam.apply_start_date = format(new Date(exam.apply_start_date), "yyyy-MM-dd HH:mm")
-    exam.apply_end_date = format(new Date(exam.apply_end_date), "yyyy-MM-dd HH:mm")
+    // exam.apply_start_date = format(new Date(exam.apply_start_date), "yyyy-MM-dd HH:mm")
+    // exam.apply_end_date = format(new Date(exam.apply_end_date), "yyyy-MM-dd HH:mm")
 
     //ajx 요청에 json 응답
     res.render("admin/exam-detail", { exam, examinees });
