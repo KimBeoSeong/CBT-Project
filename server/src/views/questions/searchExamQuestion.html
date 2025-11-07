@@ -3,7 +3,15 @@
   <div class="question-card">
     <h1>{{ q.qBank_id }}</h1>
     <h4>{{ q.title }}</h4>
-    <p>{{ q.qType }} | 배점 {{ q.qScore }}</p>
+    <p>
+      {% if q.qType == "multiple" %}
+      객관식
+      {% elif q.qType == "subjective" %}
+      주관식
+      {% else %}
+      배열형
+      {% endif %}
+                        | 배점 {{ q.qScore }}</p>
   </div>
   {% endfor %}
 {% else %}
