@@ -20,17 +20,13 @@ export const logExaminee = async (req, res) => {
     const [records] = await pool.query(
       /* sql */ `
       SELECT ip_address 
-      FROM examinee_log 
+      FROM exam_status 
       WHERE application_id = ? 
-      ORDER BY created_at DESC 
-      LIMIT 1
     `,
       [applicationId]
     );
 
     const lastIp = records.length > 0 ? records[0].ip_address : null;
-
-    console.log(detectedIp, lastIp)
 
     // IP가 변경된 경우만 상태 갱신
     if (lastIp && detectedIp !== lastIp) {

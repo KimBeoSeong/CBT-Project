@@ -14,8 +14,8 @@ const env = nunjucks.configure("src/views", {
  */
 env.addFilter("statusLabel", (status) => {
   switch (status) {
-    case "active": return "응시 중";
-    case "submitted": return "제출 완료";
+    case "in_progress": return "응시 중";
+    case "finished": return "제출 완료";
     case "not_tested": return "미응시";
     case "banned": return "퇴출";
     default: return "미정";

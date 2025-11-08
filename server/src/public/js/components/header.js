@@ -16,7 +16,6 @@ const header = document.querySelector("#top-bar");
       <div>
         <ul class="auth-nav">
           <li><a href="/pages/exam-list">시험 목록</a></li>
-          <li><a href="/pages/admin/login">관리자 로그인</a></li>
           <li><a href="/pages/logout">로그아웃</a></li>
           <li><a href="/pages/my-page">마이페이지</a></li>
         </ul>
