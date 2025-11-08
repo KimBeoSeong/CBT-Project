@@ -62,7 +62,7 @@ export const modifyReg = async (req, res) => {
             answer = qAnswer + answer1 + answer2 + answer3;
         }
         else {
-            console.log("주관식이라 여기 지나감")
+            console.log("단답형이라 여기 지나감")
         }
 
     const missing = Object.entries(requiredFields)

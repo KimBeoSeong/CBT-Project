@@ -67,7 +67,7 @@
       <div><h1>{% if pd.qType == "multiple" %}
                 객관식
                 {% elif pd.qType == "subjective" %}
-                주관식
+                단답형
                 {% else %}
                 배열형
                 {% endif %}</h1></div>
@@ -130,7 +130,7 @@
               <div><input type="submit" value="작성" id="submit-button" /></div>
             </div>
             {%else%}
-              <!--주관식-->
+              <!--단답형-->
               <div>
               <div>정답</div>
               <div><input

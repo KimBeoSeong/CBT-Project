@@ -67,7 +67,7 @@
                             <select name="qType">
                                 <option value="">문제 유형</option>
                                 <option value="multiple">객관식</option>
-                                <option value="subjective">주관식</option>
+                                <option value="subjective">단답형</option>
                                 <option value="array">배열형</option>
                             </select>
                         </td>
@@ -110,7 +110,7 @@
                             {% if item.qType == "multiple" %}
                             객관식
                             {% elif item.qType == "subjective" %}
-                            주관식
+                            단답형
                             {% else %}
                             배열형
                             {% endif %}
