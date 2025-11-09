@@ -7,16 +7,16 @@ const __filename = fileURLToPath(import.meta.url);
 export const __dirname = path.dirname(__filename);
 
 export const getExamQuestionList = async (req, res) => {
-  const { subject } = req.query;
-  if (!subject) return res.status(400).send("선택된 시험이 없습니다.");
-
   try {
+    const { subject } = req.query;
+    if (!subject) return res.status(400).send("선택된 시험이 없습니다.");
+    
     const [rows] = await pool.query(
       "SELECT qBank_id, title, qType, qScore FROM question_bank WHERE subject = ?",
       [subject]
     );
-    
-    res.render("questions/searchExamQuestion.html", {
+
+    res.json({
       questions: rows,
       subject,
     });

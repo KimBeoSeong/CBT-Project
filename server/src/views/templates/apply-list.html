@@ -1,0 +1,22 @@
+<tr>
+  <td>{{ applied.subject_type }}</td>
+  <td>{{ applied.exam_name }}</td>
+  <td>{{ applied.exam_start_time | formatTime }}</td>
+  <td>{{ applied.candidate_id }}</td>
+  <td>{{ applied.test_status | testStatusLabel }}</td>
+  <td>{{ applied.applied_at | formatDate }}</td>
+  <td>
+    <form
+      method="post"
+      action="/pages/delete-apply"
+      onsubmit="return confirm('해당 항목을 삭제하시겠습니까?');"
+    >
+      <input
+        type="hidden"
+        name="application_id"
+        value="{{ applied.application_id }}"
+      />
+      <button type="submit">삭제</button>
+    </form>
+  </td>
+</tr>

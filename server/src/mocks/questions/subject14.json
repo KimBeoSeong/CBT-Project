@@ -1,15 +1,15 @@
 {
   "qBank_id": 4,
-  "title": "객체지향 기법에서 상위 클래스의 메소드와 속성을 하위 클 래스가 물려받는 것을 의미하는 것은?",
+  "title": "다음은 소프트웨어 생명주기의 일반적인 단계이다. 괄호 안에 들어갈 단계를 올바른 순서로 나열하시오.",
   "subject": "subject1",
-  "qType": "multiple",
-  "answer": "4",
-  "description": "객체지향 기법에서 상위 클래스의 메소드와 속성을 하위 클\r\n래스가 물려받는 것을 의미하는 것은?",
-  "qScore": "5",
+  "qType": "array",
+  "answer": "1432",
+  "description": "본문",
+  "qScore": "7",
   "qname": "subject14",
-  "option1": "Abstraction",
-  "option2": "Polymorphism",
-  "option3": "Encapsulation",
-  "option4": "Inheritance",
-  "solution": "-"
+  "option1": "분석",
+  "option2": "유지보수",
+  "option3": "구현",
+  "option4": "설계",
+  "solution": "요구사항을 분석한 후  구조를 설계하고  실제 코드를 구현한 다음  완성된 시스템을 유지보수한다."
 }

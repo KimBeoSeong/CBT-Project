@@ -35,7 +35,7 @@
  * @property {number} exam_id - 시험 고유 번호
  * @property {string} candidate_id - 수험 번호
  * @property {boolean} verified - 신청한 시험 응시 승인 여부
- * @property {'not_tested' | 'in_progress' | 'finished' | 'banned'} test_status - 응시 여부
+ * @property {'not_tested' | 'finished' | 'banned'} test_status - 응시 여부
  * @property {string} applied_at - 시험 신청한 날짜
  */
 

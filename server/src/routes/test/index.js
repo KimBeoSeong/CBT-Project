@@ -9,6 +9,7 @@ import { compareAnswer } from "../../controllers/test/compareAnswer.js";
 import { logExaminee } from "../../controllers/test/log-examinee.js";
 import { storeIpContext } from "../../middlewares/store-ip-context.js";
 import { examAwait } from "../../controllers/test/exam-await.js";
+import { triggerBan } from "../../controllers/test/trigger-ban.js";
 
 /**
  * 해당 라우터는 `/test/*`로 접속
@@ -30,5 +31,7 @@ router.post('/verify-code', verifyCode);
 router.post('/post-answer', autoGrade);
 
 router.post('/logging', storeIpContext, logExaminee);
+
+router.get('/status', triggerBan);
 
 export default router;

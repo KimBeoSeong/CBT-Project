@@ -8,7 +8,7 @@ export const getMyExamApplies = async (req, res) => {
       application_id,
       ea.exam_id,
       es.exam_name AS examName,
-      es.apply_start_date AS applyDate,
+      es.exam_start_time AS examStartDate,
       ea.candidate_id AS candidateId,
       ea.test_status AS testStatus
     FROM examinee_applies ea

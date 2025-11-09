@@ -11,7 +11,7 @@ import { examAuthentication } from "../../controllers/auth/exams-authentication.
 
 // import { examLoginCheck} from "../../controllers/auth/exams-authentication.js"
 import { deleteExamDetail } from "../../controllers/exams/delete-exam-detail.js";
-import { examListController } from "../../controllers/exams/exam-list-controller.js";
+import { loadExamList } from "../../controllers/exams/exam-list-controller.js";
 import { storeIpContext } from "../../middlewares/store-ip-context.js";
 
 /**
@@ -19,7 +19,7 @@ import { storeIpContext } from "../../middlewares/store-ip-context.js";
  */
 const router = Router();
 
-router.get('/examList', examListController);
+router.get('/examList', loadExamList);
 
 // 시험로그인
 router.get('/login', (req,res) => {
