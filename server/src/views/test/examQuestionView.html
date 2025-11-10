@@ -216,40 +216,23 @@
     <script type="module" src="/public/js/scripts/store-answer.js"></script>
     <script type="module" src="/public/js/scripts/register-answer.js"></script>
     <script type="module" src="/public/js/scripts/submit-answer.js"></script>
-    <script
-      type="module"
-      src="/public/js/scripts/detect-suspicious.js"
-    ></script>
+    <script type="module" src="/public/js/scripts/detect-suspicious.js"></script>
     <script type="module" src="/public/js/scripts/pulling-status.js"></script>
+    <!--배열형 정답 중복방지-->
+    <script type="module" src="/public/js/scripts/deduplication.js"> </script>
+
     <script>
-      document.addEventListener("DOMContentLoaded", () => {
-      const selects = document.querySelectorAll(".answer-select");
+      document.getElementById("reset-button").addEventListener("click", () => {
+      // localStorage에서 답안 삭제
+      localStorage.removeItem("answers");
 
-      function updateSelectOptions() {
-        // "-" 제외, 선택된 값만 수집
-        const selectedValues = Array.from(selects)
-          .map(select => select.value)
-          .filter(value => value !== "-");
-
-        selects.forEach(select => {
-          [...select.options].forEach(option => {
-            if (option.value === "-") {
-              option.style.display = ""; // 항상 보이게
-            } else {
-              // 중복 선택 방지
-              if (selectedValues.includes(option.value) && select.value !== option.value) {
-                option.style.display = "none";
-              } else {
-                option.style.display = ""; // 선택 가능
-              }
-            }
-          });
-        });
-      }
-
-      selects.forEach(select => {
-        select.addEventListener("change", updateSelectOptions);
+      // 화면에 표시된 답안 초기화
+      const answerElements = document.querySelectorAll("[id^='qq_']");
+      answerElements.forEach(el => {
+        el.innerHTML = " "; // 기본값으로 표시
       });
+
+      alert("모든 답안이 초기화되었습니다.");
     });
     </script>
   </body>
