@@ -83,7 +83,6 @@ router.get('/examinee', adminSessionMiddleware, getExamineesList);
 router.get('/examinee/detail/:userId', adminSessionMiddleware, async (req, res) => {
   const examineeInfo = await getExamineeDetail(req, res);
   const examineeExams = await getExamineeExams(req, res);
-  console.log(examineeExams);
   
   res.render('admin/examinee-detail', { examineeInfo, examineeExams});
 });

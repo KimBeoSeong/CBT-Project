@@ -7,6 +7,7 @@ import { pool } from "../../libs/mysql.js";
  */
 export const getExamApply = async (req, res) => {
   const examId = req.query.examNo;
+  const userId = req.session.user.userId;
 
   if (!examId) {
     return res.status(400).render("error", {
@@ -15,7 +16,7 @@ export const getExamApply = async (req, res) => {
   }
 
   try {
-    const [rows] = await pool.query(
+    const [row] = await pool.query(
       `
       SELECT 
         exam_id,
@@ -31,13 +32,13 @@ export const getExamApply = async (req, res) => {
       [examId]
     );
 
-    if (!rows.length) {
+    if (!row.length) {
       return res.status(404).render("error", {
         message: "시험 정보를 찾을 수 없습니다.",
       });
     }
 
-    const examInfo = rows[0];
+    const examInfo = row[0];
     const examTime =
       (new Date(examInfo.exam_end_time) - new Date(examInfo.exam_start_time)) /
       (1000 * 60);
