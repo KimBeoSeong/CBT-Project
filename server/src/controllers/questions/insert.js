@@ -109,7 +109,7 @@ export const insertQuestion = async (req, res) => {
         await createJson(questionData);
 
         console.log(' 문제등록 성공:', insertId);
-        res.redirect('/questions/');
+        res.redirect('/questions?created=1');
     } catch (err) {
         console.log(' 문제등록 실패:', err.message);
         res.status(500).send('DB 오류');

@@ -29,6 +29,16 @@ body {
   letter-spacing: -0.3px;
 }
 
+.logo-bind {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo-bind .logo {
+  cursor: pointer;
+}
+
 /* 네비게이션 */
 .auth-nav {
   display: flex;

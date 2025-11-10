@@ -54,7 +54,7 @@
         display: flex;
       }
       .mainView > div >div {
-        width: 300px;
+        width: 200px;
         height: 50px;
         border: 1px solid #000;
       }
@@ -80,6 +80,7 @@
           <input type="hidden" id="application-id" name="application_id" value="{{application_id}}"/>
           <input type="hidden" id="exam-id" value="{{examId}}"/>
           <input type="hidden" name="qBank_id" value="{{pd.qBank_id}}" />
+          <input type="hidden" name="qType" value="{{pd.qType}}" />
           <div class="mainView">
             <div>
               <div style="width: 600px;">{{pd.title}}</div>
@@ -122,11 +123,42 @@
             </div>
             <div>
               <div>정답</div>
-              <div><input
-                  type="text"
-                  name="examAnswer"
-                  value="{{ examAnswer | default('') }}"
-                /></div>
+              <div>
+                <select name="examAnswer" class="answer-select">
+                  <option value="-" selected>-</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
+              <div>
+                <select name="examAnswer2" class="answer-select">
+                  <option value="-" selected>-</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
+              <div>
+                <select name="examAnswer3" class="answer-select">
+                  <option value="-" selected>-</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
+              <div>
+                <select name="examAnswer4" class="answer-select">
+                  <option value="-" selected>-</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
               <div><input type="submit" value="작성" id="submit-button" /></div>
             </div>
             {%else%}
@@ -136,48 +168,14 @@
               <div><input
                   type="text"
                   name="examAnswer"
+                  id="examAnswer"
                   value="{{ examAnswer | default('') }}"
+                  placeholder="한글, 영어, 숫자만 입력 가능"
                 /></div>
               <div><input type="submit" value="작성" id="submit-button" /></div>
             </div>
             {%endif%}
           </div>
-          
-
-              <!-- <td>   //베타때 풀고 답 합치기
-                        <select name="examAnswer">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select name="examAnswer2">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select name="examAnswer3">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select name="examAnswer4">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </select>
-                    </td> 나중에 밑에 있는 코드 지우고 주석 빼기-->
-              
-          
         </form>
       </div>
       <div class="answerBar">
@@ -220,10 +218,38 @@
     <script type="module" src="/public/js/scripts/store-answer.js"></script>
     <script type="module" src="/public/js/scripts/register-answer.js"></script>
     <script type="module" src="/public/js/scripts/submit-answer.js"></script>
-    <script
-      type="module"
-      src="/public/js/scripts/detect-suspicious.js"
-    ></script>
+    <script type="module" src="/public/js/scripts/detect-suspicious.js"></script>
     <script type="module" src="/public/js/scripts/pulling-status.js"></script>
+    <!--배열형 정답 중복방지-->
+    <script type="module" src="/public/js/scripts/deduplication.js"> </script>
+
+    <script>
+      document.getElementById("reset-button").addEventListener("click", () => {
+      // localStorage에서 답안 삭제
+      localStorage.removeItem("answers");
+
+      // 화면에 표시된 답안 초기화
+      const answerElements = document.querySelectorAll("[id^='qq_']");
+      answerElements.forEach(el => {
+        el.innerHTML = " "; // 기본값으로 표시
+      });
+
+      alert("모든 답안이 초기화되었습니다.");
+    });
+    const answerInput = document.getElementById("examAnswer");
+
+    answerInput.addEventListener("input", (e) => {
+      // 공백만 제거
+      e.target.value = e.target.value.replace(/\s/g, "");
+    });
+
+    document.getElementById("submit-button").addEventListener("click", (e) => {
+      const value = answerInput.value;
+      if (/[^a-zA-Z0-9가-힣]/.test(value)) {
+        e.preventDefault();
+        alert("한글, 영어, 숫자만 입력 가능합니다.");
+      }
+    });
+    </script>
   </body>
 </html>

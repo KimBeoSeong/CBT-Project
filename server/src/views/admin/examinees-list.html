@@ -38,17 +38,24 @@
               type="text"
               id="search-keyword"
               placeholder="이름 또는 이메일 입력"
-              oninput="applyFilters()"
+              value="{{ search }}"
             />
           </label>
           <label style="margin-left: 20px">
             <input
               type="checkbox"
               id="filter-banned"
-              onchange="applyFilters()"
+              {{ blacklist if 'checked' else '' }}
             />
             블랙리스트만 보기
           </label>
+          <button
+            id="search-btn"
+            data-page="{{ page }}"
+            data-limit="{{ limit }}"
+          >
+            검색
+          </button>
           <select id="list-option">
             <option value="10" {{ 'selected' if limit == 10 }}>10명씩</option>
             <option value="20" {{ 'selected' if limit == 20 }}>20명씩</option>
@@ -93,7 +100,7 @@
           </tbody>
         </table>
        
-        {% include "templates/pagination.html" %}
+        {% include "templates/pagination-option.html" %}
       </main>
     </section>
     <script>
@@ -164,5 +171,6 @@
       }
     </script>
     <script src="/public/js/patches/list-by-option.js"></script>
+    <script src="/public/js/patches/search-examinee.js"></script>
   </body>
 </html>

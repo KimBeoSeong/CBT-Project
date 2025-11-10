@@ -85,12 +85,13 @@ env.addFilter('getTime', (value) => {
 });
 
 env.addFilter('subjectLabel', (value) => {
-  switch (status) {
+  switch (value) {
     case "subject1": return "정보처리기사";
     case "subject2": return "컴퓨터활용능력";
     case "subject3": return "정보보안기사";
     case "subject4": return "웹디자인개발기능사";
     case "subject5": return "워드프로세서";
+    default: return '해당 없음';
   }
 });
 
