@@ -15,15 +15,15 @@ const env = nunjucks.configure("src/views", {
 env.addFilter("statusLabel", (status) => {
   switch (status) {
     case "active": return "응시 중";
-    case "submitted": return "제출 완료";
+    case "finished": return "제출 완료";
     case "not_tested": return "미응시";
     case "banned": return "퇴출";
-    default: return "미정";
+    default: return "응시 전";
   }
 });
 
 /**
- * 합격여부 한글 변환 필터 등록
+ * 합격여부 한글 변환
  */
 env.addFilter("passedLabel", (passed) => {
   switch (passed) {
@@ -33,6 +33,9 @@ env.addFilter("passedLabel", (passed) => {
   }
 });
 
+/**
+ * 계정 상태 한글 변환
+ */
 env.addFilter("bannedLabel", (status) => {
   switch (status) {
     case "active": return "활성";

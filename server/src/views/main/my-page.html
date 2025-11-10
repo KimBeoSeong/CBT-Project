@@ -43,7 +43,7 @@
         <tr>
           {% for fe in finish_exam %}
           <td>{{fe.examName}}</td>
-          <td>{{fe.applyDate}}</td>
+          <td>{{fe.applyDate | formatTime}}</td>
           <td>{{fe.candidateId}}</td>
           <td>{{fe.testStatus}}</td>
           <td>

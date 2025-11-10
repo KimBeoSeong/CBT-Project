@@ -11,6 +11,7 @@ import { examAuthentication } from "../../controllers/auth/exams-authentication.
 
 // import { examLoginCheck} from "../../controllers/auth/exams-authentication.js"
 import { deleteExamDetail } from "../../controllers/exams/delete-exam-detail.js";
+import { examListController } from "../../controllers/exams/exam-list-controller.js";
 
 /**
  * 해당 라우터는 `/exams/*`로 접속
@@ -48,5 +49,8 @@ router.get('/register',(req,res)=>{
 })
 
 router.get('/searchExamQuestion', getExamQuestionList);
+
+
+router.get('/examList', examListController);
 
 export default router;

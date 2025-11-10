@@ -14,6 +14,7 @@ export const getExamineeExams = async (req, res) => {
     ea.applied_at,
     es.score,
     es.passed,
+    ea.test_status,
     ex.subject_type,
     ex.exam_name,
     ex.exam_start_time,

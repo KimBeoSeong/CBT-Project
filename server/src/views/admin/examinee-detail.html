@@ -10,6 +10,7 @@
         width: 100%;
         border-collapse: collapse;
         margin-top: 20px;
+
       }
       th,
       td {
@@ -63,6 +64,11 @@
             </tr>
           </thead>
           <tbody>
+            {% if  examineeExams.length== 0 %}
+              <tr>
+                <td colspan="7" >조회된 시험이 없습니다</td>
+              </tr>
+            {% endif %}
             {% for exam in examineeExams %}
             <tr>
               <td>{{ exam.exam_name }}</td>
