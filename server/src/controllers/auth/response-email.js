@@ -1,4 +1,4 @@
-import { distroySession } from "../../libs/express-session.js";
+import { destroySession } from "../../libs/express-session.js";
 import { logger } from "../../libs/winston.js";
 
 /**

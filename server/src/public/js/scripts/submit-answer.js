@@ -2,6 +2,8 @@
 document.querySelector("#result-button").addEventListener("click", (e) => {
   e.preventDefault();
 
+  alert('시험이 종료되었습니다. 고생하셨습니다.');
+
   const answers = localStorage.getItem("answers");
   const application_id = document.querySelector(
     'input[name="application_id"]'

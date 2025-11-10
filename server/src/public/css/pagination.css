@@ -11,7 +11,7 @@
   font-family: "Segoe UI", Roboto, sans-serif;
 }
 
-/* 페이지 버튼 기본 스타일 */
+/* 페이지 버튼 공통 스타일 */
 .page-btn {
   display: inline-block;
   padding: 8px 14px;

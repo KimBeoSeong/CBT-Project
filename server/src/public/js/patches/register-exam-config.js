@@ -24,7 +24,7 @@ form.addEventListener("submit", async (e) => {
 
   const examData = {
     examName: payload.examName,
-    subjectType: subjectMap[payload.subjectType],
+    subjectType: payload.subjectType,
     applyStartDate: `${String(payload.applyStartDate)} 00:00:00`,
     applyEndDate: `${String(payload.applyEndDate)} 23:59:59`,
     examStartTime: formatDateTime(startTime),

@@ -60,7 +60,6 @@
               <th>응시일</th>
               <th>시험점수</th>
               <th>합격여부</th>
-              <th>시험상태</th>
             </tr>
           </thead>
           <tbody>
@@ -77,7 +76,6 @@
               <td>{{ exam.exam_start_time | formatTime }}</td>
               <td>{{ exam.score }}</td>
               <td>{{ exam.passed | passedLabel }}</td>
-              <td>{{ exam.test_status | statusLabel }}</td>
             </tr>
             {% endfor %}
           </tbody>

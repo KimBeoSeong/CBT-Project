@@ -22,7 +22,7 @@ env.addFilter('testStatusLabel', (status) => {
  */
 env.addFilter("statusLabel", (status) => {
   switch (status) {
-    case "active": return "응시 중";
+    case "in_progress": return "응시 중";
     case "finished": return "제출 완료";
     case "not_tested": return "미응시";
     case "banned": return "퇴출";
@@ -94,6 +94,17 @@ env.addFilter('getTime', (value) => {
   const date = new Date(value);
   const pad = (n) => n.toString().padStart(2, "0");
   return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
-})
+});
+
+env.addFilter('subjectLabel', (value) => {
+  switch (value) {
+    case "subject1": return "정보처리기사";
+    case "subject2": return "컴퓨터활용능력";
+    case "subject3": return "정보보안기사";
+    case "subject4": return "웹디자인개발기능사";
+    case "subject5": return "워드프로세서";
+    default: return '해당 없음';
+  }
+});
 
 export default app;

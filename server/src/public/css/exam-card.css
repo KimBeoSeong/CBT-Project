@@ -12,6 +12,7 @@ body {
   display: flex;
   flex-direction: column;
   max-width: 1080px;
+  width: 1080px;
   margin: 60px auto;
   padding: 0 20px;
   gap: 20px;
