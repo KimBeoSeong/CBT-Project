@@ -54,7 +54,7 @@
         display: flex;
       }
       .mainView > div >div {
-        width: 300px;
+        width: 200px;
         height: 50px;
         border: 1px solid #000;
       }
@@ -80,6 +80,7 @@
           <input type="hidden" id="application-id" name="application_id" value="{{application_id}}"/>
           <input type="hidden" id="exam-id" value="{{examId}}"/>
           <input type="hidden" name="qBank_id" value="{{pd.qBank_id}}" />
+          <input type="hidden" name="qType" value="{{pd.qType}}" />
           <div class="mainView">
             <div>
               <div style="width: 600px;">{{pd.title}}</div>
@@ -122,11 +123,42 @@
             </div>
             <div>
               <div>정답</div>
-              <div><input
-                  type="text"
-                  name="examAnswer"
-                  value="{{ examAnswer | default('') }}"
-                /></div>
+              <div>
+                <select name="examAnswer" class="answer-select">
+                  <option value="-" selected>-</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
+              <div>
+                <select name="examAnswer2" class="answer-select">
+                  <option value="-" selected>-</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
+              <div>
+                <select name="examAnswer3" class="answer-select">
+                  <option value="-" selected>-</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
+              <div>
+                <select name="examAnswer4" class="answer-select">
+                  <option value="-" selected>-</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
               <div><input type="submit" value="작성" id="submit-button" /></div>
             </div>
             {%else%}
@@ -142,42 +174,6 @@
             </div>
             {%endif%}
           </div>
-          
-
-              <!-- <td>   //베타때 풀고 답 합치기
-                        <select name="examAnswer">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select name="examAnswer2">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select name="examAnswer3">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select name="examAnswer4">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </select>
-                    </td> 나중에 밑에 있는 코드 지우고 주석 빼기-->
-              
-          
         </form>
       </div>
       <div class="answerBar">
@@ -225,5 +221,36 @@
       src="/public/js/scripts/detect-suspicious.js"
     ></script>
     <script type="module" src="/public/js/scripts/pulling-status.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+      const selects = document.querySelectorAll(".answer-select");
+
+      function updateSelectOptions() {
+        // "-" 제외, 선택된 값만 수집
+        const selectedValues = Array.from(selects)
+          .map(select => select.value)
+          .filter(value => value !== "-");
+
+        selects.forEach(select => {
+          [...select.options].forEach(option => {
+            if (option.value === "-") {
+              option.style.display = ""; // 항상 보이게
+            } else {
+              // 중복 선택 방지
+              if (selectedValues.includes(option.value) && select.value !== option.value) {
+                option.style.display = "none";
+              } else {
+                option.style.display = ""; // 선택 가능
+              }
+            }
+          });
+        });
+      }
+
+      selects.forEach(select => {
+        select.addEventListener("change", updateSelectOptions);
+      });
+    });
+    </script>
   </body>
 </html>
