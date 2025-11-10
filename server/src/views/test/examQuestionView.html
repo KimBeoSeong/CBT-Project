@@ -168,7 +168,9 @@
               <div><input
                   type="text"
                   name="examAnswer"
+                  id="examAnswer"
                   value="{{ examAnswer | default('') }}"
+                  placeholder="한글, 영어, 숫자만 입력 가능"
                 /></div>
               <div><input type="submit" value="작성" id="submit-button" /></div>
             </div>
@@ -233,6 +235,20 @@
       });
 
       alert("모든 답안이 초기화되었습니다.");
+    });
+    const answerInput = document.getElementById("examAnswer");
+
+    answerInput.addEventListener("input", (e) => {
+      // 공백만 제거
+      e.target.value = e.target.value.replace(/\s/g, "");
+    });
+
+    document.getElementById("submit-button").addEventListener("click", (e) => {
+      const value = answerInput.value;
+      if (/[^a-zA-Z0-9가-힣]/.test(value)) {
+        e.preventDefault();
+        alert("한글, 영어, 숫자만 입력 가능합니다.");
+      }
     });
     </script>
   </body>
