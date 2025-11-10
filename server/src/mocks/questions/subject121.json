@@ -1,15 +1,11 @@
 {
   "qBank_id": 21,
-  "title": "아키텍처 설계과정이 올바른 순서로 나열된 것은?",
+  "title": "10",
   "subject": "subject1",
-  "qType": "array",
-  "answer": "1234",
-  "description": "아키텍처 설계과정이 올바른 순서로 나열된 것은?",
+  "qType": "subjective",
+  "answer": "asdfasdf",
+  "description": "asdfsdf",
   "qScore": "5",
   "qname": "subject121",
-  "option1": "설계 목표 설정",
-  "option2": "시스템 타입 결정",
-  "option3": "스타일 적용 및 커스터마이즈",
-  "option4": "서브시스템의 기능,인터페이스 동작 작성",
-  "solution": "-"
+  "solution": "adsafds"
 }

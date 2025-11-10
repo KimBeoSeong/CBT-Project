@@ -1,11 +1,11 @@
 {
   "qBank_id": 17,
-  "title": "정보시스템과 관련한 다음 설명에 해당하는 것은?",
+  "title": "6",
   "subject": "subject1",
   "qType": "subjective",
-  "answer": "고가용성솔루션",
-  "description": "- 각 시스템 간에 공유 디스크를 중심으로 클러스터링으로 엮여 다수의 시스템을 동시에 연결할 수 있다.\r\n- 조직, 기업의 기간 업무 서버 등의 안정성을 높이기 위해 사용될 수 있다.\r\n- 여러 가지 방식으로 구현되며 2개의 서버를 연결하는 것으로 2개의 시스템이 각각 업무를 수행하도록 구현하는 방식이 널리 사용된다.",
+  "answer": "asdfasdf",
+  "description": "asdfasdf",
   "qScore": "5",
   "qname": "subject117",
-  "solution": "-"
+  "solution": "asdfasdf"
 }

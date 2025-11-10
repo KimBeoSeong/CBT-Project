@@ -1,15 +1,11 @@
 {
   "qBank_id": 24,
-  "title": "C언어에서 연산자 우선순위가 높은 것에서 낮은 것으로 바 르게 나열하시오",
+  "title": "15",
   "subject": "subject1",
-  "qType": "array",
-  "answer": "1432",
-  "description": "C언어에서 연산자 우선순위가 높은 것에서 낮은 것으로 바\r\n르게 나열하시오",
+  "qType": "subjective",
+  "answer": "dfdfd",
+  "description": "dfdfdfd",
   "qScore": "5",
   "qname": "subject124",
-  "option1": "( )",
-  "option2": "==",
-  "option3": "<",
-  "option4": "<<",
-  "solution": "-"
+  "solution": "dfdfdf"
 }

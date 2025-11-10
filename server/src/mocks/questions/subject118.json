@@ -1,11 +1,11 @@
 {
   "qBank_id": 18,
-  "title": "다음 내용이 설명하는 스토리지 시스템은?",
+  "title": "7",
   "subject": "subject1",
   "qType": "subjective",
-  "answer": "DAS",
-  "description": "- 하드디스크와 같은 데이터 저장장치를 호스트버스 어댑터에 직접 연결하는 방식\r\n- 저장장치와 호스트 기기 사이에 네트워크 디바이스 없이 직접 연결하는 방식으로 구성",
+  "answer": "dfsdf",
+  "description": "asdfd",
   "qScore": "5",
   "qname": "subject118",
-  "solution": "-"
+  "solution": "sdfsdf"
 }
