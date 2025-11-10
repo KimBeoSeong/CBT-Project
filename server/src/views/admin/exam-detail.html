@@ -54,6 +54,7 @@
         </div>
 
         <h1 id="nowexamineelist">응시 수험생 목록</h1>
+        {% include "admin/exam-detail-data.html"%}
         <div id="examinee-info">
           <table border="1">
             <tr>
@@ -78,8 +79,8 @@
               <td>{{ examinee.exam_id }}</td>
               <td>{{ examinee.candidate_id }}</td>
               <td>{{ examinee.verified }}</td>
-              <td>{{ examinee.test_status }}</td>
-              <td>{{ examinee.applied_at }}</td>
+              <td>{{ examinee.test_status | testStatusLabel }}</td>
+              <td>{{ examinee.applied_at |formatTime }}</td>
             </tr>
             {% endfor %}
           </table>
