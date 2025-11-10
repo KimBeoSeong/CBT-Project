@@ -4,70 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>문제목록</title>
+  <link rel="stylesheet" href="/public/css/pagination.css" />
+  <link rel="stylesheet" href="/public/css/questionsList.css" />
 
-  <style>
-    /* 카드 컨테이너 */
-    .card-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    /* 카드 스타일 */
-    .card {
-      flex: 0 0 calc(50% - 8px);
-      border: 1px solid #ccc;
-      padding: 16px;
-      box-sizing: border-box;
-      border-radius: 8px;
-      position: relative;
-    }
-
-    /* 카드 체크박스 */
-    .card .itemCheck {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-    }
-
-    /* 카드 제목 */
-    .card .card-title {
-      margin-bottom: 8px;
-      text-align: center;
-      font-weight: bold;
-      text-decoration: none;
-      color: #333;
-    }
-
-    /* 카드 항목 (시험 종류 / 문제 유형 / 정답) */
-    .card .card-item {
-      margin-bottom: 4px;
-    }
-
-    /* 테이블 하단 페이지네이션 */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    table td {
-      padding: 4px 8px;
-    }
-
-    /* 버튼 스타일 */
-    input[type="button"], input[type="submit"] {
-      padding: 6px 12px;
-      border-radius: 4px;
-      border: 1px solid #666;
-      background-color: #f0f0f0;
-      cursor: pointer;
-    }
-
-    input[type="button"]:hover, input[type="submit"]:hover {
-      background-color: #ddd;
-    }
-  </style>
+  
 
   <script>
     window.onload = () => {
@@ -132,26 +72,25 @@
         {{pd.tot}}개
       </h1>
       
-      <!-- 버튼 행 -->
-      <form id="buttonForm">
-        <table>
-          <tr>
-            <td colspan="6" style="text-align:right;">
-              <input type="button" id="insertQ" value="문제등록">
-              <input type="button" id="deleteQ" value="선택삭제">
-            </td>
-          </tr>
-        </table>
-      </form>
-
-      <!-- 체크박스 + 필터 행 -->
       <form id="searchQuestions" method="get" action="/questions/searchQuestions">
-        <table>
+        <table width="100%">
           <tr>
-            <td style="text-align:left;">
+              <!-- 우측: 버튼 -->
+              <td colspan="6" style="text-align:right;">
+                  <input type="button" id="insertQ" class="btn" value="문제등록">
+                  <input type="button" id="deleteQ" class="btn" value="선택삭제">
+              </td>
+          </tr>
+          <tr>
+
+            <!-- 좌측: 전체 체크박스 -->
+            <td style="width:50%; text-align:left;">
               <input type="checkbox" id="totalCheck">
             </td>
-            <td colspan="5" style="text-align:right;">
+
+            <!-- 우측: 필터 -->
+            <td style="width:50%; text-align:right;">
+
               <select name="subject">
                 <option value="">시험 종류</option>
                 <option value="subject1"{% if(subject=="subject1") %} selected {% endif %}>정보처리기사</option>
@@ -168,7 +107,7 @@
                 <option value="array"{% if(qType=="array") %} selected {% endif %}>배열형</option>
               </select>
 
-              <input type="submit" value="필터링">
+              <input type="submit" value="필터링" class="btn">
             </td>
           </tr>
         </table>
@@ -206,27 +145,25 @@
         </div>
 
         <!-- 페이지네이션 -->
-        <table border="">
-          <tr>
-                        <td colspan="6" align="center">
-                            {% if pd.startPage > 1 %}
-                                <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{pd.startPage - 1}}">[이전]</a>
-                            {% endif %}
+        <nav class="pagination">
+            {# « 이전 그룹 버튼 (6번 이상일 때만 표시) #}
+            {% if pd.startPage > 1 %}
+                <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{pd.startPage - 1}}"class="page-btn">&laquo;</a>
+            {% endif %}
 
-                            {% for p in range(pd.startPage, pd.endPage) %}
-                                {% if p == pd.nowpage %}
-                                    [{{p}}]
-                                {% else %}
-                                    <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{p}}">{{p}}</a>
-                                {% endif %}
-                            {% endfor %}
+            {% for p in range(pd.startPage, pd.endPage) %}
+                {% if p == pd.nowpage %}
+                    <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{p}}"class="page-btn nowpage">{{p}}</a>
+                    
+                {% else %}
+                    <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{p}}"class="page-btn">{{p}}</a>
+                {% endif %}
+            {% endfor %}
 
-                            {% if pd.endPage <= pd.totalPage %}
-                                <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{pd.endPage}}">[다음]</a>
-                            {% endif %}
-                        </td>
-                    </tr>
-        </table>
+            {% if pd.endPage <= pd.totalPage %}
+                <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{pd.endPage}}"class="page-btn">&raquo;</a>
+            {% endif %}
+        </nav>                
       </form>
 
     </main>
