@@ -1,6 +1,6 @@
 {
   "qBank_id": 149,
-  "title": "문서에서 그림을 삽입하고 배치하는 순서.",
+  "title": "문서에서 그림을 삽입하고 배치하는 순서",
   "subject": "subject5",
   "qType": "array",
   "answer": "2143",
@@ -11,5 +11,5 @@
   "option2": "그림 선택",
   "option3": "크기 조정",
   "option4": "배치 설정",
-  "solution": "-"
+  "solution": "-\r\n\r\n"
 }

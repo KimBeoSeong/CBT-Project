@@ -48,16 +48,26 @@
     }
 
     /* 버튼 스타일 */
-    input[type="button"], input[type="submit"] {
-      padding: 6px 12px;
-      border-radius: 4px;
-      border: 1px solid #666;
-      background-color: #f0f0f0;
-      cursor: pointer;
+    .btn {
+      
+      padding: 8px 14px;
+      font-size: 15px;
+      
+      text-decoration: none;
+      border: 1px solid #d0e3ff;
+      border-radius: 6px;
+      background-color: #ffffff;
+      transition: all 0.2s ease-in-out;
+      
+      text-align: center;
+      align-items: center;
     }
 
-    input[type="button"]:hover, input[type="submit"]:hover {
-      background-color: #ddd;
+    .btn:hover {
+      background-color: #e9f3ff;
+      color: #0056b3;
+      transform: translateY(-1px);
+      box-shadow: 0 1px 3px rgba(0, 123, 255, 0.2);
     }
     .nowpage{
       background: #667eea;

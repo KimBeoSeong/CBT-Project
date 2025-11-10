@@ -29,17 +29,21 @@ document.addEventListener("DOMContentLoaded", function () {
             const qType = qTypeSelect.value;
 
             // 모든 Row 숨기기
-            document.querySelectorAll(".subjectiveRow, .multipleRow, .arrayRow").forEach(row => {
+            document.querySelectorAll(".subjectiveRow, .multipleRow, .arrayRow,.defaultRow").forEach(row => {
                 row.style.display = "none";
             });
 
             if (qType === "subjective") {
                 document.querySelector(".subjectiveRow").style.display = "block";
             } else if (qType === "multiple") {
-                document.querySelectorAll(".multipleRow").forEach(r => r.style.display = "block");
+                document.querySelectorAll(".multipleRow").forEach(r => r.style.display = "flex");
             } else if (qType === "array") {
                 document.querySelectorAll(".arrayRow").forEach(r => r.style.display = "flex");
                 handleArraySelectChange();
+            }
+            else{
+                document.querySelector(".defaultRow").style.display = "block";
+
             }
         }
 

@@ -1,0 +1,53 @@
+.container {
+    display: flex;
+
+    align-items: flex-start;
+    /* 상단 기준으로 정렬 */
+}
+
+.answerBar {
+    position: absolute;
+    right: 0;
+
+}
+
+table[name="listTable"] {
+    border-collapse: collapse;
+
+    margin: 20px auto;
+    table-layout: fixed;
+    /* 각 칸 너비 균등 분배 */
+}
+
+table[name="listTable"] td {
+    width: 100px;
+    /* 한 줄에 5개 */
+    height: 80px;
+    /* 세로 크기 고정 */
+    border: 1px solid #999;
+    text-align: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+.topbar{
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    height: 100px;
+    background-color: aqua;
+
+}
+.topbar > div {
+    margin: 10px;
+}
+.topbar > div:nth-child(3){
+    margin-left: auto; 
+}
+.mainView > div{
+    display: flex;
+}
+.mainView > div >div {
+    width: 200px;
+    height: 50px;
+    border: 1px solid #000;
+}
