@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>문제목록</title>
+  <link rel="stylesheet" href="/public/css/pagination.css" />
 
   <style>
     /* 카드 컨테이너 */
@@ -67,6 +68,13 @@
     input[type="button"]:hover, input[type="submit"]:hover {
       background-color: #ddd;
     }
+
+    .nowpage{
+      background: #667eea;
+      border-color: #667eea;
+      color: #ffffff;
+      cursor: default;
+        }
   </style>
 
   <script>
@@ -197,27 +205,25 @@
           {% endfor %}
         </div>
 
-        <table border="" width="100%">
-          <tr>
-            <td colspan="6" align="center">
+        <nav class="pagination">
+            {# « 이전 그룹 버튼 (6번 이상일 때만 표시) #}
+            
               {% if pd.startPage > 1 %}
-              <a href="/questions/{{pd.startPage-1}}">[이전]</a>
+              <a href="/questions/{{pd.startPage-1}}"class="page-btn">&laquo;</a>
               {% endif %}
 
               {% for p in range(pd.startPage,pd.endPage) %}
                 {% if p == pd.nowpage %}
-                  [{{p}}]
+                  <a href="/questions/{{p}}"class="page-btn nowpage">{{p}}</a>
                 {% else %}
-                  <a href="/questions/{{p}}">{{p}}</a>
+                  <a href="/questions/{{p}}"class="page-btn">{{p}}</a>
                 {% endif %}
               {% endfor %}
 
               {% if pd.endPage <= pd.totalPage %}
-              <a href="/questions/{{ pd.endPage }}">[다음]</a>
+              <a href="/questions/{{ pd.endPage }}"class="page-btn">&raquo;</a>
               {% endif %}
-            </td>
-          </tr>
-        </table>
+        </nav>
       </form>
     </main>
   </section>
