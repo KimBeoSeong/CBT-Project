@@ -37,15 +37,7 @@
       margin-bottom: 4px;
     }
 
-    /* 테이블 하단 페이지네이션 */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    table td {
-      padding: 4px 8px;
-    }
+   
 
     /* 버튼 스타일 */
     .btn {
