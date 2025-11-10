@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>시험상세정보페이지</title>
-    <link rel="stylesheet" href="/public/css/admin-examlist.css" />
+    <link rel="stylesheet" href="/public/css/admin-examdetail.css" />
     
   </head>
 
@@ -13,8 +13,8 @@
       {% include "admin/admin-aside.html" %}
 
       <main>
-        <h1>시험상세정보</h1>
-        <button id="deleteBtn" value="{{exam.exam_id}}">시험삭제</button>
+        <h1 id="examlist">시험상세정보</h1>
+        <button id="deleteBtn" value="{{exam.exam_id}}">시험삭제 하기</button>
 
         <div id="detail-info">
           <table border="1">
@@ -57,7 +57,7 @@
           </table>
         </div>
 
-        <h1>응시 수험생 목록</h1>
+        <h1 id="nowexamineelist">응시 수험생 목록</h1>
         <div id="examinee-info">
           <table border="1">
             <tr>
@@ -91,7 +91,6 @@
       {% include "templates/pagination.html"%}
       </main>
     </section>
-
     <script>
       // 시험삭제 함수
       function goExamInfo() {
