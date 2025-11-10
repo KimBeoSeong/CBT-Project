@@ -107,11 +107,14 @@
       }
     };
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('deleted') === '1') {
-        alert("삭제되었습니다.");
-        // 알림 후 URL Parameter 제거 (새로고침 시 alert 또 뜨는 것 방지)
-        history.replaceState(null, "", location.pathname);
+    const deleted = urlParams.get('deleted');
+    const message = urlParams.get('message');
+
+    if (deleted) {
+      alert(message || (deleted === '1' ? '삭제되었습니다.' : '삭제 실패'));
+      history.replaceState(null, "", location.pathname); // URL 파라미터 제거
     }
+
     if (urlParams.get('created') === '1') {
         alert("등록되었습니다.");
         history.replaceState(null, "", location.pathname);
