@@ -1,5 +1,7 @@
 import { testList } from "../components/test-list.js";
 
+const testContainer = document.querySelector("#test-section")
+
 const updateTestList = async () => {
   try {
     const response = await fetch("/admin/get-test", {
@@ -12,15 +14,12 @@ const updateTestList = async () => {
     /** @type {{ data: ExamSession[] }} */
     const { data } = await response.json();
 
-    const section = document.querySelector("#test-section");
-    section.innerHTML = testList(data);
+    testContainer.innerHTML = testList(data);
   } catch (err) {
     console.error(err);
   }
 };
 
-// 최초 1회 즉시 호출
 updateTestList();
 
-// 2초마다 갱신
 setInterval(updateTestList, 2000);

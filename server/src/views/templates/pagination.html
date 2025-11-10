@@ -1,0 +1,27 @@
+{% set groupSize = 5 %}
+{% set groupStart = ((page - 1) // groupSize) * groupSize + 1 %}
+{% set groupEnd = groupStart + groupSize - 1 %}
+{% if groupEnd > totalPages %}
+  {% set groupEnd = totalPages %}
+{% endif %}
+
+<nav class="pagination">
+  {# « 이전 그룹 버튼 (6번 이상일 때만 표시) #}
+  {% if groupStart > 1 %}
+    <a href="?page={{ groupStart - 1 }}&limit={{ limit }}" class="page-btn">&laquo;</a>
+  {% endif %}
+
+  {# 페이지 번호 5개 묶음 표시 #}
+  {% for i in range(groupStart, groupEnd + 1) %}
+    {% if i == page %}
+      <span class="page-btn active">{{ i }}</span>
+    {% else %}
+      <a href="?page={{ i }}&limit={{ limit }}" class="page-btn">{{ i }}</a>
+    {% endif %}
+  {% endfor %}
+
+  {# » 다음 그룹 버튼 (마지막 묶음 전까지만 표시) #}
+  {% if groupEnd < totalPages %}
+    <a href="?page={{ groupEnd + 1 }}&limit={{ limit }}" class="page-btn">&raquo;</a>
+  {% endif %}
+</nav>

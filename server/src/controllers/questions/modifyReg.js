@@ -15,6 +15,7 @@ const __dirname = path.dirname(__filename);
 export const modifyReg = async (req, res) => {
   const { qBank_id, title, subject, qAnswer, description, nowpage,qType,qScore,solution} = req.body;
     let answer = qAnswer;
+    let qid = Number(qBank_id)
     let requiredFields = { 
         제목: title, 
         과목: subject, 
@@ -61,7 +62,7 @@ export const modifyReg = async (req, res) => {
             answer = qAnswer + answer1 + answer2 + answer3;
         }
         else {
-            console.log("주관식이라 여기 지나감")
+            console.log("단답형이라 여기 지나감")
         }
 
     const missing = Object.entries(requiredFields)
@@ -81,7 +82,7 @@ export const modifyReg = async (req, res) => {
     // 기존 qname 가져오기
     const [[oldData]] = await pool.query(
       `SELECT qname FROM question_bank WHERE qBank_id = ?`,
-      [qBank_id]
+      [qid]
     );
     const oldQname = oldData.qname;
 
@@ -102,27 +103,27 @@ export const modifyReg = async (req, res) => {
 
 
         // 새 qname 및 DB 업데이트
-        const qname = subject + qBank_id;
+        const qname = subject + qid;
         await pool.query(
             `UPDATE question_bank SET title = ?, subject = ?,qType = ? ,answer = ?,qScore = ? ,qname = ? WHERE qBank_id = ?`,
-            [title, subject,qType ,answer, qScore, qname, qBank_id]
+            [title, subject,qType ,answer, qScore, qname, qid]
         );
 
 
         //문제 유형에 따라 json파일에 들어갈 내용 구분
         if(qType === "multiple"){
-            questionData = { qBank_id:qBank_id, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution};
+            questionData = { qBank_id:qid, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution};
         }
         else if(qType === "array"){
-            questionData = { qBank_id:qBank_id, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution };
+            questionData = { qBank_id:qid, title, subject, qType, answer, description, qScore, qname, option1, option2, option3, option4,solution };
         }
         else{
-            questionData = { qBank_id:qBank_id, title, subject, qType, answer, description, qScore, qname ,solution};
+            questionData = { qBank_id:qid, title, subject, qType, answer, description, qScore, qname ,solution};
         }
         await createJson(questionData);
         
 
-        console.log(' 문제갱신 성공:', qBank_id);
+        console.log(' 문제갱신 성공:', qid);
         res.redirect(`/questions/detail/${qname}/${nowpage}`);
         //res.json({ chk: true, qname, nowpage });
     } catch (err) {

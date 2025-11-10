@@ -1,87 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>시험목록</title>
+    <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
+    <link rel="stylesheet" href="/public/css/admin-examlist.css" />
+    <link rel="stylesheet" href="/public/css/pagination.css" />
+  </head>
+  <body>
+    <section class="content-container">
+      {% include "admin/admin-aside.html" %}
+      <main>
+        <h1>시험목록</h1>
+        <button id="register-btn">시험등록 하기</button>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>시험목록</title>
-  <link rel="stylesheet" href="/public/css/admin-dashboard.css" /><!-- css 적용하기-->
-</head>
+        <div class="filter-bar">
+          <form method="get" action="/admin/examlist" class="filter-form">
+            <select name="status">
+              <option value="">전체 상태</option>
+              <option value="not_tested" {% if status == 'not_tested' %}selected{% endif %}>응시 전</option>
+              <option value="in_progress" {% if status == 'in_progress' %}selected{% endif %}>응시 중</option>
+              <option value="tested" {% if status == 'tested' %}selected{% endif %}>응시 종료</option>
+            </select>
 
-<body>
-  <section class="content-container">
-    {%include "admin/admin-aside.html"%}<!-- 사이드바 적용하기 -->
-    <main>
-      <h1>시험목록</h1>
-      <button id="register-btn">시험등록 하기</button>
-      
-      <div id="data-result"></div>
-    </main>
-  </section>
+            <select name="subject_type">
+              <option value="">전체 과목</option>
+              <option value="subject1" {% if subject_type == '정보처리기사' %}selected{% endif %}>정보처리기사</option>
+              <option value="subject2" {% if subject_type == '컴퓨터활용능력' %}selected{% endif %}>컴퓨터활용능력</option>
+              <option value="subject3" {% if subject_type == '정보보안기사' %}selected{% endif %}>정보보안기사</option>
+              <option value="subject4" {% if subject_type == '웹디자인개발기능사' %}selected{% endif %}>웹디자인개발기능사</option>
+              <option value="subject5" {% if subject_type == '워드프로세서' %}selected{% endif %}>워드프로세서</option>
+            </select>
 
-   <script>
-    // onclick 함수 정의
-    function goExamInfo(examId){
-      location.href = `/exams/detail/${examId}`;
-    }
-    (async () => {
-      try {
-        const res = await fetch("/exams/examList", { method: "GET" });
-        const { data } = await res.json();
-        const container = document.getElementById("data-result");
+            <select name="sort">
+              <option value="desc" {% if sort == 'desc' %}selected{% endif %}>날짜순 ↓</option>
+              <option value="asc" {% if sort == 'asc' %}selected{% endif %}>날짜순 ↑</option>
+            </select>
 
-        let template = `
-          <table border="1">
-            <thead>
-              <tr>
-                <th>아이디</th>
-                <th>시험종류</th>
-                <th>시험명</th>
-                <th>시험코드</th>
-                <th>접수기간</th>
-                <th>시험일</th>
-                <th>신청상태</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${data.map(exam => `
-                <tr>
-                  <td>${exam.exam_id}</td>
-                  <td>${exam.subject_type}</td>
-                  <td onclick="goExamInfo(${exam.exam_id})">${exam.exam_name}</td>
-                  <td>${exam.exam_code}</td>
-                  <td>${exam.apply_start_date} ~ ${exam.apply_end_date}</td>
-                  <td>${exam.exam_start_time} ~ ${exam.exam_end_time}</td>
-                  <td>
-                    <input type="button" class="apply-btn" data-id="${exam.exam_id}" value="${exam.status}">
-                  </td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        `;
+            <button type="submit">필터 적용</button>
+          </form>
+        </div>
 
-        container.innerHTML = template;
+        <table border="1">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>시험명</th>
+              <th>시험종류</th>
+              <th>시험코드</th>
+              <th>접수기간</th>
+              <th>시험일</th>
+              <th>상태</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for exam in examList %}
+            <tr>
+              <td data-label="ID">{{ exam.exam_id }}</td>
+              <td data-label="시험명" onclick="goExamInfo('{{ exam.exam_id }}')">
+                {{ exam.exam_name }}
+              </td>
+              <td data-label="시험종류"> 
+                {% if  exam.subject_type == "subject1" %} 정보처리기사
+                {% elif  exam.subject_type == "subject2" %} 컴퓨터활용능력
+                {% elif  exam.subject_type == "subject3" %} 정보보안기사
+                {% elif  exam.subject_type == "subject4" %} 웹디자인개발기능사
+                {% elif  exam.subject_type == "subject5" %} 워드프로세서
+                {% else %} 미정
+                {% endif %}</td>
+              <td data-label="시험코드">{{ exam.exam_code }}</td>
+              <td data-label="접수기간">
+                {{ exam.apply_start_date | formatDate }} ~
+                {{ exam.apply_end_date | formatDate }}
+              </td>
+              <td data-label="시험일">
+                {{ exam.exam_start_time | formatTime }} ~
+                {{ exam.exam_end_time | getTime }}
+              </td>
+              <td data-label="상태">
+                {% if exam.status == 'not_tested' %}
+                  <span class="status-badge gray">응시 전</span>
+                {% elif exam.status == 'in_progress' %}
+                  <span class="status-badge blue">응시 중</span>
+                {% elif exam.status == 'tested' %}
+                  <span class="status-badge green">응시 종료</span>
+                {% else %}
+                  <span class="status-badge gray">-</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
 
-        // 신청 버튼 이벤트
-        document.querySelectorAll(".apply-btn").forEach(btn => {
-          if (btn.value === "published") { // 신청가능 상태
-            btn.addEventListener("click", () => {
-              location.href = `/pages/examList/examApply?examNo=${btn.dataset.id}`;
-            });
-          }
-        });
+        {% include "templates/pagination.html" %}
+      </main>
+    </section>
 
-      } catch (err) {
-        console.error(err);
+    <script>
+      // 시험 상세 페이지 이동
+      function goExamInfo(examId) {
+        location.href = `/exams/detail/${examId}`;
       }
-    })();
-    // 시험등록 버튼 클릭 시
-    document.getElementById("register-btn").addEventListener("click",()=>{
-      location.href = "config"
-    })
 
-  </script>
-</body>
-
+      // 시험등록 버튼
+      document
+        .getElementById("register-btn")
+        .addEventListener("click", () => (location.href = "/admin/config"));
+    </script>
+  </body>
 </html>

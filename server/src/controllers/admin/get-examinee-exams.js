@@ -6,7 +6,7 @@ export const getExamineeExams = async (req, res) => {
 
   // 수험생 시험 목록
   let [examineeExams] = 
-  await pool.query(`SELECT 
+  await pool.query(/* sql */`SELECT 
     ea.application_id,
     ea.user_id,
     ea.exam_id,

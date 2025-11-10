@@ -1,11 +1,3 @@
-// 초기화 버튼
-document.querySelector("#reset-button").addEventListener("click", (e) => {
-  e.preventDefault();
-  localStorage.removeItem("answers"); // 완전 삭제
-  console.log("초기화됨:", localStorage.getItem("answers"));
-  location.reload(); // 새로고침으로 테이블 초기상태 갱신
-});
-
 // 제출 버튼
 document.querySelector("#result-button").addEventListener("click", (e) => {
   e.preventDefault();

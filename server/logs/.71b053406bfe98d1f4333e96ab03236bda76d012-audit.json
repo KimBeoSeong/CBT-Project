@@ -24,6 +24,21 @@
             "date": 1762444060567,
             "name": "logs\\2025-11-07.log",
             "hash": "c965d21bac2c60415ccbf1d76a76f4fbc52bc107984c2488b273b18e7b9a5551"
+        },
+        {
+            "date": 1762608389588,
+            "name": "logs\\2025-11-08.log",
+            "hash": "211a2a1908ded7a47853eaa2fc82c4e8e5adac9013d6d3ae533a70cd98a4e3f3"
+        },
+        {
+            "date": 1762614241360,
+            "name": "logs\\2025-11-09.log",
+            "hash": "a584843d5b5c8c10f5e4899bcb5e4a02d8bd644ebceb7227dde7ace6464fb650"
+        },
+        {
+            "date": 1762700841286,
+            "name": "logs\\2025-11-10.log",
+            "hash": "8ae352dd8fcd897a34868c1fc65c0ed091cf4bb63df905c7be567aa77386ec84"
         }
     ],
     "hashType": "sha256"
