@@ -1,26 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>시험 유의 사항 안내</title>
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>시험 유의 사항 안내</title>
-</head>
-<style>
-  .container {
-    border: 1px solid black;
-    border-color: black;
-    max-width: 70%;
-    height: 70vh;
-    margin: 20px auto;
-    padding: 20px;
-    line-height: 1.6;
-    overflow: auto;
-  }
-</style>
-
-<body>
-  <div class="container">
+  <body>
     <h1>시험유의사항안내</h1>
     <h2>제1조 (목적)</h2>
 
@@ -52,7 +38,7 @@
     </p>
 
     <h2>제4조 (부정행위에 대한 조치)</h2>
-
+    
     <p>
       부정행위가 적발된 경우, 시험 즉시 중단 및 퇴출 조치가 이루어집니다. 해당
       응시자는 해당 시험의 응시 자격이 박탈되며, 점수는 0점으로 처리됩니다. 필요
@@ -76,37 +62,40 @@
       본인은 상기 약관의 내용을 모두 숙지하였으며, 부정행위 발생 시 시험이 즉시
       중단되고 응시 자격이 박탈될 수 있음을 충분히 인지하고 이에 동의합니다.
     </p>
-
-  </div>
-
-  <div align="center">
-    <input type="checkbox" id="agree" name="agree" onclick="submitAgreement()" />
+    <input
+      type="checkbox"
+      id="agree"
+      name="agree"
+      onclick="submitAgreement()"
+    />
     <label for="agree">약관에 동의합니다.</label>
-  </div>
-  <br />
+    <br />
 
-  <div class="" align="center">
-  <button type="submit" name="agreeButton" id="agreeButton" style="display: none" onclick="goToNextPage()">
-    동의 및 계속
-  </button>
-  </div>
+    <button
+      type="submit"
+      name="agreeButton"
+      id="agreeButton"
+      style="display: none"
+      onclick="goToNextPage()"
+    >
+      동의 및 계속
+    </button>
 
-  <script>
-    function submitAgreement() {
-      const isChecked = document.getElementById("agree").checked;
-      const agreeButton = document.getElementById("agreeButton");
+    <script>
+      function submitAgreement() {
+        const isChecked = document.getElementById("agree").checked;
+        const agreeButton = document.getElementById("agreeButton");
 
-      if (isChecked) {
-        agreeButton.style.display = "inline-block";
-      } else {
-        agreeButton.style.display = "none";
+        if (isChecked) {
+          agreeButton.style.display = "inline-block";
+        } else {
+          agreeButton.style.display = "none";
+        }
       }
-    }
 
-    function goToNextPage() {
-      window.location.href = "/test/exam-await";
-    }
-  </script>
-</body>
-
+      function goToNextPage() {
+        window.location.href = "/test/exam-await";
+      }
+    </script>
+  </body>
 </html>

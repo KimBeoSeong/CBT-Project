@@ -40,7 +40,7 @@ export const deleteQuestion = async (req, res) => {
     await pool.query(`DELETE FROM question_bank WHERE qBank_id IN (?)`, [ids]);
     
     console.log(" DB 삭제 성공");
-    res.redirect("/questions?deleted=1");
+    res.redirect("/questions/");
   } catch (err) {
     console.log(" 삭제 실패:", err.message);
     res.status(500).send("DB 오류");

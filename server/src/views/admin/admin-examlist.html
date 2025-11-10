@@ -26,11 +26,11 @@
 
             <select name="subject_type">
               <option value="">전체 과목</option>
-              <option value="subject1" {% if subject_type == '정보처리기사' %}selected{% endif %}>정보처리기사</option>
-              <option value="subject2" {% if subject_type == '컴퓨터활용능력' %}selected{% endif %}>컴퓨터활용능력</option>
-              <option value="subject3" {% if subject_type == '정보보안기사' %}selected{% endif %}>정보보안기사</option>
-              <option value="subject4" {% if subject_type == '웹디자인개발기능사' %}selected{% endif %}>웹디자인개발기능사</option>
-              <option value="subject5" {% if subject_type == '워드프로세서' %}selected{% endif %}>워드프로세서</option>
+              <option value="정보처리기능사" {% if subject_type == '정보처리기능사' %}selected{% endif %}>정보처리기능사</option>
+              <option value="컴퓨터활용능력" {% if subject_type == '컴퓨터활용능력' %}selected{% endif %}>컴퓨터활용능력</option>
+              <option value="정보보안기사" {% if subject_type == '정보보안기사' %}selected{% endif %}>정보보안기사</option>
+              <option value="웹디자인개발기능사" {% if subject_type == '웹디자인개발기능사' %}selected{% endif %}>웹디자인개발기능사</option>
+              <option value="컴퓨터활용능력1급" {% if subject_type == '컴퓨터활용능력1급' %}selected{% endif %}>컴퓨터활용능력1급</option>
             </select>
 
             <select name="sort">
@@ -61,14 +61,7 @@
               <td data-label="시험명" onclick="goExamInfo('{{ exam.exam_id }}')">
                 {{ exam.exam_name }}
               </td>
-              <td data-label="시험종류"> 
-                {% if  exam.subject_type == "subject1" %} 정보처리기사
-                {% elif  exam.subject_type == "subject2" %} 컴퓨터활용능력
-                {% elif  exam.subject_type == "subject3" %} 정보보안기사
-                {% elif  exam.subject_type == "subject4" %} 웹디자인개발기능사
-                {% elif  exam.subject_type == "subject5" %} 워드프로세서
-                {% else %} 미정
-                {% endif %}</td>
+              <td data-label="시험종류">{{ exam.subject_type }}</td>
               <td data-label="시험코드">{{ exam.exam_code }}</td>
               <td data-label="접수기간">
                 {{ exam.apply_start_date | formatDate }} ~

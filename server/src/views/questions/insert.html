@@ -31,154 +31,137 @@
     </style>
 </head>
 <body>
-<section class="content-container">
-    {%include "admin/admin-aside.html"%}
-    <main>
-        <h1>문제등록</h1>
-        <form action="/questions/insert" method="post">
-            <div class="wrapper">
-
-                <!-- 기본 정보 -->
-                <div class="container">
-                    <div>문제 제목</div>
-                    <div><input type="text" name="title"></div>
-
-                    <div>시험 종류</div>
-                    <div>
-                        <select name="subject" required>
-                            <option value="">-- 선택하세요 --</option>
-                            <option value="subject1">정보처리기사</option>
-                            <option value="subject2">컴퓨터활용능력</option>
-                            <option value="subject3">정보보안기사</option>
-                            <option value="subject4">웹디자인개발기능사</option>
-                            <option value="subject5">워드프로세서</option>
-                        </select>
+    <section class="content-container">
+        {%include "admin/admin-aside.html"%}
+        <main>
+            <h1>문제등록</h1>
+            <form action="/questions/insert" method="post">
+                <div class="wrapper">
+                    <div class="container">
+                        <div>문제 제목</div>
+                        <div><input type="text" name="title"></div>
+                        <div>시험 종류</div>
+                        <div>
+                            <select name="subject" required>
+                                <option value="">-- 선택하세요 --</option>
+                                <option value="subject1">정보처리기사</option>
+                                <option value="subject2">컴퓨터활용능력</option>
+                                <option value="subject3">정보보안기사</option>
+                                <option value="subject4">웹디자인개발기능사</option>
+                                <option value="subject5">워드프로세서</option>
+                            </select></div>
                     </div>
-                </div>
-
-                <!-- 문제 유형/배점 -->
-                <div class="container">
-                    <div>문제 유형</div>
-                    <div>
-                        <select name="qType" id="qType" required>
-                            <option value="">-- 선택하세요 --</option>
-                            <option value="multiple">객관식</option>
-                            <option value="subjective">단답형</option>
-                            <option value="array">배열형</option>
-                        </select>
+                    <div class="container">
+                        <div>문제 유형</div>
+                        <div>
+                            <select name="qType" id="qType" required>
+                                <option value="">-- 선택하세요 --</option>
+                                <option value="multiple">객관식</option>
+                                <option value="subjective">단답형</option>
+                                <option value="array">배열형</option>
+                                
+                            </select>
+                        </div>
+                        <div>문제 배점</div>
+                        <div><input type="text" name="qScore"></div>
                     </div>
-                    <div>문제 배점</div>
-                    <div><input type="text" name="qScore"></div>
-                </div>
-
-                <!-- 문제 본문 -->
-                <div class="container">
-                    <div>문제 본문</div>
-                    <div><textarea name="description"></textarea></div>
-                </div>
-
-                <!-- 객관식 보기 입력창 -->
-                <div class="multipleRow container" style="display:none;">
-                    <div>보기 1번</div>
-                    <div><input type="text" name="m_option1"></div>
-                </div>
-                <div class="multipleRow container" style="display:none;">
-                    <div>보기 2번</div>
-                    <div><input type="text" name="m_option2"></div>
-                </div>
-                <div class="multipleRow container" style="display:none;">
-                    <div>보기 3번</div>
-                    <div><input type="text" name="m_option3"></div>
-                </div>
-                <div class="multipleRow container" style="display:none;">
-                    <div>보기 4번</div>
-                    <div><input type="text" name="m_option4"></div>
-                </div>
-
-                <!-- 배열형 보기 입력창 -->
-                <div class="arrayRow container" style="display:none;">
-                    <div>보기 1번</div><div><input type="text" name="a_option1"></div>
-                </div>
-                <div class="arrayRow container" style="display:none;">
-                    <div>보기 2번</div><div><input type="text" name="a_option2"></div>
-                </div>
-                <div class="arrayRow container" style="display:none;">
-                    <div>보기 3번</div><div><input type="text" name="a_option3"></div>
-                </div>
-                <div class="arrayRow container" style="display:none;">
-                    <div>보기 4번</div><div><input type="text" name="a_option4"></div>
-                </div>
-
-                <!-- 정답 입력 -->
-                <div class="container">
-                    <div>문제 정답</div>
-
-                    <!-- 단답형 -->
-                    <div class="subjectiveRow">
-                        <input type="text" name="qAnswer" placeholder="한글,영어,숫자만 입력가능">
+                    <div class="container">
+                        <div>문제 본문</div>
+                        <div><textarea name="description"></textarea></div>
                         
                     </div>
 
-                    <!-- 객관식 -->
-                    <div class="multipleRow" style="display:none;">
-                        <select name="multipleAnswer" class="answer-select">
-                            <option value="">선택</option>
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </select>
+                    <!--객관식 보기 입력창-->
+                    <div class="multipleRow container" style="display:none;">
+                        <div>보기 1번</div>
+                        <div><input type="text" name="m_option1"></div>
+                    </div>
+                    <div class="multipleRow container" style="display:none;">
+                        <div>보기 2번</div>
+                        <div><input type="text" name="m_option2"></div>
+                    </div>
+                    <div class="multipleRow container" style="display:none;">
+                        <div>보기 3번</div>
+                        <div><input type="text" name="m_option3"></div>
+                    </div>
+                    <div class="multipleRow container" style="display:none;">
+                        <div>보기 4번</div>
+                        <div><input type="text" name="m_option4"></div>
                     </div>
 
-                    <!-- 배열형 -->
-                    <div class="arrayRow" style="display:none; display:flex; gap:5px;">
-                        <select name="arrayAnswer1" class="array-select">
-                            <option value="">선택</option>
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </select>
-                        <select name="arrayAnswer2" class="array-select">
-                            <option value="">선택</option>
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </select>
-                        <select name="arrayAnswer3" class="array-select">
-                            <option value="">선택</option>
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </select>
-                        <select name="arrayAnswer4" class="array-select">
-                            <option value="">선택</option>
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </select>
+                    <!--배열형 보기 입력창-->
+                    <div class="arrayRow container" style="display:none;">
+                        <div>보기 1번</div>
+                        <div><input type="text" name="a_option1"></div>
+                    </div>
+                    <div class="arrayRow container" style="display:none;">
+                        <div>보기 2번</div>
+                        <div><input type="text" name="a_option2"></div>
+                    </div>
+                    <div class="arrayRow container" style="display:none;">
+                        <div>보기 3번</div>
+                        <div><input type="text" name="a_option3"></div>
+                    </div>
+                    <div class="arrayRow container" style="display:none;">
+                        <div>보기 4번</div>
+                        <div><input type="text" name="a_option4"></div>
+                    </div>
+                    <div class="container">
+                        <div>문제 정답</div>
+                        <div><input type="text" name="qAnswer"></div>
+                        <div class="arrayRow" style="display:none;"><input type="text" name="answer1"></td></div>
+                        <div class="arrayRow" style="display:none;"><input type="text" name="answer2"></td></div>
+                        <div class="arrayRow" style="display:none;"><input type="text" name="answer3"></td></div>
+                        
+                    </div>
+                    <div class="container">
+                        <div id="submitbox">
+                            <div>정답 해설</div>
+                            <div><input type="submit" value="작성"></div>
+                            <div><a href="/questions/{{nowpage}}">뒤로</a></div>
+                        </div>
+                        <div style="height: 200px;"><input type="text" name="solution"></div>
+                        
                     </div>
                 </div>
+                
+            </form>
+        </main>
+    </section>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const qTypeSelect = document.getElementById("qType");
 
-                <!-- 제출 -->
-                <div class="container">
-                    <div id="submitbox">
-                        <div>정답 해설</div>
-                        <div><input type="submit" value="작성"></div>
-                        <div><a href="/questions/{{nowpage}}">뒤로</a></div>
-                    </div>
-                    <div style="height: 200px;"><input type="text" name="solution"></div>
-                </div>
+            function updateRows() {
+                const qType = qTypeSelect.value;
 
-            </div>
-        </form>
-    </main>
-</section>
+                // 일단 전부 숨기고 비활성화
+                document.querySelectorAll(".multipleRow, .arrayRow").forEach(row => {
+                    row.style.display = "none";
+                    row.querySelectorAll("input").forEach(el => el.disabled = true);
+                });
 
-<script type="module" src="/public/js/scripts/insertDedu.js"></script>
+                // 선택된 유형만 표시 및 활성화
+                if (qType === "multiple") {
+                    document.querySelectorAll(".multipleRow").forEach(row => {
+                        row.style.display = "";
+                        row.querySelectorAll("input").forEach(el => el.disabled = false);
+                    });
+                } else if (qType === "array") {
+                    document.querySelectorAll(".arrayRow").forEach(row => {
+                        row.style.display = "";
+                        row.querySelectorAll("input").forEach(el => el.disabled = false);
+                    });
+                }
+            }
+
+            // qType이 변경될 때마다 실행
+            qTypeSelect.addEventListener("change", updateRows);
+
+            // 페이지가 처음 로드될 때 초기 상태 설정
+            updateRows();
+        });
+    </script>
 </body>
-
 </html>

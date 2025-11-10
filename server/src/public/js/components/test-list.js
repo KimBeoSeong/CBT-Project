@@ -15,15 +15,6 @@ const listTitle = [
  * @param {ExamSession[]} data
  */
 export const testList = (data) => {
-  // subject_type -> 한글 이름 매핑
-  const subjectMap = {
-    subject1: "정보처리기사",
-    subject2: "컴퓨터활용능력",
-    subject3: "정보보안기사",
-    subject4: "웹디자인개발기능사",
-    subject5: "워드프로세서",
-  };
-
   return html`
     <header>
       ${listTitle
@@ -40,7 +31,7 @@ export const testList = (data) => {
           (list) => /* html */ `
             <li class='test-element'>
               <div>${list.exam_id}</div>
-              <div>${subjectMap[list.subject_type] || "미정"}</div>
+              <div>${list.subject_type}</div>
               <div>${list.exam_name}</div>
               <div>${list.exam_code}</div>
               <div>${formatDate(
