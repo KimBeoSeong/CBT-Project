@@ -5,28 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
+    <link rel="stylesheet" href="/public/css/admin-examlist.css" />
     <link rel="stylesheet" href="/public/css/pagination.css" />
-    <style>
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 20px;
-      }
-      th,
-      td {
-        border: 1px solid #ccc;
-        padding: 10px;
-        text-align: left;
-      }
-      tr > td:nth-child(3){
-        color: #00f;
-        cursor: pointer;
-      }
-      th {
-        background-color: #f4f4f4;
-      }
-    </style>
   </head>
+  <style>
+    td:nth-child(3){
+      color: #00f;
+      cursor: pointer;
+    }
+  .ban-btn {
+    background-color: #2ecc71; /* 초록 */
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .ban-btn:hover {
+    background-color: #27ae60;
+  }
+
+  .unban-btn {
+    background-color: #e74c3c; /* 빨강 */
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .unban-btn:hover {
+    background-color: #c0392b;
+  }
+  </style>
   <body>
     <section class="content-container">
       {% include "admin/admin-aside.html" %}
@@ -41,11 +53,6 @@
               placeholder="이름 또는 이메일 입력"
               value="{{ keyword }}"
               onkeydown="if(event.key === 'Enter') applyFilters()"
-            />
-            <input
-              type="button"
-              onclick="applyFilters('{{ limit }}')"
-              value="검색"
             />
           </label>
           <label style="margin-left: 20px">
@@ -94,6 +101,7 @@
                   id="blacklist-btn{{examinee.user_id}}"
                   onclick="toggleStatus('{{examinee.user_id}}')"
                   value="{% if examinee.status == 'banned' %}해제하기{% else %}등록하기{% endif %}"
+                  class="{% if examinee.status == 'banned' %}unban-btn{% else %}ban-btn{% endif %}"
                 />
               </td>
             </tr>
