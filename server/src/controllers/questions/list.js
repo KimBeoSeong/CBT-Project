@@ -27,7 +27,7 @@ export const getAllQuestions = async (req, res) => {
     const startPage = Math.floor((nowpage - 1) / pageLimit) * pageLimit + 1;
     const endPage = Math.min(startPage + pageLimit, totalPage + 1);
 
-        const pd = { nowpage, start, startPage, endPage, totalPage };
+        const pd = { nowpage, start, startPage, endPage, totalPage,tot};
         res.render('questions/list.html', { mainData: rows, pd });
     } catch (err) {
         console.log('서버에러: ', err);
@@ -76,7 +76,7 @@ export const searchQuestions = async (req, res) => {
         const startPage = Math.floor((nowpage - 1) / pageLimit) * pageLimit + 1;
         const endPage = Math.min(startPage + pageLimit, totalPage + 1);
 
-        const pd = { nowpage, start, startPage, endPage, totalPage };
+        const pd = { nowpage, start, startPage, endPage, totalPage,tot };
 
         res.render('questions/searchlist.html', {
             mainData: rows,

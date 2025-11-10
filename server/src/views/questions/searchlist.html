@@ -109,8 +109,23 @@
   <section class="content-container">
     {% include "admin/admin-aside.html" %}
     <main>
-      <h1>문제목록</h1>
-
+      <h1>
+        {% if subject == "subject1" %} 정보처리기사
+        {% elif subject == "subject2" %} 컴퓨터활용능력
+        {% elif subject == "subject3" %} 정보보안기사
+        {% elif subject == "subject4" %} 웹디자인개발기능사
+        {% elif subject == "subject5" %} 워드프로세서
+        {% else %}
+        {% endif %}
+        
+        {% if qType == "multiple" %} 객관식
+        {% elif qType == "subjective" %} 단답형
+        {% elif qType == "array" %} 배열형
+        {% else %}
+        {% endif %}
+        {{pd.tot}}개
+      </h1>
+      
       <!-- 버튼 행 -->
       <form id="buttonForm">
         <table>
