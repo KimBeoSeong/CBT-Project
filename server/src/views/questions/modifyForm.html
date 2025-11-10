@@ -4,37 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>수정폼</title>
-    <style>
-        .wrapper{
-            width: 1000px;
-            
-            border: 1px solid #000;
-        }
-        .container{
-            width: 800px;
-            
-            display: flex;
-            background-color: aqua;
-            margin: 10px;
-        }
-        .container > div {
-            width: 200px;
-            height: 30px;
-            border: 1px solid #000;
-            margin: 10px;
-        }
-        #submitbox > div{
-            width: 100px;
-            height: 30px;
-            border: 1px solid #000;
-        }
-    </style>
+    <link rel="stylesheet" href="/public/css/questions.css" />
+
 </head>
 <body>
     <section class="content-container">
         {%include "admin/admin-aside.html"%}
         <main>
-        <h1>수정폼</h1>
+        
         <form action="/questions/modifyReg/{{nowpage}}" name="frm" id="frm" method="post">
             <input type="hidden" name = "qBank_id" value="{{md.qBank_id}}">
             <input type="hidden" name = "nowpage" value="{{nowpage}}">
@@ -69,30 +46,31 @@
                         <div>문제 배점</div>
                         <div><input type="text" name="qScore" value='{{md.qScore}}'></div>
                     </div>
-                    <div class="container">
+                    <div class="container main">
                         <div>문제 본문</div>
                         <div><textarea name="description">{{ data.description }}</textarea></div>
                         
                     </div>
                     {% if md.qType == "multiple"%}
                         <!--객관식 보기 입력창-->
-                    <div>
+                    
+                    <div class="container main">
                         <div>보기 1번</div>
                         <div><input type="text" name="m_option1" value="{{data.option1}}"></div>
                     </div>
-                    <div>
+                    <div class="container main">
                         <div>보기 2번</div>
                         <div><input type="text" name="m_option2" value="{{data.option2}}"></div>
                     </div>
-                    <div>
+                    <div class="container main">
                         <div>보기 3번</div>
                         <div><input type="text" name="m_option3" value="{{data.option3}}"></div>
                     </div>
-                    <div>
+                    <div class="container main">
                         <div>보기 4번</div>
                         <div><input type="text" name="m_option4" value="{{data.option4}}"></div>
                     </div>
-                    <div class="container">
+                    <div class="container main">
                         <div>문제 정답</div>
                         <!-- 객관식 -->
                         <div>
@@ -106,7 +84,7 @@
                         </div>
                     </div>
                     {% elif md.qType == "subjective"%}
-                    <div class="container">
+                    <div class="container main">
                         <div>문제 정답</div>
 
                         <!-- 단답형 -->
@@ -119,27 +97,28 @@
                     
                     
                     {% elif md.qType == "array"%}
-                    <div class="container">
+                    
                     <!--배열형 보기 입력창-->
-                        <div>
-                            <div>보기 1번</div>
-                            <div><input type="text" name="a_option1" value="{{data.option1}}"></div>
-                        </div>
-                        <div>
-                            <div>보기 2번</div>
-                            <div><input type="text" name="a_option2" value="{{data.option2}}"></div>
-                        </div>
-                        <div>
-                            <div>보기 3번</div>
-                            <div><input type="text" name="a_option3" value="{{data.option3}}"></div>
-                        </div>
-                        <div>
-                            <div>보기 4번</div>
-                            <div><input type="text" name="a_option4" value="{{data.option4}}"></div>
-                        </div>
+                    <div class="container main">
+                        <div>보기 1번</div>
+                        <div><input type="text" name="a_option1" value="{{data.option1}}"></div>
                     </div>
-                    <div class="container">
-                        <div style="display:flex; gap:5px;">
+                    <div class="container main">
+                        <div>보기 2번</div>
+                        <div><input type="text" name="a_option2" value="{{data.option2}}"></div>
+                    </div>
+                    <div class="container main">
+                        <div>보기 3번</div>
+                        <div><input type="text" name="a_option3" value="{{data.option3}}"></div>
+                    </div>
+                    <div class="container main">
+                        <div>보기 4번</div>
+                        <div><input type="text" name="a_option4" value="{{data.option4}}"></div>
+                    </div>
+                   
+                    <div class="container main">
+                        <div>정답</div>
+                        <div>
                             <select name="qAnswer">
                                 <option value="">선택</option>
                                 <option value="1" {% if data.answer[0] == "1" %} selected {% endif %}>1</option>
@@ -184,13 +163,14 @@
                     
 
                     
-                    <div class="container">
-                        <div id="submitbox">
+                    <div class="container main">
+                        <div class="submitbox">
                             <div>정답 해설</div>
-                            <div><input type="submit" value="작성"></div>
-                            <div><a href="/questions/detail/{{md.qname}}/{{nowpage}}">뒤로</a></div>
+                            <div><input type="submit" value="작성" class="btn"></div>
+                            <div><a href="/questions/detail/{{md.qname}}/{{nowpage}}" class="btn">뒤로</a></div>
                         </div>
-                        <div style="height: 200px;"><input type="text" name="solution" value='{{data.solution}}'></div>
+                        <div style="height: 200px;"><textarea name="solution">{{ data.solution }}</textarea></div>
+                        
                         
                     </div>
                 </div>

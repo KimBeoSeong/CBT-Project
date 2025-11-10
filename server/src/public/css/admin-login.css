@@ -24,6 +24,7 @@ body {
 .admin-login-card {
   background-color: #ffffff;
   width: 100%;
+  width: 440px;
   max-width: 440px;
   padding: 48px 40px;
   border-radius: 14px;

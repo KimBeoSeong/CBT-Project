@@ -28,7 +28,7 @@
         </thead>
         <tbody>
           <tr>
-            <td>{{ examInfo.subject_type }}</td>
+            <td>{{ examInfo.subject_type | subjectLabel }}</td>
             <td>{{ examInfo.exam_name }}</td>
             <td>{{ examInfo.apply_start_date | formatDate }} ~ {{ examInfo.apply_end_date | formatDate }}</td>
             <td>{{ examTime }}분</td>

@@ -51,7 +51,7 @@ export const setUserSession = (req) => {
 };
 
 /** @param {import('express').Request} req */
-export const distroySession = async (req) => {
+export const destroySession = async (req) => {
   await new Promise((resolve, reject) => {
     req.session.destroy((err) => {
       if (err) reject(err);

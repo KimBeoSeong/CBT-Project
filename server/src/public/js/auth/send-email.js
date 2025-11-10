@@ -1,29 +1,47 @@
+import { loadingDots } from "../components/loading-dot.js";
+
+const codeField = document.querySelector("#code-field");
+
+const sendCodeBtn = document.querySelector('#send-code-btn');
+
 document.querySelector("#email-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
+  try {
+    e.preventDefault();
 
-  const emailForm = Object.fromEntries(new FormData(e.target));
+    sendCodeBtn.innerHTML = loadingDots;
 
-  const response = await fetch('/auth/email', {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify(emailForm),
-  }).then((res) => res.json());
+    const emailForm = Object.fromEntries(new FormData(e.target));
 
-  alert(response.message);
-  if (!response.success) return;
+    const response = await fetch("/auth/email", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(emailForm),
+    });
 
-  const codeForm = /* html */`
-    <form id='code-form'>
-      <label for='code'>인증코드</label>
-      <input type='text' name='code' />
-      <input type='hidden' name='email' value='${emailForm.email}' />
-      <button type='submit'>확인</button>
-    </form>
-  `;
+    const result = await response.json();
 
-  const button = `<button type='button'></button>`;
+    alert(result.message);
 
-  document.querySelector('#code-field').innerHTML = codeForm;
+    if (!result.success) return;
+
+    const codeForm = /* html */ `
+      <form id='code-form'>
+        <label for='code'>인증코드</label>
+        <input type='text' name='code' />
+        <input type='hidden' name='email' value='${emailForm.email}' />
+        <button type='submit'>확인</button>
+      </form>
+    `;
+
+    codeField.style.display = "inline-block";
+
+    codeField.innerHTML = codeForm;
+  } catch (err) {
+    console.error(err);
+    alert('서버 오류가 발생했습니다. 나중에 다시 시도해주세요.');
+  } finally {
+    sendCodeBtn.innerHTML = `인증코드 보내기`;
+  }
 });

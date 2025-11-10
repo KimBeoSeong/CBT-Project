@@ -1,7 +1,7 @@
 import { pool } from "../../libs/mysql.js";
 
 const limit = 4; // 한 페이지당 표시할 문제 수
-const pageLimit = 3; // 하단 페이지 번호 개수
+const pageLimit = 5; // 하단 페이지 번호 개수
 
 /**
  * 문제 목록을 가져오는 컨트롤러

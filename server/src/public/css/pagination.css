@@ -1,117 +1,84 @@
-/* 페이지네이션 컨테이너 */
+/* ──────────────────────────────
+   Pagination 스타일
+──────────────────────────────── */
+/* ──────────────────────────────
+   Pagination 스타일
+──────────────────────────────── */
 .pagination {
   display: flex;
   justify-content: center;
   align-items: center;
+  margin: 30px auto;
+  padding: 10px;
+  margin: 30px auto;
+  padding: 10px;
   gap: 8px;
-  margin: 32px 0;
-  padding: 20px;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  font-family: "Segoe UI", Roboto, sans-serif;
 }
 
-/* 페이지 버튼 공통 스타일 */
+/* 페이지 버튼 기본 스타일 */
+/* 페이지 버튼 기본 스타일 */
 .page-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 40px;
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #667eea;
-  background: #ffffff;
-  border: 2px solid #e5e7eb;
+  display: flex;
+  justify-content: center;   /* 가로 중앙 */
+     
+  padding: 8px 14px;
+  font-size: 15px;
+  color: #007bff;
   text-decoration: none;
-  cursor: pointer;
-  user-select: none;
+  border: 1px solid #d0e3ff;
+  border-radius: 6px;
+  background-color: #ffffff;
+  transition: all 0.2s ease-in-out;
+  width: 36px;
+  height: 36px;
+  text-align: center;
+  align-items: center;
 }
 
-/* 페이지 버튼 호버 효과 */
-.page-btn:hover:not(.active) {
-  background: #f0f4ff;
-  border-color: #667eea;
-  color: #667eea;
+/* Hover 효과 */
+.page-btn:hover {
+  background-color: #e9f3ff;
+  color: #0056b3;
+  transform: translateY(-1px);
+  box-shadow: 0 1px 3px rgba(0, 123, 255, 0.2);
 }
 
-/* 활성 페이지 버튼 */
+/* 현재 페이지 */
 .page-btn.active {
-  background: #667eea;
-  border-color: #667eea;
-  color: #ffffff;
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
   cursor: default;
+  box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3);
 }
 
-/* 이전/다음 그룹 버튼 (« ») */
-.page-btn:first-child,
-.page-btn:last-child {
-  font-size: 18px;
-  font-weight: 700;
-  min-width: 40px;
-  background: #f0f4ff;
-  border-color: #667eea;
-  color: #667eea;
+/* « » 그룹 이동 버튼 */
+.pagination a.page-btn.arrow,
+.pagination a.page-btn.arrow {
+  font-weight: bold;
+  font-size: 16px;
+  padding: 8px 12px;
 }
 
-.page-btn:first-child:hover,
-.page-btn:last-child:hover {
-  background: #667eea;
-  color: #ffffff;
+/* 그룹 이동 버튼 Hover */
+.pagination a.page-btn.arrow:hover,
+.pagination a.page-btn.arrow:hover {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
 }
 
-/* 포커스 스타일 (접근성) */
-.page-btn:focus {
-  outline: none;
-  border-color: #667eea;
-}
-
-/* 반응형 디자인 */
-@media screen and (max-width: 768px) {
+/* 반응형 대응 */
+@media (max-width: 600px) {
   .pagination {
-    gap: 6px;
-    padding: 16px;
     flex-wrap: wrap;
+    gap: 6px;
   }
-
   .page-btn {
-    min-width: 36px;
-    height: 36px;
-    font-size: 13px;
-    padding: 0 10px;
-    border-radius: 6px;
-  }
-
-  .page-btn:first-child,
-  .page-btn:last-child {
-    min-width: 40px;
-    font-size: 16px;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .pagination {
-    gap: 4px;
-    padding: 12px;
-  }
-
-  .page-btn {
-    min-width: 32px;
-    height: 32px;
-    font-size: 12px;
-    padding: 0 8px;
-    border-radius: 6px;
-  }
-
-  .page-btn:first-child,
-  .page-btn:last-child {
-    min-width: 36px;
     font-size: 14px;
+    padding: 6px 10px;
+    min-width: 30px;
   }
-}
-
-/* 비활성 상태 (필요시) */
-.page-btn.disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  pointer-events: none;
 }

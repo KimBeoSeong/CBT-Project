@@ -4,61 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>시험문제 출력 뷰</title>
-    <style>
-      .container {
-        display: flex;
-
-        align-items: flex-start;
-        /* 상단 기준으로 정렬 */
-      }
-
-      .answerBar {
-        position: absolute;
-        right: 0;
-        
-      }
-
-      table[name="listTable"] {
-        border-collapse: collapse;
-
-        margin: 20px auto;
-        table-layout: fixed;
-        /* 각 칸 너비 균등 분배 */
-      }
-
-      table[name="listTable"] td {
-        width: 100px;
-        /* 한 줄에 5개 */
-        height: 80px;
-        /* 세로 크기 고정 */
-        border: 1px solid #999;
-        text-align: center;
-        vertical-align: middle;
-        box-sizing: border-box;
-      }
-      .topbar{
-        display: flex;
-        flex-wrap: wrap;
-        width: 100%;
-        height: 100px;
-        background-color: aqua;
-
-      }
-      .topbar > div {
-        margin: 10px;
-      }
-      .topbar > div:nth-child(3){
-        margin-left: auto; 
-      }
-      .mainView > div{
-        display: flex;
-      }
-      .mainView > div >div {
-        width: 200px;
-        height: 50px;
-        border: 1px solid #000;
-      }
-    </style>
+    <link rel="stylesheet" href="/public/css/testView.css" />
   </head>
 
   <body>
@@ -81,9 +27,10 @@
           <input type="hidden" id="exam-id" value="{{examId}}"/>
           <input type="hidden" name="qBank_id" value="{{pd.qBank_id}}" />
           <input type="hidden" name="qType" value="{{pd.qType}}" />
+
           <div class="mainView">
             <div>
-              <div style="width: 600px;">{{pd.title}}</div>
+              <div>{{pd.title}}</div>
               <div>{{pd.qScore}}</div>
             </div>
             <div>
@@ -199,7 +146,8 @@
             <td></td>
             {% endif %}
             <td><input type="button" id="result-button" value="제출" /></td>
-            <td><input type="button" id="reset-button" value="초기화" /></td>
+            <td></td>
+            <!-- <td><input type="button" id="reset-button" value="초기화" /></td> -->
           </tr>
           {% for i in range(1, 21) %} {% if loop.first or (i - 1) % 2 == 0 %}
           <tr>
@@ -222,34 +170,16 @@
     <script type="module" src="/public/js/scripts/pulling-status.js"></script>
     <!--배열형 정답 중복방지-->
     <script type="module" src="/public/js/scripts/deduplication.js"> </script>
-
+    <!--답안지 초기화 기능(사용x)-->
+    <script type="module" src="/public/js/scripts/answerReset.js"></script>
+    <!--단답형 유효성 체크-->
     <script>
-      document.getElementById("reset-button").addEventListener("click", () => {
-      // localStorage에서 답안 삭제
-      localStorage.removeItem("answers");
+        const answer = document.querySelector("input[name='examAnswer']");
+        answer.addEventListener("input", () => {
+            answer.value = answer.value.replace(/\s+/g, "");
+        });
 
-      // 화면에 표시된 답안 초기화
-      const answerElements = document.querySelectorAll("[id^='qq_']");
-      answerElements.forEach(el => {
-        el.innerHTML = " "; // 기본값으로 표시
-      });
-
-      alert("모든 답안이 초기화되었습니다.");
-    });
-    const answerInput = document.getElementById("examAnswer");
-
-    answerInput.addEventListener("input", (e) => {
-      // 공백만 제거
-      e.target.value = e.target.value.replace(/\s/g, "");
-    });
-
-    document.getElementById("submit-button").addEventListener("click", (e) => {
-      const value = answerInput.value;
-      if (/[^a-zA-Z0-9가-힣]/.test(value)) {
-        e.preventDefault();
-        alert("한글, 영어, 숫자만 입력 가능합니다.");
-      }
-    });
+        
     </script>
   </body>
 </html>

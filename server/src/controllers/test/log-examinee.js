@@ -22,10 +22,8 @@ export const logExaminee = async (req, res) => {
     const [records] = await pool.query(
       /* sql */ `
       SELECT ip_address 
-      FROM examinee_log 
+      FROM exam_status 
       WHERE application_id = ? 
-      ORDER BY created_at DESC 
-      LIMIT 1
     `,
       [applicationId]
     );

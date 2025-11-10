@@ -1,19 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>이메일 본인인증</title>
+    <link rel="stylesheet" href="/public/css/auth/email-verify.css" />
+    <link rel="stylesheet" href="/public/css/common/loading-dot.css" />
+    <link rel="stylesheet" href="/public/css/index.css" />
   </head>
+
   <body>
-    <h1>이메일 본인인증</h1>
-    <form id="email-form">
-      <label for="email">이메일</label>
-      <input type="email" name="email" />
-      <button type="submit">이메일 인증</button>
-    </form>
-    <div id="code-field"></div>
-    <script src="/public/js/auth/send-email.js"></script>
-    <script src="/public/js/auth/send-code.js"></script>
+    <div id="top-bar" class="top-bar"></div>
+    <script src="/public/js/components/header.js"></script>
+    <main>
+      <section>
+        <h1>이메일 본인인증</h1>
+        <p>가입하신 이메일 주소로 인증번호를 전송합니다.</p>
+
+        <div class="verification-form">
+          <form id="email-form">
+            <label for="email">이메일 주소</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="example@domain.com"
+              required
+            />
+            <button id="send-code-btn" type="submit">인증코드 보내기</button>
+          </form>
+
+          <div id="code-field">
+            <!-- JS에서 인증 코드 입력창이 동적으로 삽입됨 -->
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <script type="module" src="/public/js/auth/send-email.js"></script>
+    <script type="module" src="/public/js/auth/send-code.js"></script>
   </body>
 </html>
