@@ -24,7 +24,8 @@ body {
 .login-card {
   background-color: #ffffff;
   width: 100%;
-  max-width: 420px;
+  width: 440px;
+  max-width: 440px;
   padding: 40px 36px;
   border-radius: 14px;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
