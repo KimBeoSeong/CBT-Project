@@ -52,6 +52,7 @@ env.addFilter('examStatus', (status) => {
   }
 });
 
+
 /**
  * 시험 응시 상태
  */
@@ -63,9 +64,6 @@ env.addFilter('examStatus', (status) => {
   }
 });
 
-/**
- * 계정 상태 한글 변환
- */
 env.addFilter("bannedLabel", (status) => {
   switch (status) {
     case "active": return "X";
