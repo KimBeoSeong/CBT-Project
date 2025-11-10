@@ -4,10 +4,15 @@ document.querySelector("#submit-form").addEventListener("submit", (e) => {
 
   const formData = Object.fromEntries(new FormData(e.target));
   const qNumber = formData.qNumber - 1;
-
+  let answer
   const qBank_id = formData.qBank_id;
-  const answer = formData.examAnswer;
-
+  if(formData.qType === "array"){
+    //console.log("전 배열형이에요")
+    answer = formData.examAnswer+formData.examAnswer2+formData.examAnswer3+formData.examAnswer4
+  }
+  else{
+  answer = formData.examAnswer;
+  }
   // localStorage에서 기존 답 가져오기
   const allAnswers = JSON.parse(localStorage.getItem("answers") || "[]");
 

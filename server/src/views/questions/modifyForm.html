@@ -74,55 +74,116 @@
                         <div><textarea name="description">{{ data.description }}</textarea></div>
                         
                     </div>
-
-                    <!--객관식 보기 입력창-->
-                    <div class="multipleRow container" style="display:none;">
+                    {% if md.qType == "multiple"%}
+                        <!--객관식 보기 입력창-->
+                    <div>
                         <div>보기 1번</div>
                         <div><input type="text" name="m_option1" value="{{data.option1}}"></div>
                     </div>
-                    <div class="multipleRow container" style="display:none;">
+                    <div>
                         <div>보기 2번</div>
                         <div><input type="text" name="m_option2" value="{{data.option2}}"></div>
                     </div>
-                    <div class="multipleRow container" style="display:none;">
+                    <div>
                         <div>보기 3번</div>
                         <div><input type="text" name="m_option3" value="{{data.option3}}"></div>
                     </div>
-                    <div class="multipleRow container" style="display:none;">
+                    <div>
                         <div>보기 4번</div>
                         <div><input type="text" name="m_option4" value="{{data.option4}}"></div>
                     </div>
-
-                    <!--배열형 보기 입력창-->
-                    <div class="arrayRow container" style="display:none;">
-                        <div>보기 1번</div>
-                        <div><input type="text" name="a_option1" value="{{data.option1}}"></div>
-                    </div>
-                    <div class="arrayRow container" style="display:none;">
-                        <div>보기 2번</div>
-                        <div><input type="text" name="a_option2" value="{{data.option2}}"></div>
-                    </div>
-                    <div class="arrayRow container" style="display:none;">
-                        <div>보기 3번</div>
-                        <div><input type="text" name="a_option3" value="{{data.option3}}"></div>
-                    </div>
-                    <div class="arrayRow container" style="display:none;">
-                        <div>보기 4번</div>
-                        <div><input type="text" name="a_option4" value="{{data.option4}}"></div>
-                    </div>
                     <div class="container">
                         <div>문제 정답</div>
-                        <div><input type="text" name="qAnswer" value=
-                        {%if data.qType == "array"%}
-                        "{{data.answer1}}"
-                        {%else%}
-                        "{{data.answer}}"
-                        {%endif%}></div>
-                        <div class="arrayRow" style="display:none;"><input type="text" name="answer1" value="{{ data.answer2 | default('') }}"></td></div>
-                        <div class="arrayRow" style="display:none;"><input type="text" name="answer2" value="{{ data.answer3 | default('') }}"></td></div>
-                        <div class="arrayRow" style="display:none;"><input type="text" name="answer3" value="{{ data.answer4 | default('') }}"></td></div>
-                        
+                        <!-- 객관식 -->
+                        <div>
+                            <select name="qAnswer" class="answer-select">
+                                <option value="">선택</option>
+                                <option value="1" {% if data.answer|string == "1" %} selected {% endif %}>1</option>
+                                <option value="2" {% if data.answer|string == "2" %} selected {% endif %}>2</option>
+                                <option value="3" {% if data.answer|string == "3" %} selected {% endif %}>3</option>
+                                <option value="4" {% if data.answer|string == "4" %} selected {% endif %}>4</option>
+                            </select>
+                        </div>
                     </div>
+                    {% elif md.qType == "subjective"%}
+                    <div class="container">
+                        <div>문제 정답</div>
+
+                        <!-- 단답형 -->
+                        <div class="subjectiveRow">
+                            <input type="text" name="qAnswer" placeholder="한글,영어,숫자만 입력가능" value="{{data.answer}}">
+                            
+                        </div>
+                    </div>
+
+                    
+                    
+                    {% elif md.qType == "array"%}
+                    <div class="container">
+                    <!--배열형 보기 입력창-->
+                        <div>
+                            <div>보기 1번</div>
+                            <div><input type="text" name="a_option1" value="{{data.option1}}"></div>
+                        </div>
+                        <div>
+                            <div>보기 2번</div>
+                            <div><input type="text" name="a_option2" value="{{data.option2}}"></div>
+                        </div>
+                        <div>
+                            <div>보기 3번</div>
+                            <div><input type="text" name="a_option3" value="{{data.option3}}"></div>
+                        </div>
+                        <div>
+                            <div>보기 4번</div>
+                            <div><input type="text" name="a_option4" value="{{data.option4}}"></div>
+                        </div>
+                    </div>
+                    <div class="container">
+                        <div style="display:flex; gap:5px;">
+                            <select name="qAnswer">
+                                <option value="">선택</option>
+                                <option value="1" {% if data.answer[0] == "1" %} selected {% endif %}>1</option>
+                                <option value="2" {% if data.answer[0] == "2" %} selected {% endif %}>2</option>
+                                <option value="3" {% if data.answer[0] == "3" %} selected {% endif %}>3</option>
+                                <option value="4" {% if data.answer[0] == "4" %} selected {% endif %}>4</option>
+                            </select>
+
+                            <!-- 배열형 Select 2 -->
+                            <select name="answer1">
+                                <option value="">선택</option>
+                                <option value="1" {% if data.answer[1] == "1" %} selected {% endif %}>1</option>
+                                <option value="2" {% if data.answer[1] == "2" %} selected {% endif %}>2</option>
+                                <option value="3" {% if data.answer[1] == "3" %} selected {% endif %}>3</option>
+                                <option value="4" {% if data.answer[1] == "4" %} selected {% endif %}>4</option>
+                            </select>
+
+                            <!-- 배열형 Select 3 -->
+                            <select name="answer2">
+                                <option value="">선택</option>
+                                <option value="1" {% if data.answer[2] == "1" %} selected {% endif %}>1</option>
+                                <option value="2" {% if data.answer[2] == "2" %} selected {% endif %}>2</option>
+                                <option value="3" {% if data.answer[2] == "3" %} selected {% endif %}>3</option>
+                                <option value="4" {% if data.answer[2] == "4" %} selected {% endif %}>4</option>
+                            </select>
+
+                            <!-- 배열형 Select 4 -->
+                            <select name="answer3">
+                                <option value="">선택</option>
+                                <option value="1" {% if data.answer[3] == "1" %} selected {% endif %}>1</option>
+                                <option value="2" {% if data.answer[3] == "2" %} selected {% endif %}>2</option>
+                                <option value="3" {% if data.answer[3] == "3" %} selected {% endif %}>3</option>
+                                <option value="4" {% if data.answer[3] == "4" %} selected {% endif %}>4</option>
+                            </select>
+                        </div>
+                    </div>
+                    {% else %}
+
+                    {% endif %}
+                    
+
+                    
+
+                    
                     <div class="container">
                         <div id="submitbox">
                             <div>정답 해설</div>
@@ -139,30 +200,6 @@
         </main>
     </section>
     
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            // 페이지 로드 시 유형에 따라 행 보여주기
-            const qTypeText = document.getElementById("qTypeText").innerText;
-
-            // 일단 전부 숨기기
-            document.querySelectorAll(".multipleRow, .arrayRow").forEach(row => {
-                row.style.display = "none";
-                row.querySelectorAll("input").forEach(el => el.disabled = true);
-            });
-
-            // 유형에 맞는 행만 표시 및 활성화
-            if (qTypeText === "객관식") {
-                document.querySelectorAll(".multipleRow").forEach(row => {
-                    row.style.display = "";
-                    row.querySelectorAll("input").forEach(el => el.disabled = false);
-                });
-            } else if (qTypeText === "배열형") {
-                document.querySelectorAll(".arrayRow").forEach(row => {
-                    row.style.display = "";
-                    row.querySelectorAll("input").forEach(el => el.disabled = false);
-                });
-            }
-        });
-    </script>
+    <script type="module" src="/public/js/scripts/modifyDedu.js"></script>
 </body>
 </html>

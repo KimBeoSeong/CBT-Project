@@ -106,13 +106,23 @@
         };
       }
     };
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('deleted') === '1') {
+        alert("삭제되었습니다.");
+        // 알림 후 URL Parameter 제거 (새로고침 시 alert 또 뜨는 것 방지)
+        history.replaceState(null, "", location.pathname);
+    }
+    if (urlParams.get('created') === '1') {
+        alert("등록되었습니다.");
+        history.replaceState(null, "", location.pathname);
+    }
   </script>
 </head>
 <body>
   <section class="content-container">
     {%include "admin/admin-aside.html"%}
     <main>
-      <h1>문제목록</h1>
+      <h1>전체 {{pd.tot}}개</h1>
       <form id="searchQuestions" method="get" action="/questions/searchQuestions">
   <table width="100%">
     <tr>

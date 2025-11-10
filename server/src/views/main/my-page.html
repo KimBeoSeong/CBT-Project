@@ -1,173 +1,214 @@
 <!DOCTYPE html>
 <html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>마이페이지</title>
+    <link rel="stylesheet" href="/public/css/index.css" />
+  </head>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<head>
-  <meta charset="UTF-8" />
-  <title>마이페이지</title>
-  <link rel="stylesheet" href="/public/css/index.css" />
-</head>
-<style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
 
-  body {
-    font-family: 'Malgun Gothic', sans-serif;
-    padding: 20px;
-    background-color: #f5f5f5;
-  }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
 
-  .container {
-    max-width: 800px;
-    margin: 0 auto;
-    background-color: white;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  }
+        .number-badge {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-color: #dc3545;
+            color: white;
+            text-align: center;
+            line-height: 24px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
 
+        .header {
+            margin-bottom: 10px;
+        }
 
+        .header h1 {
+            display: inline-block;
+            font-size: 28px;
+            font-weight: bold;
+            vertical-align: middle;
+        }
 
-  .header {
-    margin-bottom: 10px;
-  }
+        .description {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
 
-  .header h1 {
-    display: inline-block;
-    font-size: 28px;
-    font-weight: bold;
-    vertical-align: middle;
-  }
+        .menu-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
 
-  .description {
-    color: #666;
-    margin-bottom: 30px;
-    font-size: 14px;
-  }
+        .menu-item:hover {
+            background-color: #f8f9fa;
+        }
 
-  .menu-item {
-    padding: 15px 0;
-    border-bottom: 1px solid #e0e0e0;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
+        .menu-item span {
+            font-size: 16px;
+            color: #0066cc;
+            vertical-align: middle;
+        }
 
-  .menu-item:hover {
-    background-color: #f8f9fa;
-  }
+        .blue-button {
+            background-color: #5b7fbe;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
 
-  .menu-item span {
-    font-size: 16px;
-    color: #0066cc;
-    vertical-align: middle;
-  }
+        .blue-button:hover {
+            background-color: #4a6ca8;
+        }
+        .delete-button {
+            background-color: #949494;
+            color: white;
+            padding: 5px 20px;
+            text-align: center;
+            border-radius: 4px;
+            margin: 0px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
 
-  .blue-button {
-    background-color: #5b7fbe;
-    color: white;
-    padding: 12px;
-    text-align: center;
-    border-radius: 4px;
-    margin: 20px 0;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
+        .delete-button:hover {
+            background-color: #707070;
+        }
 
-  .blue-button:hover {
-    background-color: #4a6ca8;
-  }
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 30px 0 20px 0;
+        }
 
-  .section-title {
-    font-size: 20px;
-    font-weight: bold;
-    margin: 30px 0 20px 0;
-  }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
 
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-  }
+        thead {
+            background-color: #5b7fbe;
+            color: white;
+        }
 
-  thead {
-    background-color: #5b7fbe;
-    color: white;
-  }
+        th {
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
 
-  th {
-    padding: 12px;
-    text-align: center;
-    font-weight: bold;
-    font-size: 14px;
-  }
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
 
-  td {
-    padding: 12px;
-    text-align: center;
-    border-bottom: 1px solid #e0e0e0;
-    font-size: 14px;
-  }
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
 
-  tbody tr:hover {
-    background-color: #f8f9fa;
-  }
+        .status-active {
+            color: #28a745;
+            font-weight: bold;
+        }
 
-  .status-active {
-    color: #28a745;
-    font-weight: bold;
-  }
+        .action-button {
+            background-color: #6c757d;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 13px;
+        }
 
-  .action-button {
-    background-color: #6c757d;
-    color: white;
-    padding: 6px 12px;
-    border: none;
-    border-radius: 3px;
-    cursor: pointer;
-    font-size: 13px;
-  }
+        .action-button:hover {
+            background-color: #5a6268;
+        }
 
-  .action-button:hover {
-    background-color: #5a6268;
-  }
-</style>
+        .number-badge-small {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background-color: #dc3545;
+            color: white;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 3px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        table>thead>tr>th.topliner {
+            font-weight: bold;
+            background-color: white;
+            color: #5b7fbe;
+        }
+        table>thead>tr>td.topliner {
+            font-weight: bold;
+            background-color: white;
+            color: black;
+        }
+    </style>
+  <body>
+    <header class="top-bar" id="top-bar"></header>
 
-<body>
-  <header class="top-bar" id="top-bar"></header>
-  <div class="container">
-
+    <div class="container">
     <section id="examinee-info">
-      <h2>수험생 기본정보</h2>
-      <p class="description">원하는 직업 정보를 수정할 수 있습니다.</p>
+      <h2>내 정보</h2>
+      <p class="description"> 원하는 회원 정보를 수정할 수 있습니다.</p>
 
-      
-        <table id="info-table" border="1">
-          <thead>
-            <tr>
-              <td>
-              <div class="menu-item">
-                <span>이메일</span>
-              </div>
-              </td>
-
-                <td>{{ profile.email }}</td>
-              <th>이름</th>
-              <td>{{ profile.username }}</td>
-            </tr>
-            <tr>
-              <th>블랙리스트 상태</th>
-              <td>{{ profile.status | bannedLabel }}</td>
-            </tr>
-          </thead>
-        </table>
-      
+      <table id="info-table" border="0">
+        <thead>
+          <tr>
+            <th class="topliner">이름</th>
+            <td class="topliner">{{ profile.username }}</td>
+          </tr>
+          <tr>
+            <th class="topliner">블랙리스트 상태</th>
+            <td class="topliner">{{ profile.status | bannedLabel }}</td>
+          </tr>
+        </thead>
+      </table>
     </section>
 
-    <div class="blue-button">
-      <button type="button" id="goToPage">수정</button>
+    <div class="blue-button" id="goToPage">
+      수정
     </div>
 
     <section id="applied-exams">
@@ -186,11 +227,12 @@
         </thead>
         <tbody>
           {% for applied in appliedExams %}
-          {% include "templates/apply-list.html" %}
+            {% include "templates/apply-list.html" %}
           {% endfor %}
         </tbody>
       </table>
     </section>
+
 
     <section id="tested-exams">
       <h2>응시 완료된 수험 목록</h2>
@@ -208,71 +250,20 @@
         </thead>
         <tbody>
           {% for tested in testedExams %}
-          {% include "templates/test-list.html" %}
+            {% include "templates/test-list.html" %}
           {% endfor %}
         </tbody>
       </table>
     </section>
-  </div>
+    </div>
 
-  <script src="/public/js/components/header.js"></script>
-  <script>
-    // 상세페에지로
-    document.querySelector("#goToPage").addEventListener("click", (e) => {
-      e.preventDefault();
-      window.location.href = "/pages/infoMo";
-    });
-  </script>
-</body>
-
+    <script src="/public/js/components/header.js"></script>
+    <script>
+      // 상세페에지로
+      document.querySelector("#goToPage").addEventListener("click", (e) => {
+        e.preventDefault();
+        window.location.href = "/pages/infoMo";
+      });
+    </script>
+  </body>
 </html>
-
-
-<div class="container">
-  <div class="header">
-    <span class="number-badge">1</span>
-    <h1>내 정보</h1>
-  </div>
-  <p class="description">원하는 직업 정보를 수정할 수 있습니다.</p>
-
-  <div class="menu-item">
-    <span class="number-badge">2</span>
-    <span>이름</span>
-  </div>
-
-  <div class="menu-item">
-    <span class="number-badge">3</span>
-    <span>블랙리스트</span>
-  </div>
-
-  <div class="blue-button">
-    <span class="number-badge-small">4</span>
-    추적하기
-  </div>
-
-  <div class="section-title">
-    <span class="number-badge-small">5</span>
-    신청완료된 수험 목록
-  </div>
-
-  <table>
-    <thead>
-      <tr>
-        <th>시험명</th>
-        <th>응시일</th>
-        <th>수험번호</th>
-        <th>상태</th>
-        <th><span class="number-badge-small">7</span> 신청취소</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="number-badge-small">6</span> 기사시험</td>
-        <td>2025-11-10</td>
-        <td>123456</td>
-        <td class="status-active">active</td>
-        <td><button class="action-button">삭제버튼</button></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
