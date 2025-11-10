@@ -4,37 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>수정폼</title>
-    <style>
-        .wrapper{
-            width: 1000px;
-            
-            border: 1px solid #000;
-        }
-        .container{
-            width: 800px;
-            
-            display: flex;
-            background-color: aqua;
-            margin: 10px;
-        }
-        .container > div {
-            width: 200px;
-            height: 30px;
-            border: 1px solid #000;
-            margin: 10px;
-        }
-        #submitbox > div{
-            width: 100px;
-            height: 30px;
-            border: 1px solid #000;
-        }
-    </style>
+    <link rel="stylesheet" href="/public/css/questions.css" />
+
 </head>
 <body>
     <section class="content-container">
         {%include "admin/admin-aside.html"%}
         <main>
-        <h1>수정폼</h1>
+        
         <form action="/questions/modifyReg/{{nowpage}}" name="frm" id="frm" method="post">
             <input type="hidden" name = "qBank_id" value="{{md.qBank_id}}">
             <input type="hidden" name = "nowpage" value="{{nowpage}}">
@@ -69,11 +46,12 @@
                         <div>문제 배점</div>
                         <div><input type="text" name="qScore" value='{{md.qScore}}'></div>
                     </div>
-                    <div class="container">
+                    <div class="container main">
                         <div>문제 본문</div>
                         <div><textarea name="description">{{ data.description }}</textarea></div>
                         
                     </div>
+<<<<<<< HEAD
 
                     <!--객관식 보기 입력창-->
                     <div class="multipleRow container" style="display:none;">
@@ -125,11 +103,128 @@
                     </div>
                     <div class="container">
                         <div id="submitbox">
-                            <div>정답 해설</div>
-                            <div><input type="submit" value="작성"></div>
-                            <div><a href="/questions/detail/{{md.qname}}/{{nowpage}}">뒤로</a></div>
+=======
+                    {% if md.qType == "multiple"%}
+                        <!--객관식 보기 입력창-->
+                    
+                    <div class="container main">
+                        <div>보기 1번</div>
+                        <div><input type="text" name="m_option1" value="{{data.option1}}"></div>
+                    </div>
+                    <div class="container main">
+                        <div>보기 2번</div>
+                        <div><input type="text" name="m_option2" value="{{data.option2}}"></div>
+                    </div>
+                    <div class="container main">
+                        <div>보기 3번</div>
+                        <div><input type="text" name="m_option3" value="{{data.option3}}"></div>
+                    </div>
+                    <div class="container main">
+                        <div>보기 4번</div>
+                        <div><input type="text" name="m_option4" value="{{data.option4}}"></div>
+                    </div>
+                    <div class="container main">
+                        <div>문제 정답</div>
+                        <!-- 객관식 -->
+                        <div>
+                            <select name="qAnswer" class="answer-select">
+                                <option value="">선택</option>
+                                <option value="1" {% if data.answer|string == "1" %} selected {% endif %}>1</option>
+                                <option value="2" {% if data.answer|string == "2" %} selected {% endif %}>2</option>
+                                <option value="3" {% if data.answer|string == "3" %} selected {% endif %}>3</option>
+                                <option value="4" {% if data.answer|string == "4" %} selected {% endif %}>4</option>
+                            </select>
                         </div>
-                        <div style="height: 200px;"><input type="text" name="solution" value='{{data.solution}}'></div>
+                    </div>
+                    {% elif md.qType == "subjective"%}
+                    <div class="container main">
+                        <div>문제 정답</div>
+
+                        <!-- 단답형 -->
+                        <div class="subjectiveRow">
+                            <input type="text" name="qAnswer" placeholder="한글,영어,숫자만 입력가능" value="{{data.answer}}">
+                            
+                        </div>
+                    </div>
+
+                    
+                    
+                    {% elif md.qType == "array"%}
+                    
+                    <!--배열형 보기 입력창-->
+                    <div class="container main">
+                        <div>보기 1번</div>
+                        <div><input type="text" name="a_option1" value="{{data.option1}}"></div>
+                    </div>
+                    <div class="container main">
+                        <div>보기 2번</div>
+                        <div><input type="text" name="a_option2" value="{{data.option2}}"></div>
+                    </div>
+                    <div class="container main">
+                        <div>보기 3번</div>
+                        <div><input type="text" name="a_option3" value="{{data.option3}}"></div>
+                    </div>
+                    <div class="container main">
+                        <div>보기 4번</div>
+                        <div><input type="text" name="a_option4" value="{{data.option4}}"></div>
+                    </div>
+                   
+                    <div class="container main">
+                        <div>정답</div>
+                        <div>
+                            <select name="qAnswer">
+                                <option value="">선택</option>
+                                <option value="1" {% if data.answer[0] == "1" %} selected {% endif %}>1</option>
+                                <option value="2" {% if data.answer[0] == "2" %} selected {% endif %}>2</option>
+                                <option value="3" {% if data.answer[0] == "3" %} selected {% endif %}>3</option>
+                                <option value="4" {% if data.answer[0] == "4" %} selected {% endif %}>4</option>
+                            </select>
+
+                            <!-- 배열형 Select 2 -->
+                            <select name="answer1">
+                                <option value="">선택</option>
+                                <option value="1" {% if data.answer[1] == "1" %} selected {% endif %}>1</option>
+                                <option value="2" {% if data.answer[1] == "2" %} selected {% endif %}>2</option>
+                                <option value="3" {% if data.answer[1] == "3" %} selected {% endif %}>3</option>
+                                <option value="4" {% if data.answer[1] == "4" %} selected {% endif %}>4</option>
+                            </select>
+
+                            <!-- 배열형 Select 3 -->
+                            <select name="answer2">
+                                <option value="">선택</option>
+                                <option value="1" {% if data.answer[2] == "1" %} selected {% endif %}>1</option>
+                                <option value="2" {% if data.answer[2] == "2" %} selected {% endif %}>2</option>
+                                <option value="3" {% if data.answer[2] == "3" %} selected {% endif %}>3</option>
+                                <option value="4" {% if data.answer[2] == "4" %} selected {% endif %}>4</option>
+                            </select>
+
+                            <!-- 배열형 Select 4 -->
+                            <select name="answer3">
+                                <option value="">선택</option>
+                                <option value="1" {% if data.answer[3] == "1" %} selected {% endif %}>1</option>
+                                <option value="2" {% if data.answer[3] == "2" %} selected {% endif %}>2</option>
+                                <option value="3" {% if data.answer[3] == "3" %} selected {% endif %}>3</option>
+                                <option value="4" {% if data.answer[3] == "4" %} selected {% endif %}>4</option>
+                            </select>
+                        </div>
+                    </div>
+                    {% else %}
+
+                    {% endif %}
+                    
+
+                    
+
+                    
+                    <div class="container main">
+                        <div class="submitbox">
+>>>>>>> a171ab480548c7b13f85c3d6e8c8b067fccf8cf4
+                            <div>정답 해설</div>
+                            <div><input type="submit" value="작성" class="btn"></div>
+                            <div><a href="/questions/detail/{{md.qname}}/{{nowpage}}" class="btn">뒤로</a></div>
+                        </div>
+                        <div style="height: 200px;"><textarea name="solution">{{ data.solution }}</textarea></div>
+                        
                         
                     </div>
                 </div>

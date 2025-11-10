@@ -1,5 +1,10 @@
 import { loadAllExams } from "../../services/admin/load-all-exams.js";
 
+/**
+ * 관리자 시험 목록 조회를 처리하는 컨트롤러
+ * @param {import('express').Request} req 
+ * @param {import('express').Response} res 
+ */
 export const loadExamList = async (req, res) => {
   try {
     const page = Number(req.query?.page) || 1;

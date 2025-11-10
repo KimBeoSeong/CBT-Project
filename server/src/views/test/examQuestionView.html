@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>시험문제 출력 뷰</title>
+<<<<<<< HEAD
     <style>
       .container {
         display: flex;
@@ -59,6 +60,9 @@
         border: 1px solid #000;
       }
     </style>
+=======
+    <link rel="stylesheet" href="/public/css/testView.css" />
+>>>>>>> a171ab480548c7b13f85c3d6e8c8b067fccf8cf4
   </head>
 
   <body>
@@ -80,9 +84,14 @@
           <input type="hidden" id="application-id" name="application_id" value="{{application_id}}"/>
           <input type="hidden" id="exam-id" value="{{examId}}"/>
           <input type="hidden" name="qBank_id" value="{{pd.qBank_id}}" />
+<<<<<<< HEAD
+=======
+          <input type="hidden" name="qType" value="{{pd.qType}}" />
+
+>>>>>>> a171ab480548c7b13f85c3d6e8c8b067fccf8cf4
           <div class="mainView">
             <div>
-              <div style="width: 600px;">{{pd.title}}</div>
+              <div>{{pd.title}}</div>
               <div>{{pd.qScore}}</div>
             </div>
             <div>
@@ -201,7 +210,8 @@
             <td></td>
             {% endif %}
             <td><input type="button" id="result-button" value="제출" /></td>
-            <td><input type="button" id="reset-button" value="초기화" /></td>
+            <td></td>
+            <!-- <td><input type="button" id="reset-button" value="초기화" /></td> -->
           </tr>
           {% for i in range(1, 21) %} {% if loop.first or (i - 1) % 2 == 0 %}
           <tr>
@@ -225,5 +235,21 @@
       src="/public/js/scripts/detect-suspicious.js"
     ></script>
     <script type="module" src="/public/js/scripts/pulling-status.js"></script>
+<<<<<<< HEAD
+=======
+    <!--배열형 정답 중복방지-->
+    <script type="module" src="/public/js/scripts/deduplication.js"> </script>
+    <!--답안지 초기화 기능(사용x)-->
+    <script type="module" src="/public/js/scripts/answerReset.js"></script>
+    <!--단답형 유효성 체크-->
+    <script>
+        const answer = document.querySelector("input[name='examAnswer']");
+        answer.addEventListener("input", () => {
+            answer.value = answer.value.replace(/\s+/g, "");
+        });
+
+        
+    </script>
+>>>>>>> a171ab480548c7b13f85c3d6e8c8b067fccf8cf4
   </body>
 </html>

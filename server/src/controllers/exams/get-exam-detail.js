@@ -12,30 +12,55 @@ import { catchError } from "../../utils/index.js";
 export const getExamDetail = async (req, res) => {
   try {
     const examId = Number(req.params.id) || 1
-
+    const page = Number(req.query?.page) || 1;
+    const limit = Number(req.query?.limit) || 5;
+    const offset = (page - 1) * limit;
+   
     //DB조회
     const [rows] = await pool.query("SELECT*FROM exam_session WHERE exam_id = ?", [examId])
-    const [examinees] = await pool.query("SELECT*FROM examinee_applies WHERE exam_id = ?", [examId])
 
     if (rows.length === 0 ) {
       return res.status(404).json({ error: "해당 시험은 존재하지 않습니다" })
     }
 
     const exam = rows[0]
+    const examtime = (exam.exam_end_time - exam.exam_start_time)/1000/60
 
-    //날짜 포맷처리
-    // exam.exam_date = format(new Date(exam.exam_date),"yyyy-mm-dd HH:mm")
-    // exam.apply_start_date = format(new Date(exam.apply_start_date), "yyyy-MM-dd HH:mm")
-    // exam.apply_end_date = format(new Date(exam.apply_end_date), "yyyy-MM-dd HH:mm")
+    const [examinees] = await pool.query(
+      "SELECT*FROM examinee_applies WHERE exam_id = ? limit ? offset ?",
+      [examId,limit,offset]
+    )
 
-    //ajx 요청에 json 응답
-    res.render("admin/exam-detail", { exam, examinees });
+    const [countRows] = await pool.query(
+      "SELECT COUNT(*) AS count FROM examinee_applies WHERE exam_id =?",
+      [examId]
+    )
+
+    const total = countRows[0].count
+    const totalPages = Math.ceil(total / limit)
+    
+    res.render("admin/exam-detail",{
+      exam,
+      examtime,
+      examinees,
+      page,
+      limit,
+      totalPages
+    })
   }
   catch (err) {
     console.error("시험 세부정보 불러오기 오류:", err);
     res.send(catchError('시험 상세 불러오기 실패'));
   }
 }
+
+//날짜 포맷처리
+    // exam.exam_date = format(new Date(exam.exam_date),"yyyy-mm-dd HH:mm")
+    // exam.apply_start_date = format(new Date(exam.apply_start_date), "yyyy-MM-dd HH:mm")
+    // exam.apply_end_date = format(new Date(exam.apply_end_date), "yyyy-MM-dd HH:mm")
+
+    //ajx 요청에 json 응답
+
 // 신청 시험
 /*   const examId = req.query.examNo
   const examInfo = examList.filter(e => e.exam_id == examId)

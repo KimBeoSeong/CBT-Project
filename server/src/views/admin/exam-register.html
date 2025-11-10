@@ -10,20 +10,22 @@
     <section class="content-container">
       {% include "admin/admin-aside.html" %}
       <main>
-        <form id="examRegisterForm">
-          <h1>시험 등록</h1>
+        <div class="register-container">
+          <form id="examRegisterForm">
+            <h1>시험 등록</h1>
 
-          <!-- ========================= -->
-          <!-- ① 시험 기본 설정 -->
-          <!-- ========================= -->
-          <fieldset class="exam-basic-section">
-            <legend>시험 기본 설정</legend>
+            <!-- ========================= -->
+            <!-- ① 시험 기본 설정 -->
+            <!-- ========================= -->
+            <fieldset class="exam-basic-section">
+              <legend>시험 기본 설정</legend>
 
-            <div class="form-row">
-              <label for="examName">시험 이름</label>
-              <input id="" type="text" name="examName" required />
-            </div>
+              <div class="form-row">
+                <label for="examName">시험 이름</label>
+                <input id="" type="text" name="examName" required />
+              </div>
 
+<<<<<<< HEAD
             <div class="form-row">
               <label for="subjectType">시험 종류</label>
               <select id="subjectType" name="subjectType" required>
@@ -34,105 +36,118 @@
                 <option value="subject5">컴퓨터활용능력1급</option>
               </select>
             </div>
+=======
+              <div class="form-row">
+                <label for="subjectType">시험 종류</label>
+                <select id="subjectType" name="subjectType" required>
+                  <option value="subject1" selected>정보처리기사</option>
+                  <option value="subject2">컴퓨터활용능력</option>
+                  <option value="subject3">정보보안기사</option>
+                  <option value="subject4">웹디자인개발기능사</option>
+                  <option value="subject5">워드프로세서</option>
+                </select>
+              </div>
+>>>>>>> a171ab480548c7b13f85c3d6e8c8b067fccf8cf4
 
-            <div class="form-row">
-              <label for="examTakenDate">응시일</label>
-              <input
-                id="examTakenDate"
-                type="datetime-local"
-                name="examTakenDate"
-                required
-              />
-            </div>
-
-            <div class="form-row">
-              <label>접수 기간</label>
-              <div class="flex gap-4">
+              <div class="form-row">
+                <label for="examTakenDate">응시일</label>
                 <input
-                  id="applyStartDate"
-                  type="date"
-                  name="applyStartDate"
-                  required
-                />
-                <span>~</span>
-                <input
-                  id="applyEndDate"
-                  type="date"
-                  name="applyEndDate"
+                  id="examTakenDate"
+                  type="datetime-local"
+                  name="examTakenDate"
                   required
                 />
               </div>
-            </div>
 
-            <div class="form-row">
-              <label for="examTime">시험 시간</label>
-              <input
-                id="examTime"
-                type="number"
-                name="examTime"
-                value="60"
-                readonly
-              />
-              분
-            </div>
-          </fieldset>
-
-          <fieldset class="exam-question-section">
-            <legend>문제 구성</legend>
-
-            <div class="total-score-box">
-              <h2>총점: <span id="total-score">0</span>점</h2>
-            </div>
-
-            <div class="question-grid" id="question-container">
-              <!-- 왼쪽: 문제 은행 카드 목록 - AJAX로 문제 항목들을 리스트로 출력 -->
-              <aside class="question-bank" id="questionBank"></aside>
-
-              <!-- 오른쪽: 선택된 문제 입력 테이블 -->
-              <div class="question-config">
-                <table class="question-table">
-                  <thead>
-                    <tr>
-                      <th>번호</th>
-                      <th>문제 ID</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {% for i in range(1, 21) %}
-                    <tr>
-                      <td>{{ i }}</td>
-                      <td>
-                        <input
-                          type="number"
-                          class="id-input"
-                          name="question{{ i }}"
-                          placeholder="문제 고유번호 입력"
-                          required
-                        />
-                      </td>
-                    </tr>
-                    {% endfor %}
-                  </tbody>
-                </table>
+              <div class="form-row">
+                <label>접수 기간</label>
+                <div class="flex gap-4">
+                  <input
+                    id="applyStartDate"
+                    type="date"
+                    name="applyStartDate"
+                    required
+                  />
+                  <span>~</span>
+                  <input
+                    id="applyEndDate"
+                    type="date"
+                    name="applyEndDate"
+                    required
+                  />
+                </div>
               </div>
-            </div>
-          </fieldset>
 
-          <!-- ========================= -->
-          <!-- ③ 제출 -->
-          <!-- ========================= -->
-          <div class="form-actions">
-            <button
-              type="submit"
-              id="submit-btn"
-              class="btn btn-success"
-              disabled
-            >
-              등록하기
-            </button>
-            <button type="reset" class="btn btn-disabled">초기화</button>
-          </div>
-        </form>
+              <div class="form-row">
+                <label for="examTime">시험 시간</label>
+                <input
+                  id="examTime"
+                  type="number"
+                  name="examTime"
+                  value="60"
+                  readonly
+                />
+                분
+              </div>
+            </fieldset>
+
+            <fieldset class="exam-question-section">
+              <legend>문제 구성</legend>
+
+              <div class="total-score-box">
+                <h2>총점: <span id="total-score">0</span>점</h2>
+              </div>
+
+              <div class="question-grid" id="question-container">
+                <!-- 왼쪽: 문제 은행 카드 목록 - AJAX로 문제 항목들을 리스트로 출력 -->
+                <aside class="question-bank" id="questionBank"></aside>
+
+                <!-- 오른쪽: 선택된 문제 입력 테이블 -->
+                <div class="question-config">
+                  <table class="question-table">
+                    <thead>
+                      <tr>
+                        <th>번호</th>
+                        <th>문제 ID</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for i in range(1, 21) %}
+                      <tr>
+                        <td>{{ i }}</td>
+                        <td>
+                          <input
+                            type="number"
+                            class="id-input"
+                            name="question{{ i }}"
+                            placeholder="문제 고유번호 입력"
+                            required
+                          />
+                        </td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- ========================= -->
+            <!-- ③ 제출 -->
+            <!-- ========================= -->
+            <div class="form-actions">
+              <button
+                type="submit"
+                id="submit-btn"
+                class="btn btn-success"
+                disabled
+              >
+                등록하기
+              </button>
+              <button type="reset" class="btn btn-disabled">초기화</button>
+            </div>
+          </form>
+        </div>
       </main>
     </section>
     <script

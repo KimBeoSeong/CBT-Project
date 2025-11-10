@@ -61,7 +61,11 @@
               <td data-label="시험명" onclick="goExamInfo('{{ exam.exam_id }}')">
                 {{ exam.exam_name }}
               </td>
+<<<<<<< HEAD
               <td data-label="시험종류">{{ exam.subject_type }}</td>
+=======
+              <td data-label="시험종류">{{ exam.subject_type | subjectLabel }}</td>
+>>>>>>> a171ab480548c7b13f85c3d6e8c8b067fccf8cf4
               <td data-label="시험코드">{{ exam.exam_code }}</td>
               <td data-label="접수기간">
                 {{ exam.apply_start_date | formatDate }} ~

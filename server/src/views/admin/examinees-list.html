@@ -5,27 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
+    <link rel="stylesheet" href="/public/css/admin-examlist.css" />
     <link rel="stylesheet" href="/public/css/pagination.css" />
-    <style>
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 20px;
-      }
-      th,
-      td {
-        border: 1px solid #ccc;
-        padding: 10px;
-        text-align: left;
-      }
-      tr > td:nth-child(3) {
-        cursor: pointer;
-      }
-      th {
-        background-color: #f4f4f4;
-      }
-    </style>
   </head>
+  <style>
+    td:nth-child(3){
+      color: #00f;
+      cursor: pointer;
+    }
+  .ban-btn {
+    background-color: #2ecc71; /* 초록 */
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .ban-btn:hover {
+    background-color: #27ae60;
+  }
+
+  .unban-btn {
+    background-color: #e74c3c; /* 빨강 */
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .unban-btn:hover {
+    background-color: #c0392b;
+  }
+  </style>
   <body>
     <section class="content-container">
       {% include "admin/admin-aside.html" %}
@@ -38,18 +51,20 @@
               type="text"
               id="search-keyword"
               placeholder="이름 또는 이메일 입력"
-              oninput="applyFilters()"
+              value="{{ keyword }}"
+              onkeydown="if(event.key === 'Enter') applyFilters()"
             />
           </label>
           <label style="margin-left: 20px">
             <input
               type="checkbox"
               id="filter-banned"
-              onchange="applyFilters()"
+              onchange="applyFilters('{{ limit }}')"
+              {{ 'checked' if banned == true }}
             />
             블랙리스트만 보기
           </label>
-          <select id="list-option">
+          <select id="list-option" onchange="listByOption('{{ keyword }}','{{ banned }}')">
             <option value="10" {{ 'selected' if limit == 10 }}>10명씩</option>
             <option value="20" {{ 'selected' if limit == 20 }}>20명씩</option>
             <option value="50" {{ 'selected' if limit == 50 }}>50명씩</option>
@@ -86,19 +101,45 @@
                   id="blacklist-btn{{examinee.user_id}}"
                   onclick="toggleStatus('{{examinee.user_id}}')"
                   value="{% if examinee.status == 'banned' %}해제하기{% else %}등록하기{% endif %}"
+                  class="{% if examinee.status == 'banned' %}unban-btn{% else %}ban-btn{% endif %}"
                 />
               </td>
             </tr>
             {% endfor %}
           </tbody>
         </table>
-       
-        {% include "templates/pagination.html" %}
+        {% set groupSize = 5 %}
+        {% set groupStart = ((page - 1) // groupSize) * groupSize + 1 %}
+        {% set groupEnd = groupStart + groupSize - 1 %}
+        {% if groupEnd > totalPages %}
+          {% set groupEnd = totalPages %}
+        {% endif %}
+
+        <nav class="pagination">
+          {# « 이전 그룹 버튼 (6번 이상일 때만 표시) #}
+          {% if groupStart > 1 %}
+            <a href="?page={{ groupStart - 1 }}&limit={{ limit }}&keyword={{ keyword }}&banned={{ banned }}" class="page-btn">&laquo;</a>
+          {% endif %}
+
+          {# 페이지 번호 5개 묶음 표시 #}
+          {% for i in range(groupStart, groupEnd + 1) %}
+            {% if i == page %}
+              <span class="page-btn active">{{ i }}</span>
+            {% else %}
+              <a href="?page={{ i }}&limit={{ limit }}&keyword={{ keyword }}&banned={{ banned }}" class="page-btn">{{ i }}</a>
+            {% endif %}
+          {% endfor %}
+
+          {# » 다음 그룹 버튼 (마지막 묶음 전까지만 표시) #}
+          {% if groupEnd < totalPages %}
+            <a href="?page={{ groupEnd + 1 }}&limit={{ limit }}&keyword={{ keyword }}&banned={{ banned }}" class="page-btn">&raquo;</a>
+          {% endif %}
+        </nav>
       </main>
     </section>
     <script>
-      // ✅ 이름/이메일 + 블랙리스트 필터
-      function applyFilters() {
+      // 이름/이메일 + 블랙리스트 필터
+      function applyFilters(limit) {
         const keyword = document
           .querySelector("#search-keyword")
           .value.trim()
@@ -106,32 +147,13 @@
         const showOnlyBanned = document.querySelector("#filter-banned").checked;
         const rows = document.querySelectorAll(".examinee-row");
 
-        rows.forEach((row) => {
-          const name = row
-            .querySelector("td:nth-child(3)")
-            .textContent.trim()
-            .toLowerCase();
-          const email = row
-            .querySelector("td:nth-child(4)")
-            .textContent.trim()
-            .toLowerCase();
-          const status = row
-            .querySelector("td:nth-child(6)")
-            .textContent.trim();
+        location.href = `?limit=${limit}&keyword=${keyword}&banned=${showOnlyBanned}`
+      }
 
-          // 이름 또는 이메일 중 하나라도 검색어 포함 시 true
-          const matchesKeyword =
-            name.includes(keyword) || email.includes(keyword);
-          // 체크박스 체크 시 블랙 리스트만 보임
-          const matchesStatus = !showOnlyBanned || status === "O";
-
-          // 검색, 블랙리스트 필터 둘다 충족 시 보임
-          if (matchesKeyword && matchesStatus) {
-            row.style.display = "";
-          } else {
-            row.style.display = "none";
-          }
-        });
+      // 페이지네이션 목록 개수
+      function listByOption(keyword, banned){
+        const listValue = document.querySelector('#list-option').value
+        location.href = `?limit=${listValue}&keyword=${keyword}&banned=${banned}`;
       }
 
       // 블랙리스트 버튼 onclick()
@@ -149,8 +171,10 @@
             let banStatus = document.querySelector(`#ban-status${userId}`);
             if (banBtn.value == "등록하기") {
               banBtn.value = "해제하기";
+              banStatus.innerHTML = 'O'
             } else {
               banBtn.value = "등록하기";
+              banStatus.innerHTML = 'X'
             }
             alert("블랙리스트 등록/해제 성공");
           } catch (error) {
@@ -163,6 +187,5 @@
         location.href = `/admin/examinee/detail/${userId}`;
       }
     </script>
-    <script src="/public/js/patches/list-by-option.js"></script>
   </body>
 </html>

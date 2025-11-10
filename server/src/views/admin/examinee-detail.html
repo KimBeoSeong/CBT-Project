@@ -10,6 +10,7 @@
         width: 100%;
         border-collapse: collapse;
         margin-top: 20px;
+
       }
       th,
       td {
@@ -59,10 +60,14 @@
               <th>응시일</th>
               <th>시험점수</th>
               <th>합격여부</th>
-              <th>시험상태</th>
             </tr>
           </thead>
           <tbody>
+            {% if  examineeExams.length== 0 %}
+              <tr>
+                <td colspan="7" >조회된 시험이 없습니다</td>
+              </tr>
+            {% endif %}
             {% for exam in examineeExams %}
             <tr>
               <td>{{ exam.exam_name }}</td>
@@ -71,7 +76,6 @@
               <td>{{ exam.exam_start_time | formatTime }}</td>
               <td>{{ exam.score }}</td>
               <td>{{ exam.passed | passedLabel }}</td>
-              <td>{{ exam.test_status | statusLabel }}</td>
             </tr>
             {% endfor %}
           </tbody>

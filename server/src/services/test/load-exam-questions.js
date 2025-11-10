@@ -16,7 +16,12 @@ export async function loadExamQuestions(req, res) {
     if (!candidateId || isNaN(examId)) {
       return res
         .status(400)
-        .send(catchError("잘못된 접근입니다. (세션 또는 시험 ID 누락)"));
+        .send(
+          catchError(
+            "잘못된 접근입니다. (세션 또는 시험 ID 누락)",
+            "/exams/login"
+          )
+        );
     }
 
     // ✅ 2. 응시자 신청 여부 확인
@@ -28,7 +33,9 @@ export async function loadExamQuestions(req, res) {
     if (applies.length === 0) {
       return res
         .status(403)
-        .send(catchError("해당 시험에 응시 신청 정보가 없습니다."));
+        .send(
+          catchError("해당 시험에 응시 신청 정보가 없습니다.", "/exams/login")
+        );
     }
 
     const { application_id } = applies[0];
@@ -42,7 +49,9 @@ export async function loadExamQuestions(req, res) {
     if (examRows.length === 0 || !examRows[0].bank_ids) {
       return res
         .status(404)
-        .send(catchError("시험 문제 구성이 존재하지 않습니다."));
+        .send(
+          catchError("시험 문제 구성이 존재하지 않습니다.", "/exams/login")
+        );
     }
 
     // ✅ 4. bank_ids 파싱 (JSON or string 배열)
