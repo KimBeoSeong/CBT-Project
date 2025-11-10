@@ -14,6 +14,7 @@ import { patchStatus } from "../../controllers/admin/patch-status.js";
 import { getExamineeExams } from "../../controllers/admin/get-examinee-exams.js";
 import { registerOnBan } from "../../controllers/admin/register-on-ban.js";
 import { registerExam } from "../../controllers/admin/register-exam.js";
+import { loadExamList } from "../../controllers/exams/exam-list-controller.js";
 
 /**
  * 해당 라우터는 `/admin/*`로 접속
@@ -63,7 +64,7 @@ router.get('/get-students', adminSessionMiddleware, async (req, res) => {
 router.get('/questions', adminSessionMiddleware, getAllQuestions);
 
 //관리자 시험목록
-router.get('/examlist', adminSessionMiddleware, (req, res) => res.render('admin/admin-examlist'));
+router.get('/examlist', adminSessionMiddleware, loadExamList);
 
 
 
@@ -76,11 +77,7 @@ router.get('/config', adminSessionMiddleware, (req, res) => {
   //res.send('fewfewfewfew')
 });
 
-router.get('/examinee', adminSessionMiddleware, async (req, res) => {
-  const examinees = await getExamineesList(req, res);
-  
-  res.render('admin/examinees-list', { examinees });
-});
+router.get('/examinee', adminSessionMiddleware, getExamineesList);
 
 // 관리자 수험생 상세 페이지
 router.get('/examinee/detail/:userId', adminSessionMiddleware, async (req, res) => {
@@ -93,15 +90,14 @@ router.get('/examinee/detail/:userId', adminSessionMiddleware, async (req, res) 
 
 router.put('/toggleBanned', adminSessionMiddleware, putBannedController);
 
-router.get('/logout', (req, res) => {
+router.delete('/logout', (req, res) => {
   req.session.destroy((err) => {
     if (err) {
       console.error("세션 삭제 중 오류 발생:", err);
-      return res.render('error');
     }
   });
 
-  res.redirect('/pages/admin/login');
+  res.status(200).json({ success: true, message: '로그아웃 성공' });
 });
 
 export default router;

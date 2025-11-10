@@ -9,6 +9,14 @@ const env = nunjucks.configure("src/views", {
   autoescape: true,
 });
 
+env.addFilter('testStatusLabel', (status) => {
+  switch (status) {
+    case "not_tested": return "응시 전";
+    case "finished": return "응시 완료";
+    case "banned": return "퇴출";
+  }
+})
+
 /**
  * 🧩 상태값 한글 변환 필터 등록
  */
@@ -33,10 +41,21 @@ env.addFilter("passedLabel", (passed) => {
   }
 });
 
+/**
+ * 시험 응시 상태
+ */
+env.addFilter('examStatus', (status) => {
+  switch (status) {
+    case "not_tested": return "응시 전";
+    case "in_progress": return "응시 중";
+    case "tested": return "종료";
+  }
+});
+
 env.addFilter("bannedLabel", (status) => {
   switch (status) {
-    case "active": return "활성";
-    case "banned": return "정지";
+    case "active": return "X";
+    case "banned": return "O";
   }
 });
 
@@ -56,6 +75,23 @@ env.addFilter("formatDate", (value) => {
   const date = new Date(value);
   const pad = (n) => n.toString().padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`
+});
+
+env.addFilter('getTime', (value) => {
+  if (!value) return "-";
+  const date = new Date(value);
+  const pad = (n) => n.toString().padStart(2, "0");
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+});
+
+env.addFilter('subjectLabel', (value) => {
+  switch (status) {
+    case "subject1": return "정보처리기사";
+    case "subject2": return "컴퓨터활용능력";
+    case "subject3": return "정보보안기사";
+    case "subject4": return "웹디자인개발기능사";
+    case "subject5": return "워드프로세서";
+  }
 });
 
 export default app;

@@ -59,12 +59,6 @@ export async function compareAnswer(req, res) {
 
     const [rowCandi] = await pool.query(searchCandi, [application_id]);
 
-    await pool.query(/* sql */`
-        update examinee_applies 
-        set test_status = 'finished' 
-        where application_id = ?
-    `, [application_id]);
-
     const candidate_id = rowCandi[0]?.candidate_id;
 
     res.render("test/result.html", {

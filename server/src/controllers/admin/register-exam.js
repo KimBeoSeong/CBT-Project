@@ -20,12 +20,23 @@ export const registerExam = async (req, res) => {
       questions,
     } = req.body;
 
-    if (!examName || !subjectType || !applyStartDate || !applyEndDate || !examStartTime || !examEndTime) {
-      return res.status(400).json({ success: false, message: "필수 필드 누락" });
+    if (
+      !examName ||
+      !subjectType ||
+      !applyStartDate ||
+      !applyEndDate ||
+      !examStartTime ||
+      !examEndTime
+    ) {
+      return res
+        .status(400)
+        .json({ success: false, message: "필수 필드 누락" });
     }
 
     if (!Array.isArray(questions) || questions.length === 0) {
-      return res.status(400).json({ success: false, message: "문항 정보가 유효하지 않습니다." });
+      return res
+        .status(400)
+        .json({ success: false, message: "문항 정보가 유효하지 않습니다." });
     }
 
     const sessionId = await createSession({
@@ -40,9 +51,18 @@ export const registerExam = async (req, res) => {
     await createExam(sessionId, questions);
 
     logger.info(`✅ 시험 등록 완료: sessionId=${sessionId}, name=${examName}`);
-    res.json({ success: true, message: "시험이 성공적으로 등록되었습니다.", sessionId });
+    res.json({
+      success: true,
+      message: "시험이 성공적으로 등록되었습니다.",
+      sessionId,
+    });
   } catch (err) {
     logger.error("❌ 시험 등록 실패:", err);
-    res.status(500).json({ success: false, message: "서버 오류로 시험 등록에 실패했습니다." });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "서버 오류로 시험 등록에 실패했습니다.",
+      });
   }
 };

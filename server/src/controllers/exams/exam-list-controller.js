@@ -1,45 +1,37 @@
-import { formatDate } from "date-fns";
-import { pool } from "../../libs/mysql.js";
+import { loadAllExams } from "../../services/admin/load-all-exams.js";
 
-export const examListController = async (req, res) => {
-  /** @type {[ExamSession[]]} */
-  const [exams] = await pool.query(/* sql */ `
-    select * from exam_session
-  `);
+export const loadExamList = async (req, res) => {
+  try {
+    const page = Number(req.query?.page) || 1;
+    const limit = Number(req.query?.limit) || 10;
+    const offset = (page - 1) * limit;
 
-  // datetime 형태 포맷
-  for (const ee of exams) {
-    ee.apply_start_date = formatDate(
-      new Date(ee.apply_start_date),
-      "yyyy-MM-dd HH:mm"
-    );
-    ee.apply_end_date = formatDate(
-      new Date(ee.apply_end_date),
-      "yyyy-MM-dd HH:mm"
-    );
-    ee.exam_start_time = formatDate(
-      new Date(ee.exam_start_time),
-      "yyyy-MM-dd HH:mm"
-    );
-    ee.exam_end_time = formatDate(
-      new Date(ee.exam_end_time),
-      "yyyy-MM-dd HH:mm"
-    );
+    const status = req.query?.status || ""; // not_tested, in_progress, tested
+    const sort = req.query?.sort || "desc"; // asc, desc
+    const subject_type = req.query?.subject_type || "";
+
+    const { examList, total } = await loadAllExams({
+      limit,
+      offset,
+      status,
+      sort,
+      subject_type,
+    });
+
+    const totalPages = Math.ceil(total / limit);
+
+    res.render("admin/admin-examlist", {
+      examList,
+      total,
+      page,
+      limit,
+      totalPages,
+      status,
+      sort,
+      subject_type,
+    });
+  } catch (err) {
+    console.error("loadExamList error:", err);
+    res.status(500).send("시험 목록을 불러오는데 실패했습니다.");
   }
-
-  console.log(exams);
-
-  res.json({ data: exams });
-};
-
-export const applyCheckController = async (req, res) => {
-  const { user } = req.body;
-
-  const [applyExamList] = await pool.query(
-    /* sql */`
-    select * from examinee_applies where user_id = (select user_id from examinee_user where id = ?)`,
-    [user.id]
-  );
-
-  res.json({ applyExamList: applyExamList });
 };

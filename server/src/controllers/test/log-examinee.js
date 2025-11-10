@@ -7,8 +7,10 @@ import { pool } from "../../libs/mysql.js";
  */
 export const logExaminee = async (req, res) => {
   try {
-    const detectedIp = req.context?.get?.("ip-address") || req.ip || "unknown";
+    const detectedIp = req.ipAddress;
     const { questionNumber, applicationId } = req.body;
+
+    console.log(detectedIp);
 
     if (!applicationId) {
       return res
@@ -34,7 +36,7 @@ export const logExaminee = async (req, res) => {
         /* sql */ `
         UPDATE exam_status 
         SET status = 'suspicious' 
-        WHERE application_id = ?
+        WHERE application_id = ? AND status != 'banned'
       `,
         [applicationId]
       );
