@@ -1,0 +1,117 @@
+/* 페이지네이션 컨테이너 */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 32px 0;
+  padding: 20px;
+}
+
+/* 페이지 버튼 공통 스타일 */
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #667eea;
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* 페이지 버튼 호버 효과 */
+.page-btn:hover:not(.active) {
+  background: #f0f4ff;
+  border-color: #667eea;
+  color: #667eea;
+}
+
+/* 활성 페이지 버튼 */
+.page-btn.active {
+  background: #667eea;
+  border-color: #667eea;
+  color: #ffffff;
+  cursor: default;
+}
+
+/* 이전/다음 그룹 버튼 (« ») */
+.page-btn:first-child,
+.page-btn:last-child {
+  font-size: 18px;
+  font-weight: 700;
+  min-width: 40px;
+  background: #f0f4ff;
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.page-btn:first-child:hover,
+.page-btn:last-child:hover {
+  background: #667eea;
+  color: #ffffff;
+}
+
+/* 포커스 스타일 (접근성) */
+.page-btn:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+/* 반응형 디자인 */
+@media screen and (max-width: 768px) {
+  .pagination {
+    gap: 6px;
+    padding: 16px;
+    flex-wrap: wrap;
+  }
+
+  .page-btn {
+    min-width: 36px;
+    height: 36px;
+    font-size: 13px;
+    padding: 0 10px;
+    border-radius: 6px;
+  }
+
+  .page-btn:first-child,
+  .page-btn:last-child {
+    min-width: 40px;
+    font-size: 16px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .pagination {
+    gap: 4px;
+    padding: 12px;
+  }
+
+  .page-btn {
+    min-width: 32px;
+    height: 32px;
+    font-size: 12px;
+    padding: 0 8px;
+    border-radius: 6px;
+  }
+
+  .page-btn:first-child,
+  .page-btn:last-child {
+    min-width: 36px;
+    font-size: 14px;
+  }
+}
+
+/* 비활성 상태 (필요시) */
+.page-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}

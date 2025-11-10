@@ -7,8 +7,10 @@ import { pool } from "../../libs/mysql.js";
  */
 export const logExaminee = async (req, res) => {
   try {
-    const detectedIp = req.context?.get?.("ip-address") || req.ip || "unknown";
+    const detectedIp = req.ipAddress;
     const { questionNumber, applicationId } = req.body;
+
+    console.log(detectedIp);
 
     if (!applicationId) {
       return res
@@ -30,15 +32,13 @@ export const logExaminee = async (req, res) => {
 
     const lastIp = records.length > 0 ? records[0].ip_address : null;
 
-    console.log(detectedIp, lastIp)
-
     // IP가 변경된 경우만 상태 갱신
     if (lastIp && detectedIp !== lastIp) {
       await pool.query(
         /* sql */ `
         UPDATE exam_status 
         SET status = 'suspicious' 
-        WHERE application_id = ?
+        WHERE application_id = ? AND status != 'banned'
       `,
         [applicationId]
       );

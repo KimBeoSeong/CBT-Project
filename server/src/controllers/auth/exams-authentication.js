@@ -21,7 +21,8 @@ export const examAuthentication = async (req, res) => {
       SELECT 
           eu.username,
           es.exam_name,
-          NOW() AS exam_date
+          NOW() AS exam_date,
+          ea.test_status
       FROM examinee_applies AS ea
       JOIN examinee_user AS eu 
           ON ea.user_id = eu.user_id
@@ -32,20 +33,29 @@ export const examAuthentication = async (req, res) => {
       [candidate_id]
     );
 
-    if (rows.length > 0) {
-      req.session.candidateId = candidate_id;
-
-      return res.render("test/examineeLogin.html", {
-        candidate: rows[0],
-        candidate_id: candidate_id,
-        loggedIn: true,
-      });
-    } else {
+    if (rows.length === 0) {
       return res.status(400).render("test/examineeLogin.html", {
         success: false,
         message: "수험번호가 일치하지 않습니다",
       });
     }
+
+    const { test_status } = rows[0];
+
+    if (test_status !== 'not_tested') {
+      return res.status(400).render("test/examineeLogin.html", {
+        success: false,
+        message: "이미 시험에 응시하셨습니다.",
+      });
+    }
+
+    req.session.candidateId = candidate_id;
+
+    return res.render("test/examineeLogin.html", {
+      candidate: rows[0],
+      candidate_id: candidate_id,
+      loggedIn: true,
+    });
   } catch (error) {
     console.error("examAuthentication 오류:", error);
     return res.status(500).render("test/examineeLogin.html", {

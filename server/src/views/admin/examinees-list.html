@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
+    <link rel="stylesheet" href="/public/css/pagination.css" />
     <style>
       table {
         width: 100%;
@@ -31,14 +32,29 @@
       {% include "admin/admin-aside.html" %}
       <main>
         <h1>수험생 목록</h1>
-        <div style="margin-bottom: 10px; float: right;">
+        <div style="margin-bottom: 10px; float: right">
           <label>
             이름/이메일 검색:
-            <input type="text" id="search-keyword" placeholder="이름 또는 이메일 입력" oninput="applyFilters()">
+            <input
+              type="text"
+              id="search-keyword"
+              placeholder="이름 또는 이메일 입력"
+              oninput="applyFilters()"
+            />
           </label>
-          <label style="margin-left: 20px;">
-            <input type="checkbox" id="filter-banned" onchange="applyFilters()"> 블랙리스트만 보기
+          <label style="margin-left: 20px">
+            <input
+              type="checkbox"
+              id="filter-banned"
+              onchange="applyFilters()"
+            />
+            블랙리스트만 보기
           </label>
+          <select id="list-option">
+            <option value="10" {{ 'selected' if limit == 10 }}>10명씩</option>
+            <option value="20" {{ 'selected' if limit == 20 }}>20명씩</option>
+            <option value="50" {{ 'selected' if limit == 50 }}>50명씩</option>
+          </select>
         </div>
         <table id="examinees-list">
           <thead>
@@ -47,8 +63,7 @@
               <th>아이디</th>
               <th>이름</th>
               <th>이메일</th>
-              <th>역할</th>
-              <th>상태</th>
+              <th>블랙리스트 여부</th>
               <th>등록일</th>
               <th>블랙리스트</th>
             </tr>
@@ -57,40 +72,59 @@
             {% for examinee in examinees %}
             <tr class="examinee-row">
               <td>{{ examinee.user_id }}</td>
-              <td>{{examinee.id}}</td>
-              <td onclick="goExamineeInfo('{{examinee.user_id}}')">{{examinee.username}}</td>
-              <td>{{examinee.email}}</td>
-              <td>{{examinee.role}}</td>
-              <td id="ban-status{{examinee.user_id}}">{{examinee.status | bannedLabel}}</td>
-              <td>{{examinee.created_at | formatTime }}</td>
+              <td>{{ examinee.id }}</td>
+              <td onclick="goExamineeInfo('{{examinee.user_id}}')">
+                {{ examinee.username }}
+              </td>
+              <td>{{ examinee.email }}</td>
+              <td id="ban-status{{examinee.user_id}}">
+                {{ examinee.status | bannedLabel }}
+              </td>
+              <td>{{ examinee.created_at | formatTime }}</td>
               <td>
-                <input 
-                  type="button" 
-                  id="blacklist-btn{{examinee.user_id}}" 
-                  onclick="toggleStatus('{{examinee.user_id}}')" 
-                  value="{% if examinee.status == 'banned' %}해제하기{% else %}등록하기{% endif %}"></td>
+                <input
+                  type="button"
+                  id="blacklist-btn{{examinee.user_id}}"
+                  onclick="toggleStatus('{{examinee.user_id}}')"
+                  value="{% if examinee.status == 'banned' %}해제하기{% else %}등록하기{% endif %}"
+                />
+              </td>
             </tr>
             {% endfor %}
           </tbody>
         </table>
+       
+        {% include "templates/pagination.html" %}
       </main>
     </section>
     <script>
       // ✅ 이름/이메일 + 블랙리스트 필터
       function applyFilters() {
-        const keyword = document.querySelector("#search-keyword").value.trim().toLowerCase();
+        const keyword = document
+          .querySelector("#search-keyword")
+          .value.trim()
+          .toLowerCase();
         const showOnlyBanned = document.querySelector("#filter-banned").checked;
         const rows = document.querySelectorAll(".examinee-row");
 
-        rows.forEach(row => {
-          const name = row.querySelector("td:nth-child(3)").textContent.trim().toLowerCase();
-          const email = row.querySelector("td:nth-child(4)").textContent.trim().toLowerCase();
-          const status = row.querySelector("td:nth-child(6)").textContent.trim();
+        rows.forEach((row) => {
+          const name = row
+            .querySelector("td:nth-child(3)")
+            .textContent.trim()
+            .toLowerCase();
+          const email = row
+            .querySelector("td:nth-child(4)")
+            .textContent.trim()
+            .toLowerCase();
+          const status = row
+            .querySelector("td:nth-child(6)")
+            .textContent.trim();
 
           // 이름 또는 이메일 중 하나라도 검색어 포함 시 true
-          const matchesKeyword = name.includes(keyword) || email.includes(keyword);
+          const matchesKeyword =
+            name.includes(keyword) || email.includes(keyword);
           // 체크박스 체크 시 블랙 리스트만 보임
-          const matchesStatus = !showOnlyBanned || status === "정지";
+          const matchesStatus = !showOnlyBanned || status === "O";
 
           // 검색, 블랙리스트 필터 둘다 충족 시 보임
           if (matchesKeyword && matchesStatus) {
@@ -102,24 +136,22 @@
       }
 
       // 블랙리스트 버튼 onclick()
-      async function toggleStatus(userId){
-        if(confirm("정말 블랙리스트를 등록/해제 하시겠습니까?")){
+      async function toggleStatus(userId) {
+        if (confirm("정말 블랙리스트를 등록/해제 하시겠습니까?")) {
           try {
             await fetch("/admin/toggleBanned", {
               method: "PUT",
               headers: {
-                'Content-Type': 'application/json'
+                "Content-Type": "application/json",
               },
-              body: JSON.stringify({userId: userId}),
+              body: JSON.stringify({ userId: userId }),
             }).then((res) => res.json());
             let banBtn = document.querySelector(`#blacklist-btn${userId}`);
             let banStatus = document.querySelector(`#ban-status${userId}`);
-            if(banBtn.value == '등록하기'){
-              banBtn.value = '해제하기';
-              banStatus.innerHTML = '정지';
-            }else{
-              banBtn.value = '등록하기';
-              banStatus.innerHTML = '활성';
+            if (banBtn.value == "등록하기") {
+              banBtn.value = "해제하기";
+            } else {
+              banBtn.value = "등록하기";
             }
             alert("블랙리스트 등록/해제 성공");
           } catch (error) {
@@ -129,8 +161,9 @@
       }
       // 이름 클릭 시 상세정보 이동
       function goExamineeInfo(userId) {
-        location.href = `examinee/detail/${userId}`;
+        location.href = `/admin/examinee/detail/${userId}`;
       }
     </script>
+    <script src="/public/js/patches/list-by-option.js"></script>
   </body>
 </html>

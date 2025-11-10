@@ -10,6 +10,7 @@ import { verifySession } from "../../controllers/auth/verify-session.js";
 import { getExamCheck } from "../../controllers/exams/get-exam-check.js";
 import { deleteAppliedExam } from "../../controllers/exams/delete-applied-exam.js";
 import { verifyBanned } from "../../controllers/auth/verify-banned.js";
+import { getMemberInfo } from "../../controllers/main/get-member-info.js";
 
 /**
  * 해당 라우터는 `/pages/*`로 접속
@@ -22,16 +23,9 @@ const router = Router();
  */
 router.get("/", getExamsController);
 
-router.get("/my-page", async (req, res) => {
-  const userInfo = await loadExamineeInfo(req, res)
-  const finish_exam = await getMyExamApplies(req, res)
-  console.log("/my-page : ", finish_exam)
-  res.render("main/my-page", {userInfo:userInfo[0], finish_exam:finish_exam})
-});
-
+router.get("/my-page", getMemberInfo);
 
 router.get("/infoMo", (req, res)=> res.render("main/my-pageModify"))
-
 
 router.post("/delete-apply", deleteAppliedExam);
 

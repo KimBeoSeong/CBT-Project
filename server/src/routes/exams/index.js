@@ -11,24 +11,26 @@ import { examAuthentication } from "../../controllers/auth/exams-authentication.
 
 // import { examLoginCheck} from "../../controllers/auth/exams-authentication.js"
 import { deleteExamDetail } from "../../controllers/exams/delete-exam-detail.js";
-import { examListController } from "../../controllers/exams/exam-list-controller.js";
+import { loadExamList } from "../../controllers/exams/exam-list-controller.js";
+import { storeIpContext } from "../../middlewares/store-ip-context.js";
 
 /**
  * 해당 라우터는 `/exams/*`로 접속
  */
 const router = Router();
 
+router.get('/examList', loadExamList);
+
 // 시험로그인
 router.get('/login', (req,res) => {
   res.render('test/examineeLogin.html')
 });
 
-router.post('/userCheck', examAuthentication)
+router.post('/userCheck', storeIpContext, examAuthentication)
 
 router.get('/nextStep', (req, res) => {
   res.render('test/agreeService'); 
 });
-
 
 // 시험상세페이지
 router.get('/detail/:id', getExamDetail);
