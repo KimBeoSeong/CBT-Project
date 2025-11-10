@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>시험상세정보페이지</title>
+    <link rel="stylesheet" href="/public/css/admin-examdetail.css" />
+    
   </head>
 
   <body>
@@ -11,8 +13,8 @@
       {% include "admin/admin-aside.html" %}
 
       <main>
-        <h1>시험상세정보</h1>
-        <button id="deleteBtn" value="{{exam.exam_id}}">시험삭제</button>
+        <h1 id="examlist">시험상세정보</h1>
+        <button id="deleteBtn" value="{{exam.exam_id}}">시험삭제 하기</button>
 
         <div id="detail-info">
           <table border="1">
@@ -55,7 +57,7 @@
           </table>
         </div>
 
-        <h1>응시 수험생 목록</h1>
+        <h1 id="nowexamineelist">응시 수험생 목록</h1>
         <div id="examinee-info">
           <table border="1">
             <tr>
@@ -68,11 +70,12 @@
               <th>시험일</th>
             </tr>
 
-            {% if examinees.length== 0 %}
+            {% if examinees.length == 0 %}
             <tr class="">
               <td colspan="7">현재 응시한 수험생이 없습니다</td>
             </tr>
-            {% endif %} {% for examinee in examinees %}
+            {% endif %} 
+            {% for examinee in examinees %}
             <tr>
               <td>{{ examinee.application_id }}</td>
               <td>{{ examinee.user_id }}</td>
@@ -85,9 +88,9 @@
             {% endfor %}
           </table>
         </div>
+      {% include "templates/pagination.html"%}
       </main>
     </section>
-
     <script>
       // 시험삭제 함수
       function goExamInfo() {
