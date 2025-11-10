@@ -4,70 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>문제목록</title>
+  <link rel="stylesheet" href="/public/css/pagination.css" />
+  <link rel="stylesheet" href="/public/css/questionsList.css" />
 
-  <style>
-    /* 카드 컨테이너 */
-    .card-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    /* 카드 스타일 */
-    .card {
-      flex: 0 0 calc(50% - 8px);
-      border: 1px solid #ccc;
-      padding: 16px;
-      box-sizing: border-box;
-      border-radius: 8px;
-      position: relative;
-    }
-
-    /* 카드 체크박스 */
-    .card .itemCheck {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-    }
-
-    /* 카드 제목 */
-    .card .card-title {
-      margin-bottom: 8px;
-      text-align: center;
-      font-weight: bold;
-      text-decoration: none;
-      color: #333;
-    }
-
-    /* 카드 항목 (시험 종류 / 문제 유형 / 정답) */
-    .card .card-item {
-      margin-bottom: 4px;
-    }
-
-    /* 테이블 하단 페이지네이션 */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    table td {
-      padding: 4px 8px;
-    }
-
-    /* 버튼 스타일 */
-    input[type="button"], input[type="submit"] {
-      padding: 6px 12px;
-      border-radius: 4px;
-      border: 1px solid #666;
-      background-color: #f0f0f0;
-      cursor: pointer;
-    }
-
-    input[type="button"]:hover, input[type="submit"]:hover {
-      background-color: #ddd;
-    }
-  </style>
+  
 
   <script>
     window.onload = () => {
@@ -102,6 +42,12 @@
         };
       }
     };
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('deleted') === '1') {
+        alert("삭제되었습니다.");
+        // 알림 후 URL Parameter 제거 (새로고침 시 alert 또 뜨는 것 방지)
+        history.replaceState(null, "", location.pathname);
+    }
   </script>
 </head>
 
@@ -109,8 +55,23 @@
   <section class="content-container">
     {% include "admin/admin-aside.html" %}
     <main>
-      <h1>문제목록</h1>
-
+      <h1>
+        {% if subject == "subject1" %} 정보처리기사
+        {% elif subject == "subject2" %} 컴퓨터활용능력
+        {% elif subject == "subject3" %} 정보보안기사
+        {% elif subject == "subject4" %} 웹디자인개발기능사
+        {% elif subject == "subject5" %} 워드프로세서
+        {% else %}
+        {% endif %}
+        
+        {% if qType == "multiple" %} 객관식
+        {% elif qType == "subjective" %} 단답형
+        {% elif qType == "array" %} 배열형
+        {% else %}
+        {% endif %}
+        {{pd.tot}}개
+      </h1>
+      
       <!-- 버튼 행 -->
       <form id="buttonForm">
         <table>
@@ -185,27 +146,25 @@
         </div>
 
         <!-- 페이지네이션 -->
-        <table border="">
-          <tr>
-                        <td colspan="6" align="center">
-                            {% if pd.startPage > 1 %}
-                                <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{pd.startPage - 1}}">[이전]</a>
-                            {% endif %}
+        <nav class="pagination">
+            {# « 이전 그룹 버튼 (6번 이상일 때만 표시) #}
+            {% if pd.startPage > 1 %}
+                <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{pd.startPage - 1}}"class="page-btn">&laquo;</a>
+            {% endif %}
 
-                            {% for p in range(pd.startPage, pd.endPage) %}
-                                {% if p == pd.nowpage %}
-                                    [{{p}}]
-                                {% else %}
-                                    <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{p}}">{{p}}</a>
-                                {% endif %}
-                            {% endfor %}
+            {% for p in range(pd.startPage, pd.endPage) %}
+                {% if p == pd.nowpage %}
+                    <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{p}}"class="page-btn nowpage">{{p}}</a>
+                    
+                {% else %}
+                    <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{p}}"class="page-btn">{{p}}</a>
+                {% endif %}
+            {% endfor %}
 
-                            {% if pd.endPage <= pd.totalPage %}
-                                <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{pd.endPage}}">[다음]</a>
-                            {% endif %}
-                        </td>
-                    </tr>
-        </table>
+            {% if pd.endPage <= pd.totalPage %}
+                <a href="/questions/searchQuestions?subject={{subject}}&qType={{qType}}&nowpage={{pd.endPage}}"class="page-btn">&raquo;</a>
+            {% endif %}
+        </nav>                
       </form>
 
     </main>

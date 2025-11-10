@@ -3,6 +3,7 @@ import { pool } from "../../libs/mysql.js";
 export const deleteExamDetail = async (req, res) => {
   try {
     const examId = req.params.id
+    const [rr] = await pool.query("DELETE FROM exam_questions WHERE exam_id =?",[examId])
     const [result] = await pool.query("DELETE FROM exam_session WHERE exam_id =?",[examId])
 
     if(result.affectedRows === 0){

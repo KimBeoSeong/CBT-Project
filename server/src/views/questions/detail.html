@@ -4,31 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>상세보기</title>
-    <style>
-        .wrapper{
-            width: 1000px;
-            
-            border: 1px solid #000;
-        }
-        .container{
-            width: 800px;
-            
-            display: flex;
-            background-color: aqua;
-            margin: 10px;
-        }
-        .container > div {
-            width: 200px;
-            height: 30px;
-            border: 1px solid #000;
-            margin: 10px;
-        }
-        #submitbox > div{
-            width: 100px;
-            height: 30px;
-            border: 1px solid #000;
-        }
-    </style>
+    <link rel="stylesheet" href="/public/css/questions.css" />
+
     
 </head>
 <body>
@@ -66,7 +43,7 @@
                         <div>문제 배점</div>
                         <div>{{md.qScore}}</div>
                     </div>
-                    <div class="container">
+                    <div class="container main">
                         <div>문제 본문</div>
                         <div>{{md.description}}</div>
                         
@@ -74,32 +51,32 @@
 
                     <!--보기 -->
                     
-                    <div class="multipleRow container" style="display:none;">
+                    <div class="multipleRow container main" style="display:none;">
                         <div>보기 1번</div>
                         <div>{{md.option1}}</div>
                     </div>
-                    <div class="multipleRow container" style="display:none;">
+                    <div class="multipleRow container main" style="display:none;">
                         <div>보기 2번</div>
                         <div>{{md.option2}}</div>
                     </div>
-                    <div class="multipleRow container" style="display:none;">
+                    <div class="multipleRow container main" style="display:none;">
                         <div>보기 3번</div>
                         <div>{{md.option3}}</div>
                     </div>
-                    <div class="multipleRow container" style="display:none;">
+                    <div class="multipleRow container main" style="display:none;">
                         <div>보기 4번</div>
                         <div>{{md.option4}}</div>
                     </div>
-                    <div class="container">
+                    <div class="container main">
                         <div>문제 정답</div>
                         <div>{{md.answer}}</div>
                         
                     </div>
-                    <div class="container">
-                        <div id="submitbox">
+                    <div class="container main">
+                        <div class="submitbox">
                             <div>정답 해설</div>
-                            <div><a href="/questions/modifyForm/{{md.qname}}/{{nowpage}}">수정</a></div>
-                            <div><a href="/questions/{{nowpage}}">뒤로</a></div>
+                            <div><a href="/questions/modifyForm/{{md.qname}}/{{nowpage}}" class="btn">수정</a></div>
+                            <div><a href="/questions/{{nowpage}}" class="btn" >뒤로</a></div>
                         </div>
                         <div style="height: 200px;">{{md.solution}}</div>
                         
@@ -123,6 +100,12 @@
             document.querySelectorAll(".multipleRow").forEach(el => el.style.display = "");
         }
     });
+    const urlParams = new URLSearchParams(window.location.search);
+
+    if (urlParams.get('updated') === '1') {
+        alert("수정되었습니다.");
+        history.replaceState(null, "", location.pathname);
+    }
   </script>
 </body>
 </html>
