@@ -5,77 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>문제목록</title>
   <link rel="stylesheet" href="/public/css/pagination.css" />
+  <link rel="stylesheet" href="/public/css/questionsList.css" />
 
-  <style>
-    /* 카드 컨테이너 */
-    .card-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    /* 카드 스타일 */
-    .card {
-      flex: 0 0 calc(50% - 8px);
-      border: 1px solid #ccc;
-      padding: 16px;
-      box-sizing: border-box;
-      border-radius: 8px;
-      position: relative;
-    }
-
-    /* 카드 체크박스 */
-    .card .itemCheck {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-    }
-
-    /* 카드 제목 */
-    .card .card-title {
-      margin-bottom: 8px;
-      text-align: center;
-      font-weight: bold;
-      text-decoration: none;
-      color: #333;
-    }
-
-    /* 카드 항목 (시험 종류 / 문제 유형 / 정답) */
-    .card .card-item {
-      margin-bottom: 4px;
-    }
-
-    /* 테이블 하단 페이지네이션 */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    table td {
-      padding: 4px 8px;
-    }
-
-    /* 버튼 스타일 */
-    input[type="button"], input[type="submit"] {
-      padding: 6px 12px;
-      border-radius: 4px;
-      border: 1px solid #666;
-      background-color: #f0f0f0;
-      cursor: pointer;
-    }
-
-    input[type="button"]:hover, input[type="submit"]:hover {
-      background-color: #ddd;
-    }
-
-    .nowpage{
-      background: #667eea;
-      border-color: #667eea;
-      color: #ffffff;
-      cursor: default;
-        }
-  </style>
+  
 
   <script>
     window.onload = () => {

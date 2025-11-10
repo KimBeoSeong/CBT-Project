@@ -1,0 +1,23 @@
+.wrapper{
+            width: 1000px;
+            
+            border: 1px solid #000;
+        }
+        .container{
+            width: 800px;
+            
+            display: flex;
+            background-color: aqua;
+            margin: 10px;
+        }
+        .container > div {
+            width: 200px;
+            height: 30px;
+            border: 1px solid #000;
+            margin: 10px;
+        }
+        #submitbox > div{
+            width: 100px;
+            height: 30px;
+            border: 1px solid #000;
+        }
