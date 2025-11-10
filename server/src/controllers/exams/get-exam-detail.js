@@ -13,18 +13,18 @@ export const getExamDetail = async (req, res) => {
   try {
     const examId = Number(req.params.id) || 1
     const page = Number(req.query?.page) || 1;
-    const limit = Number(req.query?.limit) || 10;
+    const limit = Number(req.query?.limit) || 5;
     const offset = (page - 1) * limit;
    
     //DB조회
     const [rows] = await pool.query("SELECT*FROM exam_session WHERE exam_id = ?", [examId])
-    
 
     if (rows.length === 0 ) {
       return res.status(404).json({ error: "해당 시험은 존재하지 않습니다" })
     }
 
     const exam = rows[0]
+    const examtime = (exam.exam_end_time - exam.exam_start_time)/1000/60
 
     const [examinees] = await pool.query(
       "SELECT*FROM examinee_applies WHERE exam_id = ? limit ? offset ?",
@@ -41,6 +41,7 @@ export const getExamDetail = async (req, res) => {
     
     res.render("admin/exam-detail",{
       exam,
+      examtime,
       examinees,
       page,
       limit,

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>시험상세정보페이지</title>
     <link rel="stylesheet" href="/public/css/admin-examdetail.css" />
+    <link rel="stylesheet" href="/public/css/pagination.css" />
     
   </head>
 
@@ -26,7 +27,7 @@
                 <th>시험코드</th>
                 <th>접수기간</th>
                 <th>시험일</th>
-                <th>신청상태</th>
+                <th>시험시간</th>
               </tr>
             </thead>
 
@@ -45,12 +46,7 @@
                   | formatTime }}
                 </td>
                 <td>
-                  <input
-                    type="button"
-                    class="apply-btn"
-                    data-id="{{ exam.exam_id }}"
-                    value="{{ exam.status }}"
-                  />
+                  {{ examtime }}분
                 </td>
               </tr>
             </tbody>
