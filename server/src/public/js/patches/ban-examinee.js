@@ -6,6 +6,7 @@ import { examineeStore } from "../stores/examinee-store.js"
  * @param {number} userId
  */
 export async function banExaminee(sessionId, userId) {
+  console.log(sessionId, userId);
   if (!confirm("정말로 해당 수험생을 퇴출하시겠습니까?")) return;
 
   try {
