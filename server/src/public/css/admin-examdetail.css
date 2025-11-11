@@ -26,21 +26,37 @@ thead tr th {
 }
 
 /* 삭제 버튼*/
-#deleteBtn{
-  float: right;
-  margin-bottom: 20px;
-  width: 100px;
-  height: 40px;
-  background: linear-gradient(135deg, #f0baa9 0%, #dd3f54 100%);
-  border: none;
-  cursor: pointer;
-}
-#deleteBtn:hover{
-  background: linear-gradient(90deg, #f0f4ff 0%, #e0e7ff 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+#deleteBtn {
+      padding: 8px 14px;
+      font-size: 15px;
+      
+      text-decoration: none;
+      border: 1px solid #d0e3ff;
+      border-radius: 6px;
+      background-color: #ffffff;
+      transition: all 0.2s ease-in-out;
+      
+      text-align: center;
+      align-items: center;
+      margin-left: 800px;
+      margin-bottom: 30px;
+      margin-top: 70px;
+    }
+
+    #deleteBtn:hover {
+      background-color: #e9f3ff;
+      color: #0056b3;
+      transform: translateY(-1px);
+      box-shadow: 0 1px 3px rgba(0, 123, 255, 0.2);
+    }
+    #nowpage{
+      background: #667eea;
+      border-color: #667eea;
+      color: #ffffff;
+      cursor: default;
+      
+        }
  
-}
 
 /*시험상세정보*/
 #examlist{

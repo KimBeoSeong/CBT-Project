@@ -46,22 +46,6 @@
         };
       }
     };
-<<<<<<< HEAD
-=======
-    const urlParams = new URLSearchParams(window.location.search);
-    const deleted = urlParams.get('deleted');
-    const message = urlParams.get('message');
-
-    if (deleted) {
-      alert(message || (deleted === '1' ? '삭제되었습니다.' : '삭제 실패'));
-      history.replaceState(null, "", location.pathname); // URL 파라미터 제거
-    }
-
-    if (urlParams.get('created') === '1') {
-        alert("등록되었습니다.");
-        history.replaceState(null, "", location.pathname);
-    }
->>>>>>> a171ab480548c7b13f85c3d6e8c8b067fccf8cf4
   </script>
 </head>
 <body>
