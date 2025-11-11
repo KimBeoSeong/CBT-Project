@@ -12,7 +12,7 @@ a{
 .topBar{
     display: flex;
     height: 100px;
-    background-color: #31498d;
+    background-color: #1e40af;
 }
 .topBar > div{
     margin: 10px;
