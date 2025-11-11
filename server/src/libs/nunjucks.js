@@ -14,6 +14,7 @@ env.addFilter('testStatusLabel', (status) => {
     case "not_tested": return "응시 전";
     case "finished": return "응시 완료";
     case "banned": return "퇴출";
+    default: return "미응시";
   }
 })
 
