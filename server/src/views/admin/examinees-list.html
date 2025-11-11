@@ -4,72 +4,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
-    <link rel="stylesheet" href="/public/css/admin-examlist.css" />
+    <link rel="stylesheet" href="/public/css/admin-examinees-list.css" />
     <link rel="stylesheet" href="/public/css/pagination.css" />
   </head>
-  <style>
-    td:nth-child(3){
-      color: #00f;
-      cursor: pointer;
-    }
-  .ban-btn {
-    background-color: #2ecc71; /* 초록 */
-    color: white;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
-  .ban-btn:hover {
-    background-color: #27ae60;
-  }
-
-  .unban-btn {
-    background-color: #e74c3c; /* 빨강 */
-    color: white;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
-  .unban-btn:hover {
-    background-color: #c0392b;
-  }
-  </style>
   <body>
     <section class="content-container">
       {% include "admin/admin-aside.html" %}
       <main>
         <h1>수험생 목록</h1>
-        <div style="margin-bottom: 10px; float: right">
-          <label>
-            이름/이메일 검색:
-            <input
-              type="text"
-              id="search-keyword"
-              placeholder="이름 또는 이메일 입력"
-              value="{{ keyword }}"
-              onkeydown="if(event.key === 'Enter') applyFilters()"
-            />
-          </label>
-          <label style="margin-left: 20px">
-            <input
-              type="checkbox"
-              id="filter-banned"
-              onchange="applyFilters('{{ limit }}')"
-              {{ 'checked' if banned == true }}
-            />
-            블랙리스트만 보기
-          </label>
-          <select id="list-option" onchange="listByOption('{{ keyword }}','{{ banned }}')">
-            <option value="10" {{ 'selected' if limit == 10 }}>10명씩</option>
-            <option value="20" {{ 'selected' if limit == 20 }}>20명씩</option>
-            <option value="50" {{ 'selected' if limit == 50 }}>50명씩</option>
-          </select>
-        </div>
+        <b>조회된 수험생: {{total}}명</b>
+      <div class="filter-bar">
+        <label>
+          <input
+            type="text"
+            id="search-keyword"
+            placeholder="이름 또는 이메일 입력"
+            value="{{ keyword }}"
+            onkeydown="if(event.key === 'Enter') applyFilters()"
+          />
+        </label>
+
+        <label style="cursor: pointer;">
+          <input
+            type="checkbox"
+            id="filter-banned"
+            onchange="applyFilters('{{ limit }}')"
+            {{ 'checked' if banned == true }}
+          />
+          블랙리스트만 보기
+        </label>
+
+        <select id="list-option" onchange="listByOption('{{ keyword }}','{{ banned }}')">
+          <option value="10" {{ 'selected' if limit == 10 }}>10명씩</option>
+          <option value="20" {{ 'selected' if limit == 20 }}>20명씩</option>
+          <option value="50" {{ 'selected' if limit == 50 }}>50명씩</option>
+        </select>
+      </div>
         <table id="examinees-list">
           <thead>
             <tr>
@@ -87,7 +57,7 @@
             <tr class="examinee-row">
               <td>{{ examinee.user_id }}</td>
               <td>{{ examinee.id }}</td>
-              <td onclick="goExamineeInfo('{{examinee.user_id}}')">
+              <td data-label="이름" onclick="goExamineeInfo('{{examinee.user_id}}')">
                 {{ examinee.username }}
               </td>
               <td>{{ examinee.email }}</td>
@@ -171,9 +141,13 @@
             let banStatus = document.querySelector(`#ban-status${userId}`);
             if (banBtn.value == "등록하기") {
               banBtn.value = "해제하기";
+              banBtn.classList.remove("ban-btn");
+              banBtn.classList.add("unban-btn");
               banStatus.innerHTML = 'O'
             } else {
               banBtn.value = "등록하기";
+              banBtn.classList.remove("unban-btn");
+              banBtn.classList.add("ban-btn");
               banStatus.innerHTML = 'X'
             }
             alert("블랙리스트 등록/해제 성공");

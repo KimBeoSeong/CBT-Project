@@ -1,7 +1,9 @@
+// @ts-check
+
 import { pool } from "../../libs/mysql.js";
 
 /**
- * 수험생 정보를 불러오는 서비스
+ * 수험생 정보를 불러오는 서비스 (검색 + 블랙리스트 필터 포함)
  * @param {number} [limit=10] - 가져올 데이터 개수
  * @param {number} [offset=0] - 건너뛸 데이터 개수
  * @param {string} [keyword=''] - 검색어(이름 or이메일)
@@ -63,7 +65,7 @@ export const loadExaminees = async (limit, offset, keyword, banned) => {
 
     return { total, examinees };
   } catch (err) {
-    console.error("loadExaminees error: ", err);
+    console.error("loadExaminees error:", err);
     throw new Error("수험생 목록을 불러오는데 실패했습니다.");
   }
 };

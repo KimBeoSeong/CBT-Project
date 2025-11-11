@@ -11,7 +11,8 @@ export const getAppliedExam = async (userId) => {
     /** @type {[ExamineeApplies[]]} */
     const [appliedExams] = await pool.query(
       /* sql */ `
-      SELECT 
+      SELECT
+        ea.application_id,
         ea.candidate_id, 
         ea.test_status, 
         ea.applied_at,
@@ -33,6 +34,7 @@ export const getAppliedExam = async (userId) => {
     const [testedExams] = await pool.query(
       /* sql */ `
       SELECT
+        ea.application_id,
         ea.candidate_id, 
         ea.test_status, 
         ese.exam_name,

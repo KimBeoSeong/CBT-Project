@@ -41,9 +41,15 @@
             "hash": "8ae352dd8fcd897a34868c1fc65c0ed091cf4bb63df905c7be567aa77386ec84"
         },
         {
+<<<<<<< HEAD
             "date": 1762841310237,
             "name": "logs\\2025-11-11.log",
             "hash": "7db19a350e72328d904bf2d6b1558144eb92d8f113130a14b832a5e1b312a9d0"
+=======
+            "date": 1762819718969,
+            "name": "logs\\2025-11-11.log",
+            "hash": "9f197016d0e10f537d2694a48e0762e95b58ce50ae1e036aa732a97e3d83f767"
+>>>>>>> 60196762c931ddcd2ae85138b299390d762b599d
         }
     ],
     "hashType": "sha256"

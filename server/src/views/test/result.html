@@ -3,44 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <title>시험 결과</title>
+  <link rel="stylesheet" href="/public/css/result.css">
 </head>
 <body>
-  <h1>시험 결과</h1>
+  <div class="container">
+    <div class="topBar">
+      <div>수험번호: {{ candidate_id }}</div>
+      <div>점수 : {{score}}</div>
+      <div>합격여부 :{{passedMessage}}</div>
+    </div>
+    <div class="main">
+      <div class="title-box">
+        수고하셨습니다.<br/>
+        확인을 눌러 종료해주세요.
+      </div>
+      <div class="oxBar">
+        {% for start in range(0, 20, 10) %}
+        <div class="row">
+          {% for i in range(start, start + 10) %}
+            {% if i < 20 %}
+              <div class="item top">{{ i + 1 }}</div>
+            {% endif %}
+          {% endfor %}
+        </div>
 
-  <p>수험번호: {{ candidate_id }}</p>
-  <p>점수 : {{score}}</p>
-  <p>합격여부 :{{passedMessage}}</p>
-  <table border="1" cellpadding="6">
-      <tr>
-        <td colspan="2">맞춘 갯수</td>
-        <td colspan="3">{{correctAnswers}}</td>
-        
-      </tr>
-      {% for start in range(0, 20, 5) %}
+        <div class="row">
+          {% for i in range(start, start + 10) %}
+            {% if i < 20 %}
+              <div class="item">{{ OX[i] }}</div>
+            {% endif %}
+          {% endfor %}
+        </div>
 
-  {# ---- 숫자를 출력하는 줄 ---- #}
-  <tr>
-    {% for i in range(start, start + 5) %}
-      {% if i < 20 %}
-        <td>{{ i + 1 }}</td>
-      {% endif %}
-    {% endfor %}
-  </tr>
-
-  {# ---- OX를 출력하는 줄 ---- #}
-  <tr>
-    {% for i in range(start, start + 5) %}
-      {% if i < 20 %}
-        <td>{{ OX[i] }}</td>
-      {% endif %}
-    {% endfor %}
-  </tr>
-
-{% endfor %}
-    
+        {% endfor %}
+      </div>
+    </div>
+    <div class="check">
+      <div>
+        <a href="/pages/examinee/login" class="btn">확인</a>
+      </div>
       
-    
-  </table>
+    </div>
+  </div>
+
+  
+  
+  
+  <!-- <div>맞춘 갯수: {{ correctAnswers }}</div> -->
+
+
 </body>
 </html>
 

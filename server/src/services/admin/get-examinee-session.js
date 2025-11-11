@@ -22,6 +22,7 @@ export const getExamineeSession = async (examId) => {
       es.session_id,
       ea.user_id,
       ea.candidate_id,
+      ea.test_status,
       eu.username,
       es.ip_address,
       es.status

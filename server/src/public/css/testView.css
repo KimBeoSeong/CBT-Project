@@ -1,34 +1,33 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    
+}
+
 .container {
     display: flex;
-
+    height: 500px;
     align-items: flex-start;
     /* 상단 기준으로 정렬 */
 }
 
-.answerBar {
-    position: absolute;
-    right: 0;
 
+
+a{
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-table[name="listTable"] {
-    border-collapse: collapse;
-
-    margin: 20px auto;
-    table-layout: fixed;
-    /* 각 칸 너비 균등 분배 */
+select{
+    width: 100%;
+    height: 100%;
+    
 }
 
-table[name="listTable"] td {
-    width: 100px;
-    /* 한 줄에 5개 */
-    height: 80px;
-    /* 세로 크기 고정 */
-    border: 1px solid #999;
-    text-align: center;
-    vertical-align: middle;
-    box-sizing: border-box;
-}
+/*상단바*/
+
 .topbar{
     display: flex;
     flex-wrap: wrap;
@@ -43,11 +42,209 @@ table[name="listTable"] td {
 .topbar > div:nth-child(3){
     margin-left: auto; 
 }
+
+/*문제출력*/
+
+.mainView{
+    
+    
+    position: absolute;
+    width: 70%;
+    height: 80%;
+    margin: 1%;
+}
 .mainView > div{
     display: flex;
 }
 .mainView > div >div {
-    width: 200px;
-    height: 50px;
-    border: 1px solid #000;
+    
+    border: 1px solid #ccc;
+
+}
+/*문제제목/문제배점*/
+.titleScoreBar{
+    height: 10%;
+}   
+.titleScoreBar > div {
+    display: flex;             /* Flexbox 적용 */
+    justify-content: center;   /* 수평 중앙 */
+    align-items: center; 
+    text-align: center;
+    font-size: 20px;
+    height: 100%;
+    white-space: nowrap;  /* 줄바꿈 방지 */
+    overflow: hidden;     /* 넘치는 글자는 숨김 */
+    text-overflow: ellipsis;
+}
+.titleScoreBar > div:nth-child(1){
+    width: 80%;
+}
+.titleScoreBar > div:nth-child(2){
+    width: 20%;
+}
+/*문제 본문*/
+.description{
+    margin-top: 10px ;
+    width: 100%; 
+    height: 50%;
+}
+.description > div{
+    width: 100%; 
+    height: 90%;
+    padding: 10px;
+}
+/*문제본문 단답형*/
+.description-sub{
+    margin-top: 10px ;
+    width: 100%; 
+    height: 70%;
+    
+}
+.description-sub > div{
+    padding: 10px;
+    width: 100%;
+    height: 95%;
+}
+/*보기*/
+.optionBar{
+    height: 20%;
+    display: flex;
+    flex-wrap: wrap; /* 줄바꿈 허용 */
+}
+.optionBar > label,
+.optionBar > div{
+    flex: 50%;   /* 한 줄에 2개씩 (간격 고려) */
+    height: 50%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+/*정답입력*/
+.insertBar{
+    margin-top: 10px;
+    height: 10%;
+}
+.insertBar > div{
+    width: 10%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.insertBar > div:nth-child(2){
+    width: 80%;
+}
+.insertBar > div:last-child{
+    border: none;
+}
+/*정답입력 단답형*/
+#examAnswer{
+    width: 100%;
+    height: 100%;
+    border: 1px solid #ccc;
+    padding: 10px;
+    box-sizing: border-box;
+}
+/*배열형 정답입력*/
+.arrayinsertBar{
+    margin-top: 10px;
+    height: 10%
+}
+
+.arrayinsertBar > div{
+    width: 10%;
+    
+    
+}
+.arrayinsertBar > div:first-child{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.arrayinsertBar > div:nth-child(2){
+    
+    width: 80%;
+    display: flex;
+    border: none;
+}
+.arrayinsertBar > div:nth-child(2) > div{
+    width: 25%;
+    
+}
+
+.arrayinsertBar > div:last-child{
+    border: none;
+}
+
+/*문제 이동*/
+.answerBar {
+    position: absolute;
+    right: 1%;
+    width: 25%;
+    margin: 1%;
+    max-height: 80%;   /* 🔥 테이블 높이 제한 */
+    overflow-y: auto;    /* 🔥 세로 스크롤 생성 */
+    overflow-x: hidden;  /* 가로 스크롤은 필요하면 auto로 변경 */
+    
+    
+}
+.listTop{
+    position: sticky;
+    top: 0;
+    z-index: 10; /* 버튼이 셀 아래로 안 들어가도록 */
+    
+}
+
+table[name="listTable"] {
+    border-collapse: separate;
+    
+    width: 100%;
+
+    
+    table-layout: fixed;
+    /* 각 칸 너비 균등 분배 */
+}
+
+table[name="listTable"] td {
+    width: 25%;
+    /* 한 줄에 5개 */
+    height: 80px;
+    /* 세로 크기 고정 */
+    text-align: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+    
+}
+
+.listMiddle >td:nth-child(even){
+    font-size: 15px;
+    color: #31498d;
+    text-decoration: none;
+    border: 1px solid #d0e3ff;
+    border-radius: 6px;
+    background-color: #ffffff;
+    transition: all 0.2s ease-in-out;
+}
+/*버튼*/
+
+.btn{
+    font-size: 15px;
+    color: #007bff;
+    text-decoration: none;
+    border: 1px solid #d0e3ff;
+    border-radius: 6px;
+    background-color: #ffffff;
+    transition: all 0.2s ease-in-out;
+    width: 100%;
+    height: 100%;
+    
+    
+}
+
+.btn:not(.notHover):hover {
+  background-color: #e9f3ff;
+  color: #0056b3;
+  transform: translateY(-1px);
+  box-shadow: 0 1px 3px rgba(0, 123, 255, 0.2);
 }

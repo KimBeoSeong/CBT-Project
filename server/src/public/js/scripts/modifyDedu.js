@@ -28,6 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const form = document.getElementById("frm");
             const qAnswerInput = document.querySelector(".subjectiveRow input[name='qAnswer']");
+            const qScore = document.querySelector("input[name='qScore']");
 
             // 입력 중 공백 제거
             qAnswerInput.addEventListener("input", function() {
@@ -36,6 +37,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // 제출 시 검사
             form.addEventListener("submit", function(e) {
+
+                
                 if (qAnswerInput && qAnswerInput.offsetParent !== null) { // subjectRow 보이는 경우만 검사
                     const val = qAnswerInput.value;
                     const valid = /^[가-힣a-zA-Z0-9]*$/.test(val); // 한글,영어,숫자만 허용

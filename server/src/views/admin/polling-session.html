@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ examName }} 모니터링 페이지</title>
+    <link rel="stylesheet" href="/public/css/examinee-session.css" />
+  </head>
+  <body>
+    <section class="content-container">
+      {% include "admin/admin-aside.html" %}
+
+      <main class="session-container">
+        <div class="session-bind">
+          <header>
+            <h1>{{ examName }}</h1>
+            <h3>
+              시험 시간: {{ examStartTime | formatTime }} - {{ examEndTime | formatTime }}
+            </h3>
+          </header>
+          <h1>응시자 현황</h1>
+
+          <!-- ✅ 의심 행위자 -->
+          <div class="session-box suspicious">
+            <h3>의심 행위자 목록</h3>
+            <table class="session-table">
+              <thead>
+                <tr>
+                  <th>수험번호</th>
+                  <th>이름</th>
+                  <th>IP 주소</th>
+                  <th>응시 상태</th>
+                  <th>퇴출</th>
+                </tr>
+              </thead>
+              <tbody id="suspicious-list">
+                <!-- 각 tbody마다 renderExaminee 컴포넌트 렌더링 -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ✅ 퇴출된 수험생 -->
+          <div class="session-box banned">
+            <h3>퇴출된 수험생 목록</h3>
+            <table class="session-table">
+              <thead>
+                <tr>
+                  <th>수험번호</th>
+                  <th>이름</th>
+                  <th>IP 주소</th>
+                  <th>응시 상태</th>
+                  <th>상태</th>
+                </tr>
+              </thead>
+              <tbody id="ban-list"></tbody>
+            </table>
+          </div>
+
+          <!-- ✅ 전체 수험생 -->
+          <div class="session-box normal">
+            <h3>수험생 목록</h3>
+            <table class="session-table">
+              <thead>
+                <tr>
+                  <th>수험번호</th>
+                  <th>이름</th>
+                  <th>IP 주소</th>
+                  <th>응시 상태</th>
+                  <th>퇴출</th>
+                </tr>
+              </thead>
+              <tbody id="normal-list"></tbody>
+            </table>
+          </div>
+
+          <input
+            id="exam-id"
+            type="hidden"
+            value="{{ examId | default('') }}"
+          />
+        </div>
+      </main>
+    </section>
+
+    <script type="module" src="/public/js/patches/polling-session.js"></script>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 import { pool } from "../../libs/mysql.js";
 
 const limit = 4; // 한 페이지당 표시할 문제 수
-const pageLimit = 3; // 하단 페이지 번호 개수
+const pageLimit = 5; // 하단 페이지 번호 개수
 
 /**
  * 문제 목록을 가져오는 컨트롤러
@@ -72,7 +72,7 @@ export const searchQuestions = async (req, res) => {
         const [[{ tot }]] = await pool.query(totSql, params.slice(0, params.length - 2));
 
         const totalPage = Math.ceil(tot / limit);
-        const pageLimit = 3;
+        
         const startPage = Math.floor((nowpage - 1) / pageLimit) * pageLimit + 1;
         const endPage = Math.min(startPage + pageLimit, totalPage + 1);
 

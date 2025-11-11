@@ -14,5 +14,5 @@ document.querySelector("#admin-login").addEventListener("submit", async (e) => {
 
   alert(response.message);
 
-  if (response.success) location.href = '/admin/dashboard';
+  if (response.success) location.href = '/admin/examinee';
 });

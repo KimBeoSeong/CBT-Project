@@ -72,26 +72,25 @@
         {{pd.tot}}개
       </h1>
       
-      <!-- 버튼 행 -->
-      <form id="buttonForm">
-        <table>
-          <tr>
-            <td colspan="6" style="text-align:right;">
-              <input type="button" id="insertQ" value="문제등록">
-              <input type="button" id="deleteQ" value="선택삭제">
-            </td>
-          </tr>
-        </table>
-      </form>
-
-      <!-- 체크박스 + 필터 행 -->
       <form id="searchQuestions" method="get" action="/questions/searchQuestions">
-        <table>
+        <table width="100%">
           <tr>
-            <td style="text-align:left;">
+              <!-- 우측: 버튼 -->
+              <td colspan="6" style="text-align:right;">
+                  <input type="button" id="insertQ" class="btn" value="문제등록">
+                  <input type="button" id="deleteQ" class="btn" value="선택삭제">
+              </td>
+          </tr>
+          <tr>
+
+            <!-- 좌측: 전체 체크박스 -->
+            <td style="width:50%; text-align:left;">
               <input type="checkbox" id="totalCheck">
             </td>
-            <td colspan="5" style="text-align:right;">
+
+            <!-- 우측: 필터 -->
+            <td style="width:50%; text-align:right;">
+
               <select name="subject">
                 <option value="">시험 종류</option>
                 <option value="subject1"{% if(subject=="subject1") %} selected {% endif %}>정보처리기사</option>
@@ -108,7 +107,7 @@
                 <option value="array"{% if(qType=="array") %} selected {% endif %}>배열형</option>
               </select>
 
-              <input type="submit" value="필터링">
+              <input type="submit" value="필터링" class="btn">
             </td>
           </tr>
         </table>

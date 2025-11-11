@@ -7,8 +7,10 @@ import { readJsonFile } from "../../utils/index.js";
  * @param {import('express').Response} res
  */
 export async function compareAnswer(req, res) {
-  const { application_id, answers } = req.body;
-  //console.log(req.body.application_id)
+  const { answers } = req.body;
+  
+  const applicationId = req.body.application_id;
+
   let parsedAnswers = [];
   let OX = [];
   let score = 0;
@@ -50,17 +52,18 @@ export async function compareAnswer(req, res) {
       passedMessage = "불합격";
     }
     const checkSql = `SELECT count(*) AS cnt FROM exam_status where application_id = ?`;
-    const [rows] = await pool.query(checkSql, [application_id]);
+    const [rows] = await pool.query(checkSql, [applicationId]);
     if (rows[0].cnt === 0) {
       saveResult = `UPDATE exam_status SET score = ?, passed = ? WHERE application_id = ?;`;
       await pool.query(saveResult, [score, passed, applicationId]);
     }
     let searchCandi = `SELECT candidate_id FROM examinee_applies where application_id = ? `;
 
-    const [rowCandi] = await pool.query(searchCandi, [application_id]);
+    const [rowCandi] = await pool.query(searchCandi, [applicationId]);
 
     const candidate_id = rowCandi[0]?.candidate_id;
-
+    //console.log(candidate_id)
+    //console.log(applicationId)
     res.render("test/result.html", {
       candidate_id,
       //application_id,

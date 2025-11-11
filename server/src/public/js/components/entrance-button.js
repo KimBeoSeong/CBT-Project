@@ -10,7 +10,7 @@ const STATUS = {
  * @param {string} endTime
  * @returns {string} HTML 버튼 문자열
  */
-export const entranceButton = (startTime, endTime) => {
+export const entranceButton = (startTime, endTime, path) => {
   const now = new Date();
 
   const start = new Date(startTime);
@@ -34,8 +34,9 @@ export const entranceButton = (startTime, endTime) => {
      },
   ].find((s) => s.condition);
 
-  return `
-    <button 
+  return /* html */`
+    <button
+      onclick="location.href='${path}'"
       class="exam-btn ${state?.class}" 
     >
       ${STATUS[state?.key]}

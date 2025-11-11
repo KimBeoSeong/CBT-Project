@@ -1,3 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-primary: #6998fc;
+  --color-bg: #f9fafb;
+  --color-border: #e5e7eb;
+  --color-muted: #6b7280;
+  --color-text: #1f2937;
+  --radius: 10px;
+  --transition: 0.2s ease-in-out;
+}
+
 /* ===== 기본 리셋 ===== */
 * {
   box-sizing: border-box;
@@ -7,8 +19,9 @@
 }
 
 body {
-  background: #f7f8fa;
-  color: #222;
+  font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
 }
 
 h1 {
@@ -20,7 +33,6 @@ h1 {
 h3, legend {
   font-size: 1.2rem;
   font-weight: 600;
-  margin-bottom: 12px;
 }
 
 /* ===== 레이아웃 ===== */
@@ -30,9 +42,16 @@ h3, legend {
 }
 
 main {
-  flex: 1;
-  padding: 40px;
-  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+}
+
+main .register-container {
+  width: 100%;
+  max-width: 1080px;
 }
 
 /* ===== 폼 구조 ===== */
@@ -100,10 +119,10 @@ select:focus {
 }
 
 .question-table th {
-  background: #e9edf3;
-  font-weight: 600;
   padding: 10px;
-  border-bottom: 1px solid #d4d7db;
+  font-weight: 600;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
 }
 
 .question-table td {
@@ -184,7 +203,7 @@ select:focus {
 
 /* 카드 스타일 */
 .question-card {
-  background-color: #fafafa;
+  background-color: #f7f9ff;
   border: 1px solid #ddd;
   border-radius: 8px;
   padding: 12px;
@@ -222,25 +241,58 @@ select:focus {
 }
 
 /* 오른쪽 테이블 */
-.question-config {
-  overflow-x: auto;
+.question-config h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
 .question-table {
   width: 100%;
   border-collapse: collapse;
+  font-size: 0.95rem;
+  text-align: center;
 }
 
-.question-table th,
+.question-table thead {
+  background-color: var(--color-primary) !important;
+  color: white;
+}
+
+.question-table th {
+  padding: 10px;
+  font-weight: 600;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+}
+
 .question-table td {
-  border: 1px solid #ddd;
-  padding: 8px;
-  text-align: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.question-table tbody tr:nth-child(even) {
+  background: #eef3fa;
 }
 
 .question-table input {
   width: 100%;
   padding: 4px 8px;
+}
+
+.id-input {
+  width: 80%;
+  padding: 6px 8px;
+  font-size: 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  text-align: center;
+  outline: none;
+  transition: var(--transition);
+}
+
+.id-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 .id-input.invalid {
@@ -251,6 +303,29 @@ select:focus {
 .id-input.duplicate {
   border-color: #ffb703;
   background-color: #fff4cc;
+}
+
+/* 스크롤바 커스터마이징 */
+.question-bank::-webkit-scrollbar {
+  width: 8px;
+}
+.question-bank::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 10px;
+}
+.question-bank::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* 반응형 */
+@media (max-width: 960px) {
+  .question-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .question-bank {
+    height: 300px;
+  }
 }
 
 .total-score-box {

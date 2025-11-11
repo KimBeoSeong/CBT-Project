@@ -89,7 +89,8 @@ select{
 }
 
 .btn{
-    display: inline-block;
+    display: flex;
+    justify-content: center;
     padding: 8px 14px;
     font-size: 15px;
     color: #007bff;
@@ -100,7 +101,7 @@ select{
     transition: all 0.2s ease-in-out;
     width: 100%;
     height: 100%;
-    text-align: center;
+    
     align-items: center;
 }
 

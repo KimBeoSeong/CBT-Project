@@ -14,7 +14,7 @@
     <script src="/public/js/components/header.js"></script>
 
     <main class="exam-apply-container">
-      <h1>시험신청 페이지</h1>
+      <h1>시험신청</h1>
 
       <table class="exam-info-table">
         <thead>
@@ -28,7 +28,7 @@
         </thead>
         <tbody>
           <tr>
-            <td>{{ examInfo.subject_type }}</td>
+            <td>{{ examInfo.subject_type | subjectLabel }}</td>
             <td>{{ examInfo.exam_name }}</td>
             <td>{{ examInfo.apply_start_date | formatDate }} ~<br> {{ examInfo.apply_end_date | formatDate }}</td>
             <td>{{ examInfo.exam_start_time | formatTime }} ~<br> {{ examInfo.exam_end_time | formatTime }}</td>

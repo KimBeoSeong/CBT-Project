@@ -4,6 +4,7 @@ import { logger } from "../../libs/winston.js";
 import { pool } from "../../libs/mysql.js";
 import { checkBan } from "../../services/test/check-ban.js";
 import { updateBanResult } from "../../services/test/update-ban-result.js";
+import { destroySession } from "../../libs/express-session.js";
 
 /**
  * @typedef {Object} ResponseBody
@@ -40,6 +41,8 @@ export const triggerBan = async (req, res) => {
         type: "NORMAL",
       });
     }
+
+    await destroySession(req);
 
     await updateBanResult(candidateId);
 

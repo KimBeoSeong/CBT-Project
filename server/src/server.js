@@ -21,6 +21,7 @@ import { sessionMiddleware } from "./libs/express-session.js";
 import { connectSocket, socketHandler } from "./socket/index.js";
 
 import app from './libs/nunjucks.js';
+import { transUse } from "./utils/index.js";
 
 app.set('trust proxy', true);
 
@@ -31,6 +32,8 @@ const __dirname = path.dirname(__filename);
 
 const server = createServer(app);
 export const io = new Server(server);
+
+io.use(transUse(sessionMiddleware));
 
 app.use('/public', express.static(path.join(__dirname, 'public')));
 

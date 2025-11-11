@@ -61,14 +61,7 @@
               <td data-label="시험명" onclick="goExamInfo('{{ exam.exam_id }}')">
                 {{ exam.exam_name }}
               </td>
-              <td data-label="시험종류"> 
-                {% if  exam.subject_type == "subject1" %} 정보처리기사
-                {% elif  exam.subject_type == "subject2" %} 컴퓨터활용능력
-                {% elif  exam.subject_type == "subject3" %} 정보보안기사
-                {% elif  exam.subject_type == "subject4" %} 웹디자인개발기능사
-                {% elif  exam.subject_type == "subject5" %} 워드프로세서
-                {% else %} 미정
-                {% endif %}</td>
+              <td data-label="시험종류">{{ exam.subject_type | subjectLabel }}</td>
               <td data-label="시험코드">{{ exam.exam_code }}</td>
               <td data-label="접수기간">
                 {{ exam.apply_start_date | formatDate }} ~

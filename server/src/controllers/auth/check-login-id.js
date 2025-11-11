@@ -9,6 +9,13 @@ export const checkLoginId = async (req, res) => {
   try {
     const { id } = req.body;
 
+    if (!id) {
+      return res.status(400).json({
+        success: false,
+        message: '아이디를 입력해주세요'
+      });
+    }
+
     const [rows] = await pool.query(
       /* sql */ `select * from examinee_user where id = ?`,
       [id]

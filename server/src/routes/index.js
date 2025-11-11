@@ -11,15 +11,6 @@ import testRouter from './test/index.js';
 
 export const router = Router();
 
-router.get("/", (req, res) => {
-  res.json({
-    name: "cbt-api",
-    status: "ok",
-    version: "1.0.0",
-    timestamp: new Date().toISOString(),
-  });
-});
-
 router.use('/pages', pagesRouter);
 
 router.use('/auth', authRouter);

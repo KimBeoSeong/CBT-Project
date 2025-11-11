@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-primary: #2563eb;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-bg: #f9fafb;
+  --radius: 12px;
+  --transition: 0.2s ease-in-out;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  margin: 60px 0;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+header .meta {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.placeholder {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+main {
+  max-width: 780px;
+  padding: 40px 24px;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  margin: 20px auto;
+}
+
+section {
+  margin-bottom: 32px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  margin-bottom: 10px;
+  font-weight: 600;
+  border-left: 4px solid var(--color-primary);
+  padding-left: 8px;
+}
+
+.purpose p, ol li {
+  color: var(--color-text);
+}
+
+section ol, section ul {
+  margin-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+ul li::marker, ol li::marker {
+  color: var(--color-primary);
+}
+
+#agree-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+  text-align: center;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--color-primary);
+  transform: scale(1.2);
+}
+
+label {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  user-select: none;
+}
+
+button {
+  padding: 10px 24px;
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius);
+  margin: 20px 0;
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+button.disabled {
+  background-color: #6b7280;
+  cursor: not-allowed;
+  box-shadow: 0 2px 8px rgba(40, 45, 54, 0.25);
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+button.disabled:hover {
+  background-color: #6b7280;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 28px 16px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1rem;
+  }
+
+  p, li {
+    font-size: 0.9rem;
+  }
+}

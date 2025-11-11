@@ -1,7 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap");
 
-body {
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -9,6 +20,7 @@ body {
    상단 헤더 영역
 ======================= */
 .top-bar {
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -27,6 +39,16 @@ body {
   color: #1e3a8a;
   font-size: 18px;
   letter-spacing: -0.3px;
+}
+
+.logo-bind {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo-bind .logo {
+  cursor: pointer;
 }
 
 /* 네비게이션 */

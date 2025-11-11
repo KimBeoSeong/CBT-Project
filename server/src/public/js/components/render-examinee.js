@@ -5,9 +5,8 @@ import { formatDate } from "../utils/index.js";
  * 상태 텍스트 변환
  */
 const translateStatus = (status) => ({
-  active: "응시 중",
-  submitted: "제출 완료",
-  not_tested: "미응시",
+  finished: "제출 완료",
+  not_tested: "미응시/응시 중",
   banned: "퇴출됨",
 }[status] ?? "미정");
 
@@ -16,6 +15,7 @@ const translateStatus = (status) => ({
  */
 export const renderExaminee = (item, category) => {
   const tr = document.createElement("tr");
+
   tr.className = item.test_status;
 
   tr.innerHTML = /* html */`
