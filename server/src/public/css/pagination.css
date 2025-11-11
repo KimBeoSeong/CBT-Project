@@ -1,19 +1,28 @@
 /* ──────────────────────────────
    Pagination 스타일
 ──────────────────────────────── */
+/* ──────────────────────────────
+   Pagination 스타일
+──────────────────────────────── */
 .pagination {
   display: flex;
   justify-content: center;
   align-items: center;
   margin: 30px auto;
   padding: 10px;
+  margin: 30px auto;
+  padding: 10px;
   gap: 8px;
+  font-family: "Segoe UI", Roboto, sans-serif;
   font-family: "Segoe UI", Roboto, sans-serif;
 }
 
 /* 페이지 버튼 기본 스타일 */
+/* 페이지 버튼 기본 스타일 */
 .page-btn {
-  display: inline-block;
+  display: flex;
+  justify-content: center;   /* 가로 중앙 */
+     
   padding: 8px 14px;
   font-size: 15px;
   color: #007bff;

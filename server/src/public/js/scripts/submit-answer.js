@@ -2,12 +2,14 @@
 document.querySelector("#result-button").addEventListener("click", (e) => {
   e.preventDefault();
 
-  alert('시험이 종료되었습니다. 고생하셨습니다.');
+  
 
   const answers = localStorage.getItem("answers");
   const application_id = document.querySelector(
     'input[name="application_id"]'
   ).value;
+  //console.log(application_id)
+  alert('시험이 종료되었습니다. 고생하셨습니다.');
   /// form을 동적으로 만들어서 POST 전송
   const form = document.createElement("form");
   form.method = "POST";
@@ -17,7 +19,7 @@ document.querySelector("#result-button").addEventListener("click", (e) => {
   idInput.type = "hidden";
   idInput.name = "application_id";
   idInput.value = application_id;
-
+  
   const answersInput = document.createElement("input");
   answersInput.type = "hidden";
   answersInput.name = "answers";
@@ -28,4 +30,6 @@ document.querySelector("#result-button").addEventListener("click", (e) => {
   document.body.appendChild(form);
 
   form.submit();
+
+  
 });

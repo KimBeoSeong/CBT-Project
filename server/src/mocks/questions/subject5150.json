@@ -1,11 +1,11 @@
 {
   "qBank_id": 150,
-  "title": "문서 보호 기능 설정 절차.",
+  "title": "문서 보호 기능 설정 절차",
   "subject": "subject5",
   "qType": "array",
   "answer": "1324",
   "description": "문서 보호 기능 설정 절차.",
-  "qScore": "10",
+  "qScore": "5",
   "qname": "subject5150",
   "option1": "보호 설정 메뉴 선택",
   "option2": "암호 입력",

@@ -1,0 +1,71 @@
+/* 카드 컨테이너 */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    /* 카드 스타일 */
+    .card {
+      flex: 0 0 calc(50% - 8px);
+      border: 1px solid #ccc;
+      padding: 16px;
+      box-sizing: border-box;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    /* 카드 체크박스 */
+    .card .itemCheck {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+    }
+
+    /* 카드 제목 */
+    .card .card-title {
+      margin-bottom: 8px;
+      text-align: center;
+      font-weight: bold;
+      text-decoration: none;
+      color: #333;
+      
+    }
+
+    /* 카드 항목 (시험 종류 / 문제 유형 / 정답) */
+    .card .card-item {
+      margin-bottom: 4px;
+    }
+
+   
+    
+
+    /* 버튼 스타일 */
+    .btn {
+      
+      padding: 8px 14px;
+      font-size: 15px;
+      
+      text-decoration: none;
+      border: 1px solid #d0e3ff;
+      border-radius: 6px;
+      background-color: #ffffff;
+      transition: all 0.2s ease-in-out;
+      
+      text-align: center;
+      align-items: center;
+    }
+
+    .btn:hover {
+      background-color: #e9f3ff;
+      color: #0056b3;
+      transform: translateY(-1px);
+      box-shadow: 0 1px 3px rgba(0, 123, 255, 0.2);
+    }
+    .nowpage{
+      background: #667eea;
+      border-color: #667eea;
+      color: #ffffff;
+      cursor: default;
+        }

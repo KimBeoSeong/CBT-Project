@@ -1,0 +1,114 @@
+.wrapper{
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #000;
+}
+.container{
+    display: flex;
+    margin: 10px;
+    
+}
+.container > div:not(.submitbox){
+    display: flex;
+    justify-content: center;   /* 가로 중앙 */
+    align-items: center;       /* 세로 중앙 */
+  
+}
+.container > div:not(.submitbox)  {
+    border-radius: 10px;
+    width: 25%;
+    height: 70px;
+    margin: 10px;
+    
+    text-decoration: none;
+    border: 1px solid #d0e3ff;
+    border-radius: 6px;
+    background-color: #ffffff;
+    transition: all 0.2s ease-in-out;
+}
+.container > div:nth-child(odd):not(.submitbox) {
+    
+    background-color: #31498d;
+    color: #fff;
+    
+}
+.main > div:nth-child(1){
+    width: 25%;
+}
+.main >div:nth-child(2),
+.main >div:nth-child(3),
+.main >div:nth-child(4),
+.main >div:nth-child(5){
+    width: 80%;
+}
+
+.submitbox {
+    margin: 10px;
+    width: 25%;
+    height: 200px;
+    
+}
+.submitbox > div{
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    width: 100%;
+    height: 30%;
+    border-radius: 10px;
+    background-color: #31498d;
+    color: #ffffff;
+    margin-bottom: 10px;
+    
+}
+
+
+textarea{
+    padding: 10px;
+    width: 100%;
+    height: 100%;
+    resize: none;      /* 크기 조절 막기 */
+    box-sizing: border-box; /* padding 포함해서 div 크기 넘지 않도록 */
+    
+}
+
+input{
+    font-size: 15px;
+    
+    padding: 10px;
+    width: 100%;
+    height: 100%;
+    resize: none;      /* 크기 조절 막기 */
+    box-sizing: border-box;
+}
+
+select{
+    font-size: 20px;
+    padding: 10px;
+    width: 100%;
+    height: 100%;
+}
+
+.btn{
+    display: flex;
+    justify-content: center;
+    padding: 8px 14px;
+    font-size: 15px;
+    color: #007bff;
+    text-decoration: none;
+    border: 1px solid #d0e3ff;
+    border-radius: 6px;
+    background-color: #ffffff;
+    transition: all 0.2s ease-in-out;
+    width: 100%;
+    height: 100%;
+    
+    align-items: center;
+}
+
+.btn:hover {
+  background-color: #e9f3ff;
+  color: #0056b3;
+  transform: translateY(-1px);
+  box-shadow: 0 1px 3px rgba(0, 123, 255, 0.2);
+}
+

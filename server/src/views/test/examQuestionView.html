@@ -4,49 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>시험문제 출력 뷰</title>
+    <link rel="stylesheet" href="/public/css/testView.css" />
     <link rel="stylesheet" href="/public/css/common/exam-header.css" />
-    <style>
-      .container {
-        display: flex;
-
-        align-items: flex-start;
-        /* 상단 기준으로 정렬 */
-      }
-
-      .answerBar {
-        position: absolute;
-        right: 0;
-        
-      }
-
-      table[name="listTable"] {
-        border-collapse: collapse;
-
-        margin: 20px auto;
-        table-layout: fixed;
-        /* 각 칸 너비 균등 분배 */
-      }
-
-      table[name="listTable"] td {
-        width: 100px;
-        /* 한 줄에 5개 */
-        height: 80px;
-        /* 세로 크기 고정 */
-        border: 1px solid #999;
-        text-align: center;
-        vertical-align: middle;
-        box-sizing: border-box;
-      }
-      
-      .mainView > div{
-        display: flex;
-      }
-      .mainView > div >div {
-        width: 200px;
-        height: 50px;
-        border: 1px solid #000;
-      }
-    </style>
+    
   </head>
 
   <body>
@@ -80,98 +40,97 @@
           <input type="hidden" id="exam-id" value="{{examId}}"/>
           <input type="hidden" name="qBank_id" value="{{pd.qBank_id}}" />
           <input type="hidden" name="qType" value="{{pd.qType}}" />
+
           <div class="mainView">
-            <div>
-              <div style="width: 600px;">{{pd.title}}</div>
-              <div>{{pd.qScore}}</div>
+            <div class="titleScoreBar">
+              <div>{{pd.title}}</div>
+              <div>{{pd.qScore}}점</div>
             </div>
-            <div>
-              <div style="width: 800px; height: 300px;">{{pd.description}}</div>
+            {% if pd.qType != "subjective"%}
+            <div class="description">
+            {% else%}  
+            <div class="description-sub">
+            {%endif%}
+              <div >{{pd.description}}</div>
+              
             </div>
             {%if pd.qType == "multiple"%}
             <!--객관식-->
-            <div>
-              <div>{{pd.option1}}</div>
-              <div>{{pd.option2}}</div>
-              <div>{{pd.option3}}</div>
-              <div>{{pd.option4}}</div>
+            <div class="optionBar">
+              <label><input type="radio" name="examAnswer" value="1">&#9312; {{pd.option1}}</label>
+              <label><input type="radio" name="examAnswer" value="2">&#9313; {{pd.option2}}</label>
+              <label><input type="radio" name="examAnswer" value="3">&#9314; {{pd.option3}}</label>
+              <label><input type="radio" name="examAnswer" value="4">&#9315; {{pd.option4}}</label>
+              
             </div>
-            <div>
-              <div>정답</div>
-              <div>[
-                <label
-                  ><input type="radio" name="examAnswer" value="1" /> 1</label
-                >][
-                <label
-                  ><input type="radio" name="examAnswer" value="2" /> 2</label
-                >][
-                <label
-                  ><input type="radio" name="examAnswer" value="3" /> 3</label
-                >][
-                <label
-                  ><input type="radio" name="examAnswer" value="4" /> 4</label
-                >]</div>
-              <div><input type="submit" value="작성" id="submit-button" /></div>
+            <div class="insertBar">
+              <div></div>
+              <div></div>
+              <div><input type="submit" value="작성" id="submit-button" class="btn"></div>
             </div>
             {%elif pd.qType == "array"%}
-            <div>
-              <div>{{pd.option1}}</div>
-              <div>{{pd.option2}}</div>
-              <div>{{pd.option3}}</div>
-              <div>{{pd.option4}}</div>
+            <div class="optionBar">
+              <div>&#9312; {{pd.option1}}</div>
+              <div>&#9313; {{pd.option2}}</div>
+              <div>&#9314; {{pd.option3}}</div>
+              <div>&#9315; {{pd.option4}}</div>
             </div>
-            <div>
+            <div class="arrayinsertBar">
               <div>정답</div>
               <div>
-                <select name="examAnswer" class="answer-select">
-                  <option value="-" selected>-</option>
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                </select>
+                <div>
+                  <select name="examAnswer" class="answer-select">
+                    <option value="-" selected>-</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </div>
+                <div>
+                  <select name="examAnswer2" class="answer-select">
+                    <option value="-" selected>-</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </div>
+                <div>
+                  <select name="examAnswer3" class="answer-select">
+                    <option value="-" selected>-</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </div>
+                <div>
+                  <select name="examAnswer4" class="answer-select">
+                    <option value="-" selected>-</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </div>
               </div>
-              <div>
-                <select name="examAnswer2" class="answer-select">
-                  <option value="-" selected>-</option>
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                </select>
-              </div>
-              <div>
-                <select name="examAnswer3" class="answer-select">
-                  <option value="-" selected>-</option>
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                </select>
-              </div>
-              <div>
-                <select name="examAnswer4" class="answer-select">
-                  <option value="-" selected>-</option>
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                </select>
-              </div>
-              <div><input type="submit" value="작성" id="submit-button" /></div>
+              
+             
+              <div><input type="submit" value="작성" id="submit-button" class="btn"></div>
             </div>
             {%else%}
               <!--단답형-->
-              <div>
-              <div>정답</div>
-              <div><input
-                  type="text"
-                  name="examAnswer"
-                  id="examAnswer"
-                  value="{{ examAnswer | default('') }}"
-                  placeholder="한글, 영어, 숫자만 입력 가능"
-                /></div>
-              <div><input type="submit" value="작성" id="submit-button" /></div>
+              <div class="insertBar">
+                <div>정답</div>
+                <div><input
+                    type="text"
+                    name="examAnswer"
+                    id="examAnswer"
+                    value="{{ examAnswer | default('') }}"
+                    placeholder="한글, 영어, 숫자만 입력 가능"
+                  /></div>
+                <div><input type="submit" value="작성" id="submit-button" class="btn"></div>
             </div>
             {%endif%}
           </div>
@@ -179,32 +138,33 @@
       </div>
       <div class="answerBar">
         <table name="listTable">
-          <tr>
+          <tr class="listTop">
             {% if (qNumber-1) != 0 %}
             <td>
-              <a href="/test/examQuestionsLoad/{{ examId }}/{{ qNumber-1 }}"
+              <a href="/test/examQuestionsLoad/{{ examId }}/{{ qNumber-1 }}" class="btn"
                 >이전</a
               >
             </td>
             {% else%}
-            <td></td>
+            <td class="btn notHover"></td>
             {% endif %} {% if (qNumber-1) != 19 %}
             <td>
-              <a href="/test/examQuestionsLoad/{{ examId }}/{{ qNumber+1 }}"
+              <a href="/test/examQuestionsLoad/{{ examId }}/{{ qNumber+1 }}" class="btn"
                 >다음</a
               >
             </td>
             {% else %}
-            <td></td>
+            <td class="btn notHover"></td>
             {% endif %}
-            <td><input type="button" id="result-button" value="제출" /></td>
-            <td><input type="button" id="reset-button" value="초기화" /></td>
+            <td><input type="button" id="result-button" value="제출" class="btn"></td>
+            <td class="btn notHover"></td>
+            <!-- <td><input type="button" id="reset-button" value="초기화" /></td> -->
           </tr>
           {% for i in range(1, 21) %} {% if loop.first or (i - 1) % 2 == 0 %}
-          <tr>
+          <tr class="listMiddle">
             {% endif %}
-            <td style="padding: 10px; text-align: center">
-              <a href="/test/examQuestionsLoad/{{ examId }}/{{ i }}">{{ i }}</a>
+            <td>
+              <a href="/test/examQuestionsLoad/{{ examId }}/{{ i }}" class="btn">{{ i }}</a>
             </td>
             <td id="qq_{{i}}"></td>
             {% if i % 2 == 0 or loop.last %}
@@ -221,34 +181,16 @@
     <script type="module" src="/public/js/scripts/polling-status.js"></script>
     <!--배열형 정답 중복방지-->
     <script type="module" src="/public/js/scripts/deduplication.js"> </script>
-
+    <!--답안지 초기화 기능(사용x)-->
+    <!-- <script type="module" src="/public/js/scripts/answerReset.js"></script> -->
+    <!--단답형 유효성 체크-->
     <script>
-      document.getElementById("reset-button").addEventListener("click", () => {
-      // localStorage에서 답안 삭제
-      localStorage.removeItem("answers");
+        const answer = document.querySelector("input[name='examAnswer']");
+        answer.addEventListener("input", () => {
+            answer.value = answer.value.replace(/\s+/g, "");
+        });
 
-      // 화면에 표시된 답안 초기화
-      const answerElements = document.querySelectorAll("[id^='qq_']");
-      answerElements.forEach(el => {
-        el.innerHTML = " "; // 기본값으로 표시
-      });
-
-      alert("모든 답안이 초기화되었습니다.");
-    });
-    const answerInput = document.getElementById("examAnswer");
-
-    answerInput.addEventListener("input", (e) => {
-      // 공백만 제거
-      e.target.value = e.target.value.replace(/\s/g, "");
-    });
-
-    document.getElementById("submit-button").addEventListener("click", (e) => {
-      const value = answerInput.value;
-      if (/[^a-zA-Z0-9가-힣]/.test(value)) {
-        e.preventDefault();
-        alert("한글, 영어, 숫자만 입력 가능합니다.");
-      }
-    });
+        
     </script>
   </body>
 </html>
