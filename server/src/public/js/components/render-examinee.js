@@ -16,6 +16,8 @@ const translateStatus = (status) => ({
  */
 export const renderExaminee = (item, category) => {
   const tr = document.createElement("tr");
+  console.log(item.test_status);
+
   tr.className = item.test_status;
 
   tr.innerHTML = /* html */`

@@ -1,6 +1,7 @@
 import { testList } from "../components/test-list.js";
 
-const testContainer = document.querySelector("#test-section")
+const testContainer = document.querySelector("#test-section");
+let previousHTML = "";
 
 const updateTestList = async () => {
   try {
@@ -11,10 +12,18 @@ const updateTestList = async () => {
 
     if (!response.ok) throw new Error("서버 응답 오류");
 
+    if (response.status === 304) return;
+
     /** @type {{ data: ExamSession[] }} */
     const { data } = await response.json();
 
-    testContainer.innerHTML = testList(data);
+    
+    const newHTML = testList(data);
+
+    // 변경 없으면 업데이트 생략
+    if (newHTML === previousHTML) return;
+
+    testContainer.innerHTML = newHTML;
   } catch (err) {
     console.error(err);
   }
@@ -22,4 +31,4 @@ const updateTestList = async () => {
 
 updateTestList();
 
-setInterval(updateTestList, 2000);
+setInterval(updateTestList, 5000);

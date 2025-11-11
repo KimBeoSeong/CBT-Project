@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>시험문제 출력 뷰</title>
+    <link rel="stylesheet" href="/public/css/common/exam-header.css" />
     <style>
       .container {
         display: flex;
@@ -36,20 +37,7 @@
         vertical-align: middle;
         box-sizing: border-box;
       }
-      .topbar{
-        display: flex;
-        flex-wrap: wrap;
-        width: 100%;
-        height: 100px;
-        background-color: aqua;
-
-      }
-      .topbar > div {
-        margin: 10px;
-      }
-      .topbar > div:nth-child(3){
-        margin-left: auto; 
-      }
+      
       .mainView > div{
         display: flex;
       }
@@ -62,17 +50,28 @@
   </head>
 
   <body>
-    <div class="topbar">
-      <div><h1>{{qNumber}}번</h1></div>
-      <div><h1>{% if pd.qType == "multiple" %}
-                객관식
-                {% elif pd.qType == "subjective" %}
-                단답형
-                {% else %}
-                배열형
-                {% endif %}</h1></div>
-      <div id="timer"></div>
-    </div>
+    <header class="topbar">
+      <div class="left-section">
+        <div>
+          <h1>{{qNumber}}번</h1>
+        </div>
+        <div>|</div>
+        <div>
+          <h2>
+            {% if pd.qType == "multiple" %}
+              객관식
+            {% elif pd.qType == "subjective" %}
+              단답형
+            {% else %}
+              배열형
+            {% endif %}
+          </h2>
+        </div>
+      </div>
+      <div id="timer">
+        <!-- 타이머가 표기될 자리 -->
+      </div>
+    </header>
     <div class="container">
       <div>
         <form id="submit-form">
@@ -219,7 +218,7 @@
     <script type="module" src="/public/js/scripts/register-answer.js"></script>
     <script type="module" src="/public/js/scripts/submit-answer.js"></script>
     <script type="module" src="/public/js/scripts/detect-suspicious.js"></script>
-    <script type="module" src="/public/js/scripts/pulling-status.js"></script>
+    <script type="module" src="/public/js/scripts/polling-status.js"></script>
     <!--배열형 정답 중복방지-->
     <script type="module" src="/public/js/scripts/deduplication.js"> </script>
 

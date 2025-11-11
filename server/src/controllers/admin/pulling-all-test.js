@@ -6,11 +6,20 @@ import { pool } from '../../libs/mysql.js'
  */
 export const pullingAllTest = async (req, res) => {
   try {
-    const [actives] = await pool.query(/* sql */`
-      select * from exam_session 
-    `);
+   const [sessions] = await pool.query(/* sql */ `
+    SELECT 
+      *,
+      CASE
+        WHEN NOW() < exam_start_time THEN 'waiting'
+        WHEN NOW() BETWEEN exam_start_time AND exam_end_time THEN 'progress'
+        ELSE 'ended'
+      END AS status
+    FROM exam_session
+    ORDER BY exam_start_time DESC
+    LIMIT 10;
+  `);
 
-    res.status(200).json({ data: actives });
+    res.status(200).json({ data: sessions });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: '서버 에러 발생' });

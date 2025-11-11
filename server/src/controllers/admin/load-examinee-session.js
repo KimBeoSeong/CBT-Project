@@ -13,7 +13,7 @@ export const loadExamineeSession = async (req, res) => {
 
     const result = await getExamineeSession(examId);
 
-    res.render('admin/pulling-session', { data: result, examId });
+    res.render('admin/polling-session', { data: result, examId });
   } catch (err) {
     console.error(err);
     res.send(catchError('해당 시험 상세 로드 불가'));

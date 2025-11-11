@@ -33,7 +33,6 @@ h1 {
 h3, legend {
   font-size: 1.2rem;
   font-weight: 600;
-  margin-bottom: 12px;
 }
 
 /* ===== 레이아웃 ===== */
@@ -204,7 +203,7 @@ select:focus {
 
 /* 카드 스타일 */
 .question-card {
-  background-color: #f0f4ff;
+  background-color: #f7f9ff;
   border: 1px solid #ddd;
   border-radius: 8px;
   padding: 12px;

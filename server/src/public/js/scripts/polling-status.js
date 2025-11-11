@@ -1,7 +1,7 @@
 let pollingId;
 let errorCount = 0;
 
-const pullingStatus = async () => {
+const pollingStatus = async () => {
   try {
     const res = await fetch('/test/status');
     const data = await res.json();
@@ -9,6 +9,7 @@ const pullingStatus = async () => {
 
     if (data.success && data.redirect) {
       clearInterval(pollingId);
+      alert('부정행위로 인해 시험을 강제 종료합니다.');
       location.href = data.redirect;
     }
   } catch (err) {
@@ -20,5 +21,5 @@ const pullingStatus = async () => {
   }
 };
 
-pullingStatus();
-pollingId = setInterval(pullingStatus, 2000);
+pollingStatus();
+pollingId = setInterval(pollingStatus, 2000);

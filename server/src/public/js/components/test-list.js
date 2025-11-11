@@ -47,9 +47,11 @@ export const testList = (data) => {
                 list.exam_start_time,
                 "yyyy-MM-dd hh:mm"
               )} - ${formatDate(list.exam_end_time, "hh:mm")}</div>
-              <a href='/admin/monitor/${list.exam_id}'>
-                ${entranceButton(list.exam_start_time, list.exam_end_time)}
-              </a>
+              ${entranceButton(
+                list.exam_start_time, 
+                list.exam_end_time,
+                `/admin/monitor/${list.exam_id}`
+              )}
             </li>
           `
         )

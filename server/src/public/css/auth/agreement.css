@@ -25,8 +25,8 @@ html, body {
 }
 
 header {
+  margin: 60px 0;
   text-align: center;
-  padding: 48px 20px 24px;
 }
 
 header h1 {
@@ -68,17 +68,15 @@ h2 {
   padding-left: 8px;
 }
 
-p, li {
-  font-size: 0.95rem;
+.purpose p, ol li {
   color: var(--color-text);
 }
 
-ol, ul {
+section ol, section ul {
   margin-left: 24px;
-}
-
-li + li {
-  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 ul li::marker, ol li::marker {

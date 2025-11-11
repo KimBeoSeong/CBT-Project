@@ -1,83 +1,160 @@
-/* 전체 레이아웃 */
+@import url("https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap");
+
+:root {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1e40af;
+  --color-secondary: #4f7dfa;
+  --color-bg: #f9fafb;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-primary-hover: #1e40af;
+  --color-waiting: #f7f6fc;   /* 흰색 (대기) */
+  --color-waiting-text: #658bdf;
+  --color-ended: #a7bcdb;     /* 회색 (종료) */
+  --color-ended-text: #4d689b;
+  --radius: 10px;
+  --transition: 0.25s ease-in-out;
+  --grid-column-size: 0.4fr 1.2fr 1.8fr 1fr 1.8fr 0.8fr;
+}
+
+/* 기본 리셋 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
 main {
-  flex: 1;
-  padding: 2rem;
-  background-color: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
 }
 
-/* 제목 */
+.content-container .container {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+}
+
 main h1 {
-  font-size: 1.6rem;
-  font-weight: 600;
-  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 28px;
 }
 
-/* 헤더 (컬럼 타이틀) */
+/* 시험 목록 헤더 */
 header {
   display: grid;
-  grid-template-columns: 1fr 2fr 3fr 2fr 3fr 1fr;
-  background-color: #f1f5f9;
-  border-bottom: 2px solid #cbd5e1;
-  border-radius: 8px 8px 0 0;
+  grid-template-columns: var(--grid-column-size);
+  background: var(--color-secondary);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
   font-weight: 600;
-  padding: 1rem;
-  color: #334155;
-}
-
-header .test-header {
+  font-size: 0.95rem;
+  color: #fff;
+  padding: 14px 20px;
   text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
-/* 시험 리스트 컨테이너 */
+/* 시험 리스트 영역 */
 .test-container {
   list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.test-container a {
-  color: inherit;
-  text-decoration: none;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 /* 각 시험 항목 */
 .test-element {
   display: grid;
-  grid-template-columns: 1fr 2fr 3fr 2fr 3fr 1fr;
+  grid-template-columns: var(--grid-column-size);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 14px 20px;
   align-items: center;
-  padding: 1rem;
-  border-bottom: 1px solid #e2e8f0;
-  background-color: #fff;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  text-align: center;
+  font-size: 0.95rem;
+  transition: var(--transition);
 }
 
-/* hover 효과 */
 .test-element:hover {
-  background-color: #f8fafc;
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+  transform: translateY(-2px);
+}
+
+.exam-btn {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 16px;
+  cursor: pointer;
+  color: #fff;
+  transition: var(--transition);
+  min-width: 96px;
+  text-align: center;
+}
+
+/* 🕓 대기중 상태 */
+.btn-waiting {
+  background: var(--color-waiting);
+  color: var(--color-waiting-text);
+  box-shadow: 0 0 0 1px rgba(45, 66, 180, 0.4);
+}
+
+.btn-waiting:hover {
+  background: #e7ebfa;
+}
+
+/* 🚀 진행 중 상태 */
+.btn-active {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(38, 107, 255, 0.25);
+}
+
+.btn-active:hover {
+  background: var(--color-primary-hover);
   transform: translateY(-1px);
 }
 
-/* 각 셀 */
-.test-element > div {
-  text-align: center;
-  word-break: break-all;
-  color: #1e293b;
+/* 🔒 종료된 시험 */
+.btn-ended {
+  background: var(--color-ended);
+  color: var(--color-ended-text);
+  box-shadow: none;
 }
 
-/* main 컨테이너 내부 정렬 */
-.content-container main {
-  display: flex;
-  flex-direction: column;
+.btn-ended:hover {
+  background: var(--color-ended);
 }
 
-/* 반응형 */
+/* 반응형 대응 */
 @media (max-width: 900px) {
-  header, .test-element {
-    grid-template-columns: 1.2fr 1.2fr 2fr 1fr;
+  header,
+  .test-element {
+    grid-template-columns: 1fr 1.4fr 2fr 1.4fr;
+    row-gap: 4px;
+    text-align: left;
   }
 
-  header .test-header:nth-child(n+5),
-  .test-element > div:nth-child(n+5) {
-    display: none; /* 작은 화면에서는 긴 시간 컬럼 숨김 */
+  header div:nth-child(n + 5),
+  .test-element div:nth-child(n + 5) {
+    display: none; /* 작은 화면에서는 일부 열 숨김 */
   }
 }
