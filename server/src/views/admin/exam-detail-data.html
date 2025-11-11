@@ -5,21 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
+        #info{
+            margin-bottom: 40px
+        }
+       
     </style>
 </head>
 <body>
-    <tr id="info">
-       <td>
-            <span>총 응시인원</span>
-            <span>응시전</span>
-            <span>응시완료</span>
-            <span>퇴출</span>
-        </td>
-    </tr>
-    
+  <table id="info">
+    <thead>
+        <tr>
+            <th>시험신청인원</th>
+            <th>미응시</th>
+            <th>제출완료</th>
+            <th>퇴출</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if examinees.length > 0 %}
+        <tr>
+            <th>{{total}} 명</th>
+            <th>{{notTested}}명</th>
+            <th>{{Finished}}명</th>
+            <th>{{Banned}}명</th>
+            {% else %}
+            <tr>
+                <td colspan="5">응시한 수험생이 없습니다</td>
+            </tr>
+            {% endif %}
+        </tr>
+    </tbody>
+  </table>
+
+
+
 
     <script>
-
+        
     </script>
 </body>
 </html>
