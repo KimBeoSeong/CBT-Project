@@ -6,29 +6,17 @@ import { catchError } from "../../utils/index.js";
 /**
  * 수험생 목록을 가져오는 컨트롤러
  * @param {import('express').Request} req
- * @param {import('express').Response} res
+ * @param {import('express').Response} Response
  */
 export const getExamineesList = async (req, res) => {
   try {
     const limit = Number(req.query.limit) || 10;
     const page = Math.max(1, Number(req.query.page) || 1);
+    const keyword = req.query.keyword || '';
+    const banned = (req.query.banned == 'true') ? true : false;
     const offset = (page - 1) * limit;
 
-    // 이름 혹은 이메일 검색 쿼리
-    const search = req.query.search;
-
-    /**
-     * true: 블랙리스트만 조회 (status = 'banned')
-     * false: 모두 조회
-     */
-    const blacklist = req.query.blacklist || "false";
-
-    const { total, examinees } = await loadExaminees(
-      limit,
-      offset,
-      search,
-      blacklist
-    );
+    const { total, examinees } = await loadExaminees(limit, offset, keyword, banned);
     const totalPages = Math.ceil(total / limit);
 
     res.render("admin/examinees-list", {
@@ -38,8 +26,8 @@ export const getExamineesList = async (req, res) => {
       page,
       totalPages,
       limit,
-      search,
-      blacklist,
+      keyword,
+      banned,
     });
   } catch (err) {
     logger.error(err.message || err);

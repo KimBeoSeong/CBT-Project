@@ -41,15 +41,9 @@
             "hash": "8ae352dd8fcd897a34868c1fc65c0ed091cf4bb63df905c7be567aa77386ec84"
         },
         {
-<<<<<<< HEAD
-            "date": 1762820558308,
+            "date": 1762819718969,
             "name": "logs\\2025-11-11.log",
-            "hash": "8abce7c4debdba7d156b56e02c861bb7e39b060f80377b0138850bae1de0b0fd"
-=======
-            "date": 1762819841509,
-            "name": "logs\\2025-11-11.log",
-            "hash": "830b4b7c608b6330b52b88326f725bb6fe6f1ef43d1a16d10b1e453e4f4795ed"
->>>>>>> question-register
+            "hash": "9f197016d0e10f537d2694a48e0762e95b58ce50ae1e036aa732a97e3d83f767"
         }
     ],
     "hashType": "sha256"

@@ -14,6 +14,7 @@ env.addFilter('testStatusLabel', (status) => {
     case "not_tested": return "응시 전";
     case "finished": return "응시 완료";
     case "banned": return "퇴출";
+    default: return "미응시";
   }
 })
 
@@ -26,12 +27,12 @@ env.addFilter("statusLabel", (status) => {
     case "finished": return "제출 완료";
     case "not_tested": return "미응시";
     case "banned": return "퇴출";
-    default: return "미정";
+    default: return "응시 전";
   }
 });
 
 /**
- * 합격여부 한글 변환 필터 등록
+ * 합격여부 한글 변환
  */
 env.addFilter("passedLabel", (passed) => {
   switch (passed) {
@@ -40,6 +41,18 @@ env.addFilter("passedLabel", (passed) => {
     default: return "미정";
   }
 });
+
+/**
+ * 시험 응시 상태
+ */
+env.addFilter('examStatus', (status) => {
+  switch (status) {
+    case "not_tested": return "응시 전";
+    case "in_progress": return "응시 중";
+    case "tested": return "종료";
+  }
+});
+
 
 /**
  * 시험 응시 상태

@@ -26,11 +26,7 @@ const router = Router();
  * `/admin/dashboard` 경로를 지나는 모든 하위 패스는 해당 미들웨어를 통과하게 됨
  * 관리자의 세션이 존재하는 지 검증하고 세션 미존재 시, 로그인 페이지 리다이렉트
  */
-router.use('/dashboard', adminSessionMiddleware);
-
-router.get('/dashboard', (req, res) => {
-  res.render('admin/admin-dashboard');
-});
+// router.use('/dashboard', adminSessionMiddleware);
 
 router.post('/exam/register', adminSessionMiddleware, registerExam);
 
@@ -83,7 +79,6 @@ router.get('/examinee', adminSessionMiddleware, getExamineesList);
 router.get('/examinee/detail/:userId', adminSessionMiddleware, async (req, res) => {
   const examineeInfo = await getExamineeDetail(req, res);
   const examineeExams = await getExamineeExams(req, res);
-  console.log(examineeExams);
   
   res.render('admin/examinee-detail', { examineeInfo, examineeExams});
 });
