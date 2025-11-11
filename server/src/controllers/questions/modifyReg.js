@@ -124,7 +124,7 @@ export const modifyReg = async (req, res) => {
         
 
         console.log(' 문제갱신 성공:', qid);
-        res.redirect(`/questions/detail/${qname}/${nowpage}?updated=1`);
+        res.redirect(`/questions/detail/${qname}/${nowpage}`);
         //res.json({ chk: true, qname, nowpage });
     } catch (err) {
         console.log(' 문제갱신 실패:', err);

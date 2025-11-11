@@ -42,12 +42,6 @@
         };
       }
     };
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('deleted') === '1') {
-        alert("삭제되었습니다.");
-        // 알림 후 URL Parameter 제거 (새로고침 시 alert 또 뜨는 것 방지)
-        history.replaceState(null, "", location.pathname);
-    }
   </script>
 </head>
 
@@ -55,6 +49,23 @@
   <section class="content-container">
     {% include "admin/admin-aside.html" %}
     <main>
+<<<<<<< HEAD
+      <h1>문제목록</h1>
+
+      <!-- 버튼 행 -->
+      <form id="buttonForm">
+        <table>
+          <tr>
+            <td colspan="6" style="text-align:right;">
+              <input type="button" id="insertQ" value="문제등록">
+              <input type="button" id="deleteQ" value="선택삭제">
+            </td>
+          </tr>
+        </table>
+      </form>
+
+      <!-- 체크박스 + 필터 행 -->
+=======
       <h1>
         {% if subject == "subject1" %} 정보처리기사
         {% elif subject == "subject2" %} 컴퓨터활용능력
@@ -72,6 +83,7 @@
         {{pd.tot}}개
       </h1>
       
+>>>>>>> a171ab480548c7b13f85c3d6e8c8b067fccf8cf4
       <form id="searchQuestions" method="get" action="/questions/searchQuestions">
         <table width="100%">
           <tr>

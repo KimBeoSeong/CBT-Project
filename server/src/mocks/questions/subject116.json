@@ -1,11 +1,11 @@
 {
   "qBank_id": 16,
-  "title": "트랜잭션의 상태 중 트랜잭션의 수행이 실패하여 Rollback 연산을 실행한 상태는?",
+  "title": "5",
   "subject": "subject1",
   "qType": "subjective",
-  "answer": "철회",
-  "description": "트랜잭션의 상태 중 트랜잭션의 수행이 실패하여 Rollback\r\n연산을 실행한 상태는?",
+  "answer": "sfasdf",
+  "description": "dfdf",
   "qScore": "5",
   "qname": "subject116",
-  "solution": "-"
+  "solution": "asdfdsf"
 }

@@ -1,15 +1,11 @@
 {
   "qBank_id": 26,
-  "title": "결합도가 낮은 것부터 높은 순으로 옳게 나열하시오",
+  "title": "14",
   "subject": "subject1",
-  "qType": "array",
-  "answer": "1431",
-  "description": "결합도가 낮은 것부터 높은 순으로 옳게 나열하시오",
+  "qType": "subjective",
+  "answer": "345345",
+  "description": "45345",
   "qScore": "5",
   "qname": "subject126",
-  "option1": "내용결합도",
-  "option2": "자료결합도",
-  "option3": "공통결합도",
-  "option4": "스탬프결합도",
-  "solution": "-"
+  "solution": "345345"
 }

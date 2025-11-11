@@ -6,8 +6,11 @@ document.querySelector("#submit-form").addEventListener("submit", (e) => {
 
   const formData = Object.fromEntries(new FormData(e.target));
   const qNumber = formData.qNumber - 1;
-  let answer
+
   const qBank_id = formData.qBank_id;
+<<<<<<< HEAD
+  const answer = formData.examAnswer;
+=======
   //배열형일떄 답 합치기
   if(formData.qType === "array"){
     //console.log("전 배열형이에요")
@@ -28,6 +31,7 @@ document.querySelector("#submit-form").addEventListener("submit", (e) => {
   }
   
     
+>>>>>>> a171ab480548c7b13f85c3d6e8c8b067fccf8cf4
 
   // localStorage에서 기존 답 가져오기
   const allAnswers = JSON.parse(localStorage.getItem("answers") || "[]");

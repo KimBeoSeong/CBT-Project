@@ -1,15 +1,11 @@
 {
   "qBank_id": 27,
-  "title": "인터럽트의 처리 루틴의 순서로 올바른 것은",
+  "title": "16",
   "subject": "subject1",
-  "qType": "array",
-  "answer": "2134",
-  "description": "인터럽트의 처리 루틴의 순서를 나열하시오",
+  "qType": "subjective",
+  "answer": "fdsfds",
+  "description": "asdf",
   "qScore": "5",
   "qname": "subject127",
-  "option1": "현재 상태 보존",
-  "option2": "인터럽트 인식",
-  "option3": " 요청 인터럽트 서비스로 분기 및 서비스",
-  "option4": " 사용자 상태 복구 및 재개",
-  "solution": "-"
+  "solution": "sdfsf"
 }

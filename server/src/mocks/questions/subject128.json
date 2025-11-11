@@ -1,15 +1,11 @@
 {
   "qBank_id": 28,
-  "title": "데이터베이스 설계 순서로 옳은 것은?",
+  "title": "17",
   "subject": "subject1",
-  "qType": "array",
-  "answer": "1432",
-  "description": "데이터베이스 설계 순서로 옳은 것은?\r\nㅁ-ㅁ-ㅁ-ㅁ- 데이터베이스 구현",
+  "qType": "subjective",
+  "answer": "fsdfds",
+  "description": "dfds",
   "qScore": "5",
   "qname": "subject128",
-  "option1": "요구조건 분석",
-  "option2": "물리적 설계",
-  "option3": "논리적 설계",
-  "option4": "개념적 설계",
-  "solution": "-"
+  "solution": "fdfdf"
 }

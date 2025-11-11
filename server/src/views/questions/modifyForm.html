@@ -51,6 +51,59 @@
                         <div><textarea name="description">{{ data.description }}</textarea></div>
                         
                     </div>
+<<<<<<< HEAD
+
+                    <!--객관식 보기 입력창-->
+                    <div class="multipleRow container" style="display:none;">
+                        <div>보기 1번</div>
+                        <div><input type="text" name="m_option1" value="{{data.option1}}"></div>
+                    </div>
+                    <div class="multipleRow container" style="display:none;">
+                        <div>보기 2번</div>
+                        <div><input type="text" name="m_option2" value="{{data.option2}}"></div>
+                    </div>
+                    <div class="multipleRow container" style="display:none;">
+                        <div>보기 3번</div>
+                        <div><input type="text" name="m_option3" value="{{data.option3}}"></div>
+                    </div>
+                    <div class="multipleRow container" style="display:none;">
+                        <div>보기 4번</div>
+                        <div><input type="text" name="m_option4" value="{{data.option4}}"></div>
+                    </div>
+
+                    <!--배열형 보기 입력창-->
+                    <div class="arrayRow container" style="display:none;">
+                        <div>보기 1번</div>
+                        <div><input type="text" name="a_option1" value="{{data.option1}}"></div>
+                    </div>
+                    <div class="arrayRow container" style="display:none;">
+                        <div>보기 2번</div>
+                        <div><input type="text" name="a_option2" value="{{data.option2}}"></div>
+                    </div>
+                    <div class="arrayRow container" style="display:none;">
+                        <div>보기 3번</div>
+                        <div><input type="text" name="a_option3" value="{{data.option3}}"></div>
+                    </div>
+                    <div class="arrayRow container" style="display:none;">
+                        <div>보기 4번</div>
+                        <div><input type="text" name="a_option4" value="{{data.option4}}"></div>
+                    </div>
+                    <div class="container">
+                        <div>문제 정답</div>
+                        <div><input type="text" name="qAnswer" value=
+                        {%if data.qType == "array"%}
+                        "{{data.answer1}}"
+                        {%else%}
+                        "{{data.answer}}"
+                        {%endif%}></div>
+                        <div class="arrayRow" style="display:none;"><input type="text" name="answer1" value="{{ data.answer2 | default('') }}"></td></div>
+                        <div class="arrayRow" style="display:none;"><input type="text" name="answer2" value="{{ data.answer3 | default('') }}"></td></div>
+                        <div class="arrayRow" style="display:none;"><input type="text" name="answer3" value="{{ data.answer4 | default('') }}"></td></div>
+                        
+                    </div>
+                    <div class="container">
+                        <div id="submitbox">
+=======
                     {% if md.qType == "multiple"%}
                         <!--객관식 보기 입력창-->
                     
@@ -165,6 +218,7 @@
                     
                     <div class="container main">
                         <div class="submitbox">
+>>>>>>> a171ab480548c7b13f85c3d6e8c8b067fccf8cf4
                             <div>정답 해설</div>
                             <div><input type="submit" value="작성" class="btn"></div>
                             <div><a href="/questions/detail/{{md.qname}}/{{nowpage}}" class="btn">뒤로</a></div>
@@ -180,6 +234,30 @@
         </main>
     </section>
     
-    <script type="module" src="/public/js/scripts/modifyDedu.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // 페이지 로드 시 유형에 따라 행 보여주기
+            const qTypeText = document.getElementById("qTypeText").innerText;
+
+            // 일단 전부 숨기기
+            document.querySelectorAll(".multipleRow, .arrayRow").forEach(row => {
+                row.style.display = "none";
+                row.querySelectorAll("input").forEach(el => el.disabled = true);
+            });
+
+            // 유형에 맞는 행만 표시 및 활성화
+            if (qTypeText === "객관식") {
+                document.querySelectorAll(".multipleRow").forEach(row => {
+                    row.style.display = "";
+                    row.querySelectorAll("input").forEach(el => el.disabled = false);
+                });
+            } else if (qTypeText === "배열형") {
+                document.querySelectorAll(".arrayRow").forEach(row => {
+                    row.style.display = "";
+                    row.querySelectorAll("input").forEach(el => el.disabled = false);
+                });
+            }
+        });
+    </script>
 </body>
 </html>

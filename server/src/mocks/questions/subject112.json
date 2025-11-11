@@ -1,11 +1,15 @@
 {
   "qBank_id": 12,
-  "title": "입력되는 데이터를 컴퓨터의 프로세서가 처리하기 전에 미 리 처리하여 프로세서가 처리하는 시간을 줄여주는 프로그 램이나 하드웨어를 말하는 것은?",
+  "title": "1",
   "subject": "subject1",
-  "qType": "subjective",
-  "answer": "FEP",
-  "description": "입력되는 데이터를 컴퓨터의 프로세서가 처리하기 전에 미\r\n리 처리하여 프로세서가 처리하는 시간을 줄여주는 프로그\r\n램이나 하드웨어를 말하는 것은?",
+  "qType": "multiple",
+  "answer": "asdf",
+  "description": "dsaf",
   "qScore": "5",
   "qname": "subject112",
-  "solution": "-"
+  "option1": "asdf",
+  "option2": "asdfasd",
+  "option3": "fasdf",
+  "option4": "asdf",
+  "solution": "asdf"
 }

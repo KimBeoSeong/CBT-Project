@@ -1,15 +1,11 @@
 {
   "qBank_id": 22,
-  "title": "순서가 A, B, C, D로 정해진 입력자료를 push, push, pop, push, push, pop, pop, pop 순서로 스택연산을 수행하는 경우 출력 결과는?",
+  "title": "11",
   "subject": "subject1",
-  "qType": "array",
-  "answer": "2431",
-  "description": "순서가 A, B, C, D로 정해진 입력자료를 push, push, pop,\r\npush, push, pop, pop, pop 순서로 스택연산을 수행하는\r\n경우 출력 결과는?\r\n(숫자로 순서 작성)",
+  "qType": "subjective",
+  "answer": "asdf",
+  "description": "asdfasdf",
   "qScore": "5",
   "qname": "subject122",
-  "option1": "A",
-  "option2": "B",
-  "option3": "C",
-  "option4": "D",
-  "solution": "-"
+  "solution": "asdfasdf"
 }
