@@ -30,6 +30,7 @@
       font-weight: bold;
       text-decoration: none;
       color: #333;
+      
     }
 
     /* 카드 항목 (시험 종류 / 문제 유형 / 정답) */
@@ -38,6 +39,7 @@
     }
 
    
+    
 
     /* 버튼 스타일 */
     .btn {
