@@ -8,8 +8,8 @@ import { readJsonFile } from "../../utils/index.js";
  */
 export async function compareAnswer(req, res) {
   const { answers } = req.body;
-
-  const applicationId = req.session?.applicationId;
+  
+  const applicationId = req.body.application_id;
 
   let parsedAnswers = [];
   let OX = [];
