@@ -44,7 +44,7 @@
                             {% endif %}
                         </div>
                         <div>문제 배점</div>
-                        <div><input type="text" name="qScore" value='{{md.qScore}}'></div>
+                        <div><input type="number" name="qScore" value="{{md.qScore}}" min="2" max="10"></div>
                     </div>
                     <div class="container main">
                         <div>문제 본문</div>
