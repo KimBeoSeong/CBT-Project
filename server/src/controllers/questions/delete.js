@@ -58,13 +58,8 @@ export const deleteQuestion = async (req, res) => {
     // DB 삭제
     await pool.query(`DELETE FROM question_bank WHERE qBank_id IN (?)`, [ids]);
     
-<<<<<<< HEAD
-    console.log(" DB 삭제 성공");
-    res.redirect("/questions/");
-=======
     console.log("DB 삭제 성공");
     res.redirect("/questions?deleted=1");
->>>>>>> a171ab480548c7b13f85c3d6e8c8b067fccf8cf4
   } catch (err) {
     console.log("삭제 실패:", err.message);
     return res.redirect('/questions?deleted=0&message=삭제 중 오류가 발생했습니다.');
