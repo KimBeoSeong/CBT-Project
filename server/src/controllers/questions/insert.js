@@ -24,38 +24,38 @@ export const insertQuestion = async (req, res) => {
     let option1, option2, option3, option4;
     let questionData;
     if (qType === "multiple") {
-            const { m_option1, m_option2, m_option3, m_option4 } = req.body;
+            const {multipleAnswer, m_option1, m_option2, m_option3, m_option4 } = req.body;
             option1 = m_option1;
             option2 = m_option2;
             option3 = m_option3;
             option4 = m_option4;
+            answer = multipleAnswer
             Object.assign(requiredFields, {
                 보기1: m_option1,
                 보기2: m_option2,
                 보기3: m_option3,
-                보기4: m_option4
+                보기4: m_option4,
+                정답: answer
             });
             
         }
         else if (qType === "array") {
-            const { answer1, answer2, answer3 } = req.body;
+            const { arrayAnswer1, arrayAnswer2, arrayAnswer3,arrayAnswer4 } = req.body;
             
             const { a_option1, a_option2, a_option3, a_option4 } = req.body;
             option1 = a_option1;
             option2 = a_option2;
             option3 = a_option3;
             option4 = a_option4;
+            answer = arrayAnswer1 + arrayAnswer2 + arrayAnswer3 + arrayAnswer4;
             Object.assign(requiredFields, {
                 보기1: a_option1,
                 보기2: a_option2,
                 보기3: a_option3,
                 보기4: a_option4,
-                정답1: qAnswer,
-                정답2: answer1,
-                정답3: answer2,
-                정답4: answer3
+                정답 : answer
             });
-            answer = qAnswer + answer1 + answer2 + answer3;
+            
         }
         else {
             console.log("단답형이라 여기 지나감")
