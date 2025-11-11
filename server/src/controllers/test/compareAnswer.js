@@ -62,7 +62,8 @@ export async function compareAnswer(req, res) {
     const [rowCandi] = await pool.query(searchCandi, [applicationId]);
 
     const candidate_id = rowCandi[0]?.candidate_id;
-
+    console.log(candidate_id)
+    console.log(applicationId)
     res.render("test/result.html", {
       candidate_id,
       //application_id,
