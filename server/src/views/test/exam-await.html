@@ -1,29 +1,69 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ examName }} - 응시 대기</title>
 </head>
+<style>
+  .container {
+    width : 60%;
+    margin: 0 auto;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0, auto;
+    height: 80vh;
+  }
+
+  .box {
+    height: 20%;
+    width: 100%;
+    background-color: #0066cc;
+    border: 1px solid black;
+    padding: 10px;
+    margin: 0, auto;
+    align-items: center;
+    text-align: center;
+    margin: 0, auto;
+  }
+
+  section:nth-of-type(2) {
+    border: 1px solid black;
+    padding: 10px;
+
+  }
+</style>
+
 <body>
-  <main>
-    <h1>{{ examName }}</h1>
-    <p>시험 번호: {{ examCode }}</p>
+  <div class="container">
+    <main>
+      <h1 class="box">{{ examName }}</h1>
 
-    <section>
-      <h2>시험 시작 시간</h2>
-      <p>{{ startTime | formatTime }}</p>
-      <p id="timer"></p>
-    </section>
-
-    <section>
-      <h2>안내</h2>
-      <p>시험 시작 시간이 되면 자동으로 응시 화면으로 이동합니다.</p>
-      <p>브라우저를 닫거나 새로고침하지 마세요.</p>
-    </section>
+      <section align="center">
+        <h2>시험 시작 시간</h2>
+        <p>{{ startTime | formatTime }}</p>
+        <p id="timer"></p>
+      </section>
+      <br>
+      <h2 align="center">안내</h2>
+      <section align="center">
+        <p>시험 시작 시간이 되면 자동으로 응시 화면으로 이동합니다.</p>
+        <p>브라우저를 닫거나 새로고침하지 마세요.</p>
+      </section>
+  </div>
   </main>
   <input type="hidden" id="exam-id" value="{{ examId }}" />
   <script type="module" src="/public/js/patches/load-session.js"></script>
   <script type="module" src="/public/js/scripts/await-timer.js"></script>
 </body>
+
 </html>

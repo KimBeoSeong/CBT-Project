@@ -1,56 +1,154 @@
 <!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>마이페이지 상세</title>
-    <link rel="stylesheet" href="/public/css/index.css">
-  </head>
 
-  <body>
-    <header class="top-bar" id="top-bar"></header>
-    <script src="/public/js/components/header.js"></script>
-    <h1>마이페이지 상세</h1>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마이페이지 상세</title>
+  <link rel="stylesheet" href="/public/css/index.css">
+</head>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .title {
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+  }
+
+  .form-group {
+    margin-bottom: 30px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #333;
+  }
+
+  #old_password, #password, #id {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-bottom: 2px solid #333;
+    background-color: transparent;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  #old_password, #password, #id:focus {
+    border-bottom-color: #0066cc;
+  }
+
+  #old_password, #password, #id::placeholder {
+    color: #999;
+  }
+
+  .password-wrapper {
+    position: relative;
+  }
+
+  .confirm-button {
+    position: absolute;
+    right: 0;
+    bottom: 12px;
+    background-color: #e0e0e0;
+    border: none;
+    padding: 6px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #666;
+  }
+
+  .confirm-button:hover {
+    background-color: #d0d0d0;
+  }
+
+  #modifyComplete {
+    width: 100%;
+    padding: 14px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+
+  #modifyComplete:hover {
+    background-color: #0052a3;
+  }
+</style>
+
+<body>
+  <header class="top-bar" id="top-bar"></header>
+  <script src="/public/js/components/header.js"></script>
+  <div class="container">
+    <h2 align ="center">상세 정보 수정</h2>
     <form id="personalInformation" name="personalInformation">
-      아이디 : <input type="text" id="id" name="id" /><br />
-      기존 비밀번호 :
-      <input type="text" id="old_password" name="old_password" />
-      비밀번호 : <input type="text" id="password" name="password" />
+      <label class="form-label">아이디</label>
+      <input type="text" id="id" name="id" placeholder="ID"/><br />
+      <label class="form-label">기존 비밀번호</label>
+      <input type="password" id="old_password" name="old_password" placeholder="****"/><br />
+      <label class="form-label">비밀번호</label>
+      <input type="password" id="password" name="password" placeholder="****"/>
       <button type="submit" id="modifyComplete">수정완료</button>
     </form>
+  </div>
 
-    <script>
-      document
-        .getElementById("modifyComplete")
-        .addEventListener("click", async (e) => {
-          e.preventDefault();
+  <script>
+    document
+      .getElementById("modifyComplete")
+      .addEventListener("click", async (e) => {
+        e.preventDefault();
 
-          const id = document.getElementById("id").value.trim();
-          const password = document.getElementById("password").value.trim();
-          const old_password = document
-            .getElementById("old_password")
-            .value.trim();
+        const id = document.getElementById("id").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const old_password = document
+          .getElementById("old_password")
+          .value.trim();
 
-          if (!id || !password || !old_password) {
-            alert("빈칸 좀 채우자 쫌!!!");
-            return;
-          }
+        if (!id || !password || !old_password) {
+          alert("공란이 있습니다.");
+          return;
+        }
 
-          const form = document.getElementById("personalInformation");
-          const formData = new FormData(form);
-          const data = Object.fromEntries(formData);
+        const form = document.getElementById("personalInformation");
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData);
 
-          console.log("폼 데이터 확인:", data);
+        // console.log("폼 데이터 확인:", data);
 
-          const response = await fetch("/auth/update", {
-            method: "PUT",
-            headers: { "Content-type": "application/json" },
-            body: JSON.stringify(data),
-          });
-
-          const result = await response.json();
-          alert(result.message);
+        const response = await fetch("/auth/update", {
+          method: "PUT",
+          headers: { "Content-type": "application/json" },
+          body: JSON.stringify(data),
         });
-    </script>
-  </body>
+
+        const result = await response.json();
+        alert(result.message);
+      });
+  </script>
+</body>
+
 </html>
