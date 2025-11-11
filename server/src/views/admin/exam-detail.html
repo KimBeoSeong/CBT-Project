@@ -35,7 +35,7 @@
               <tr>
                 <td>{{ exam.exam_id }}</td>
                 <td>{{ exam.subject_type }}</td>
-                <td onclick="goExamInfo()">{{ exam.exam_name }}</td>
+                <td>{{ exam.exam_name }}</td>
                 <td>{{ exam.exam_code }}</td>
                 <td>
                   {{ exam.apply_start_date |formatTime }} ~ {{
@@ -60,8 +60,7 @@
             <thead>
               <tr>
                 <th>시험신청 아이디</th>
-                <th>수험생 아이디</th>
-                <th>신청한 시험 아이디</th>
+                <th>이름</th>
                 <th>수험번호</th>
                 <th>신청승인 여부</th>
                 <th>응시여부</th>
@@ -79,9 +78,9 @@
               {% for examinee in examinees %}
               <tr>
                 <td>{{ examinee.application_id }}</td>
-                <td>{{ examinee.user_id }}</td>
-                <td>{{ examinee.exam_id }}</td>
-                <td>{{ examinee.candidate_id }}</td>
+                <td>{{ examinee.username }}</td>
+                <td onclick="goExamineeInfo('{{ examinee.user_id }}')">
+                {{ examinee.candidate_id }}</td>
                 <td>{{ examinee.verified }}</td>
                 <td>{{ examinee.test_status | statusLabel }}</td>
                 <td>{{ examinee.applied_at  | formatTime}}</td>
@@ -100,6 +99,11 @@
       function goExamInfo() {
         const id = "{{ exam.exam_id }}";
         location.href = "/exams/detail/" + id;
+      }
+
+       // 수험생 상세 페이지 이동
+      function goExamineeInfo(candidate_id) {
+        location.href = `/admin/examinee/detail/${candidate_id}`;
       }
     </script>
     <script>

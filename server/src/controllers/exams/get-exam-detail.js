@@ -29,9 +29,11 @@ export const getExamDetail = async (req, res) => {
     const examtime = (exam.exam_end_time - exam.exam_start_time) / 1000 / 60
 
     const [examinees] = await pool.query(
-      `SELECT*FROM examinee_applies as ea
+      `SELECT * FROM examinee_applies as ea
         LEFT JOIN exam_status as es
         ON ea.application_id = es.application_id
+        LEFT JOIN examinee_user as eu
+        ON ea.user_id = eu.user_id
         WHERE exam_id = ? 
         limit ? offset ?`,
       [examId, limit, offset]

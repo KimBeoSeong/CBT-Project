@@ -54,6 +54,7 @@ body {
   flex-direction: column;
   gap: 6px;
   margin-top: 16px;
+  flex: 1;
 }
 
 /* ==============================
@@ -61,6 +62,10 @@ body {
 ============================== */
 .aside-bar .nav-list li {
   width: 100%;
+}
+
+.aside-bar .nav-list li:last-child {
+  margin-top: auto;
 }
 
 .aside-bar .nav-list li button {

@@ -199,3 +199,18 @@ tbody tr td[data-label="시험명"]:hover {
 .table-container::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
 }
+/* 클릭 가능한 수험번호 스타일 */
+#examinee-info td[onclick] {
+  cursor: pointer;
+  color: #5a67d8; /* #667eea보다 살짝 진한 보라블루 */
+  font-weight: 600;
+  text-decoration: underline;
+  transition: all 0.25s ease;
+}
+
+#examinee-info td[onclick]:hover {
+  color: #764ba2; /* hover 시 메인 포인트 컬러 */
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(102, 126, 234, 0.25);
+  border-radius: 6px;
+}
