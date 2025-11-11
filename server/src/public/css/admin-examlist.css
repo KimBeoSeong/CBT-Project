@@ -60,10 +60,7 @@ tbody tr td {
       transition: all 0.2s ease-in-out;
       
       text-align: center;
-      align-items: center;
-      margin-left: 800px;
-      margin-bottom: 30px;
-      margin-top: 20px;
+     
     }
 
     #register-btn:hover {
@@ -187,4 +184,29 @@ tbody tr td[data-label="시험명"]:hover {
 
 .table-container::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+.filter-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.filter-form {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-form button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-form button:hover {
+  background-color: #1d4ed8;
 }

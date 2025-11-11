@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>시험목록</title>
-    <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
     <link rel="stylesheet" href="/public/css/admin-examlist.css" />
     <link rel="stylesheet" href="/public/css/pagination.css" />
   </head>
@@ -13,7 +12,9 @@
       {% include "admin/admin-aside.html" %}
       <main>
         <h1>시험목록</h1>
-        <button id="register-btn">시험등록 하기</button>
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+          <button id="register-btn">시험등록 하기</button>
+        </div>
 
         <div class="filter-bar">
           <form method="get" action="/admin/examlist" class="filter-form">

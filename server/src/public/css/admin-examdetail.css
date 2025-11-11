@@ -37,10 +37,10 @@ thead tr th {
       transition: all 0.2s ease-in-out;
       
       text-align: center;
-      align-items: center;
-      margin-left: 800px;
-      margin-bottom: 30px;
-      margin-top: 70px;
+     float: right;
+     margin-bottom: 30px;
+     margin-top: 70px;
+     cursor: pointer;
     }
 
     #deleteBtn:hover {
