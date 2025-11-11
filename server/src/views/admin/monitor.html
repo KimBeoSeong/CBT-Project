@@ -6,13 +6,28 @@
     <title>Document</title>
     <link rel="stylesheet" href="/public/css/admin-dashboard.css" />
     <link rel="stylesheet" href="/public/css/test-list.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css"
+      integrity="sha512-10/jx2EXwxxWqCLX/hHth/vu2KY3jCF70dCQB8TSgNjbCVAC/8vai53GfMDrO2Emgwccf2pJqxct9ehpzG+MTw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
   </head>
   <body>
     <section class="content-container">
       {% include "admin/admin-aside.html" %}
       <main>
         <div class="container">
-          <h1>모니터링</h1>
+          <div class="head-content">
+            <h1>모니터링</h1>
+            <div class="search-binder">
+              <input id="search-content" placeholder="시험 이름 및 시험 코드 검색" />
+              <button id="search-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
+          </div>
           <div id="test-section">
             <!-- 각 시험 세션 목록 -->
           </div>
@@ -22,5 +37,6 @@
     <!-- date-fns CDN -->
     <script src="https://cdn.jsdelivr.net/npm/date-fns@3.6.0/dist/date-fns.min.js"></script>
     <script type="module" src="/public/js/patches/render-test.js"></script>
+    <script type="module" src="/public/js/scripts/find-by-search.js"></script>
   </body>
 </html>

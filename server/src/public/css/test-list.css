@@ -39,6 +39,38 @@ main {
   max-width: 100%;
 }
 
+.head-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.head-content .search-binder {
+  display: flex;
+  gap: 12px;
+  height: 36px;
+}
+
+.search-binder input {
+  width: 240px;
+  outline: 0;
+  border: 2px solid var(--color-primary);
+  border-radius: 50px;
+  padding: 0 10px;
+  line-height: 55px;
+}
+
+.search-binder button {
+  width: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--color-primary);
+  background: #edf0fa;
+  color: var(--color-primary);
+  border-radius: 50%;
+}
+
 .content-container .container {
   max-width: 1080px;
   width: 100%;
@@ -49,7 +81,6 @@ main h1 {
   font-size: 1.8rem;
   font-weight: 700;
   color: var(--color-primary);
-  margin-bottom: 28px;
 }
 
 /* 시험 목록 헤더 */

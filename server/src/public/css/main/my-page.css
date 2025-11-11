@@ -1,9 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap');
 
 :root {
-  --color-primary: #7b8ef8;
-  --color-primary-light: #e0e7ff; /* 파스텔 블루 */
-  --color-primary-hover: #d4dcff;
+  --color-primary: #f5f7ff;
+  --color-primary-light: #5a6ebe; /* 파스텔 블루 */
+  --color-primary-hover: #5463aa;
   --color-text: #495b77;
   --color-muted: #6b7280;
   --color-border: #e5e7eb;

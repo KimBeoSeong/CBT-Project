@@ -9,6 +9,19 @@ table {
   border: none;
 }
 
+.head-field {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.head-field button {
+  height: fit-content;
+  align-self: flex-end;
+  cursor: pointer;
+}
+
 /* 헤더 스타일 */
 thead {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);

@@ -18,8 +18,6 @@ export const getExamDetail = async (req, res) => {
 
     //DB조회
     const [rows] = await pool.query("SELECT*FROM exam_session WHERE exam_id = ?", [examId])
-    console.log(rows)
-    console.log(rows[0].exam_code)
 
     if (rows.length === 0) {
       return res.status(404).json({ error: "해당 시험은 존재하지 않습니다" })
@@ -51,20 +49,20 @@ export const getExamDetail = async (req, res) => {
       "SELECT COUNT(*) AS not_tested_person FROM examinee_applies WHERE exam_id =? and test_status = 'not_tested'"
       ,[examId]
     );
-    console.log(rows1);
-    console.log(rows1[0]);
     const notTested = rows1[0].not_tested_person;
 
     const [rows2] = await pool.query(
       "SELECT COUNT(*) AS finished_person FROM examinee_applies WHERE exam_id =? and test_status = 'finished'"
       ,[examId]
     );
+
     const Finished = rows2[0].finished_person;
 
     const [rows3] = await pool.query(
       "SELECT COUNT(*) AS banned_person FROM examinee_applies WHERE exam_id =? and test_status = 'banned'"
       ,[examId]
     );
+    
     const Banned = rows3[0].banned_person;
     
     res.render("admin/exam-detail", {
