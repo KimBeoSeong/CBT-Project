@@ -31,19 +31,22 @@ export const insertExamApply = async (req, res) => {
         message: "이미 해당 시험에 신청되어 있습니다.",
       });
     }
-
-    // ✅ 트랜잭션 시작
-    await conn.beginTransaction();
-
+    
     // 현재 시험에 신청된 수험생 수 조회
     const [rows] = await conn.query(/* sql */
       `SELECT COUNT(*) AS count FROM examinee_applies WHERE exam_id = ?`,
       [examId]
     );
-
+    
     const count = rows[0].count + 1;
     const candidateId = `${examCode}-${String(count).padStart(4, "0")}`;
-
+    
+    if(count > 20){
+      return res.json({error: "limit"})
+    }
+    
+    // ✅ 트랜잭션 시작
+    await conn.beginTransaction();
     // examinee_applies insert
     const [info] = await conn.query(/* sql */
       `INSERT INTO examinee_applies (exam_id, user_id, candidate_id) 
