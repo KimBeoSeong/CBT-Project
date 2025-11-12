@@ -90,6 +90,13 @@ env.addFilter("formatDate", (value) => {
   return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`
 });
 
+env.addFilter("formatDateTime", (value) => {
+  if (!value) return "-";
+  const date = new Date(value);
+  const pad = (n) => n.toString().padStart(2, "0");
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+});
+
 env.addFilter('getTime', (value) => {
   if (!value) return "-";
   const date = new Date(value);
