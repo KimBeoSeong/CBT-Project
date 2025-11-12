@@ -45,8 +45,8 @@ export const testList = (data) => {
               <div>${list.exam_code}</div>
               <div>${formatDate(
                 list.exam_start_time,
-                "yyyy-MM-dd hh:mm"
-              )} - ${formatDate(list.exam_end_time, "hh:mm")}</div>
+                "yyyy-MM-dd HH:mm"
+              )} - ${formatDate(list.exam_end_time, "HH:mm")}</div>
               ${entranceButton(
                 list.exam_start_time, 
                 list.exam_end_time,
