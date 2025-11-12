@@ -83,8 +83,8 @@
                 {{ examinee.candidate_id }}</td>
                 <td>{{ examinee.verified }}</td>
                 <td>{{ examinee.test_status | statusLabel }}</td>
-                <td>{{ examinee.applied_at  | formatTime}}</td>
-                <td>{{ examinee.score }}</td>
+                <td>{{ examinee.applied_at  | formatTime }}</td>
+                <td>{{ examinee.score | default('-') }}</td>
                 <td>{{ examinee.passed | passedLabel }}</td>
               </tr>
               {% endfor %}

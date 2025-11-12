@@ -23,6 +23,7 @@ export const renderExaminee = (item, category) => {
     <td>${item.username}</td>
     <td>${item.ip_address ?? "-"}</td>
     <td>${translateStatus(item.test_status)}</td>
+    <td>${item.page_at ?? '-'}</td>
     <td>
       ${category !== "banned"
         ? (/* html */`

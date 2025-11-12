@@ -13,6 +13,7 @@ import { examAuthentication } from "../../controllers/auth/exams-authentication.
 import { deleteExamDetail } from "../../controllers/exams/delete-exam-detail.js";
 import { loadExamList } from "../../controllers/exams/exam-list-controller.js";
 import { storeIpContext } from "../../middlewares/store-ip-context.js";
+import { adminSessionMiddleware } from "../../middlewares/admin-session-middleware.js";
 
 
 /**
@@ -20,7 +21,7 @@ import { storeIpContext } from "../../middlewares/store-ip-context.js";
  */
 const router = Router();
 
-router.get('/examList', loadExamList);
+router.get('/examList', adminSessionMiddleware, loadExamList);
 
 // 시험로그인
 router.get('/login', (req,res) => {
@@ -34,7 +35,7 @@ router.get('/nextStep', (req, res) => {
 });
 
 // 시험상세페이지
-router.get('/detail/:id', getExamDetail);
+router.get('/detail/:id', adminSessionMiddleware, getExamDetail);
 // router.get('/examinfo/:id', getExamDetail);
 
 // router.get('/examinfo/:id', getExamDetail);
@@ -47,7 +48,7 @@ router.delete('/:id', deleteExamDetail);
 router.post('/applyComplete', insertExamApply);
 
 //관리자 시험 등록
-router.get('/register',(req,res)=>{
+router.get('/register', adminSessionMiddleware, (req,res)=>{
     res.render('admin/exam-config');
 })
 
