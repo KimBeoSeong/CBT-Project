@@ -34,13 +34,15 @@ export const getExamineeSession = async (examId) => {
       ON ea.user_id = eu.user_id
     LEFT JOIN exam_status AS es 
       ON ea.application_id = es.application_id
-    LEFT JOIN examinee_log AS el
+    LEFT JOIN (
+      SELECT 
+        application_id,
+        page_at,
+        ROW_NUMBER() OVER (PARTITION BY application_id ORDER BY created_at DESC) AS rn
+      FROM examinee_log
+    ) AS el
       ON el.application_id = ea.application_id
-      AND el.page_at = (
-        SELECT MAX(el2.page_at)
-        FROM examinee_log AS el2
-        WHERE el2.application_id = ea.application_id
-      )
+      AND el.rn = 1
     WHERE ea.exam_id = ?
     ORDER BY eu.user_id DESC;
   `,

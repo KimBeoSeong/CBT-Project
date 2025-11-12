@@ -2,7 +2,7 @@
 document.querySelector("#result-button").addEventListener("click", (e) => {
   e.preventDefault();
 
-  
+  if (!confirm('시험을 제출하시겠습니까?')) return;
 
   const answers = localStorage.getItem("answers");
   const application_id = document.querySelector(
@@ -29,7 +29,7 @@ document.querySelector("#result-button").addEventListener("click", (e) => {
   form.appendChild(answersInput);
   document.body.appendChild(form);
 
-  form.submit();
+  localStorage.removeItem('answers');
 
-  
+  form.submit();
 });
