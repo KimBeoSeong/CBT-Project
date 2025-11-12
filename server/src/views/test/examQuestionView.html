@@ -190,7 +190,11 @@
             answer.value = answer.value.replace(/\s+/g, "");
         });
 
-        
+        document.getElementById("submit-button").addEventListener("click", function () {
+            setTimeout(() => {
+                window.location.href = `/test/examQuestionsLoad/{{ examId }}/{{ qNumber + 1 }}`;
+            }, 100); // 0.1초 후 이동
+        });
     </script>
   </body>
 </html>
