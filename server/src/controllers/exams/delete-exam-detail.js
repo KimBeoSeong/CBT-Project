@@ -39,7 +39,10 @@ export const deleteExamDetail = async (req, res) => {
       await connection.rollback();
       return res
         .status(400)
-        .json({ error: "시험 시작 3일 이내에는 삭제가 불가능합니다." });
+        .json({
+          error:
+            "시험 시작 3일 이내 혹은 응시 종료된 시험은 삭제가 불가능합니다.",
+        });
     }
 
     // ✅ 2️⃣ 해당 시험에 신청한 수험생 목록 조회 (이메일용)
@@ -82,9 +85,11 @@ export const deleteExamDetail = async (req, res) => {
       const mailOptions = {
         to: applicant.email,
         subject: `[CBT 시스템] '${exam.exam_name}' 시험 취소 안내`,
-        html: /* html */`
+        html: /* html */ `
           <p>안녕하세요, ${applicant.username}님.</p>
-          <p>귀하가 신청하신 <strong>'${exam.exam_name}'</strong> 시험이 주최 측 사정으로 인해 취소되었습니다.</p>
+          <p>귀하가 신청하신 <strong>'${
+            exam.exam_name
+          }'</strong> 시험이 주최 측 사정으로 인해 취소되었습니다.</p>
           <p>시험 일정: ${format(examDate, "yyyy-MM-dd HH:mm")}</p>
           <p>이로 인해 불편을 드려 죄송하며, 추후 재응시 기회가 마련될 예정입니다.</p>
           <hr/>
@@ -95,7 +100,10 @@ export const deleteExamDetail = async (req, res) => {
       try {
         await mailer.sendMail(mailOptions);
       } catch (mailErr) {
-        console.warn(`⚠️ 메일 전송 실패 (${applicant.email}):`, mailErr.message);
+        console.warn(
+          `⚠️ 메일 전송 실패 (${applicant.email}):`,
+          mailErr.message
+        );
       }
     }
 
