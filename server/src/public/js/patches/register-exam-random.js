@@ -6,30 +6,31 @@ document.addEventListener("DOMContentLoaded",()=>{
     randomBtn.addEventListener("click",(e)=>{
         e.preventDefault()
 
-        const firstCard = document.querySelector("#questionBank .question-card");
-        // 첫 번째 문제의 id
-        const bankId = firstCard.dataset.bankId;
+        // 모든 question-card 요소
+        const cards = document.querySelectorAll("#questionBank .question-card");
 
-        console.log('bankId:', bankId); // 👉 "31"
+        // 모든 bankId 가져오기 (dataset.bankId는 문자열이므로 Number로 변환)
+        let bankIds = Array.from(cards).map(card => Number(card.dataset.bankId));
 
+        console.log("전체 bankIds:", bankIds);
 
-        // 문제 개수
-        const quescount = document.querySelector("#questionBank").childElementCount
-        console.log("문제개수:", quescount)
-        const numbers = Array.from({length:quescount}, (_,i) => i+1)
-        console.log(numbers.length)
-
-        //랜덤하게 섞기
-        for (let i = numbers.length - 1 ; i > 0 ; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+        // 20개 랜덤 추출 (Fisher-Yates Shuffle)
+        for (let i = bankIds.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [bankIds[i], bankIds[j]] = [bankIds[j], bankIds[i]];
         }
 
-        //칸에 랜덤 번호 넣기
-        inputs.forEach((input,index)=>{
-        input.value = numbers[index] + Number(bankId) - 1
-        })    
-        console.log("랜덤문제 번호:",numbers)
+        // ✅ 앞에서 20개만 사용
+        const selected = bankIds.slice(0, 20);
+
+        console.log("랜덤 20개 bankIds:", selected);
+
+        // inputs 칸에 넣기
+        inputs.forEach((input, index) => {
+            if (selected[index] !== undefined) {
+                input.value = selected[index];
+            }
+        });
         
 
     })
