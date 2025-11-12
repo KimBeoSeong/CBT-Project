@@ -1,3 +1,4 @@
+import { setTestSession } from "../../libs/express-session.js";
 import { pool } from "../../libs/mysql.js";
 
 /**
@@ -50,6 +51,8 @@ export const examAuthentication = async (req, res) => {
     }
 
     req.session.candidateId = candidate_id;
+
+    setTestSession(req);
 
     return res.render("test/examineeLogin.html", {
       candidate: rows[0],

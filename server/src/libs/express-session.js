@@ -51,6 +51,11 @@ export const setUserSession = (req) => {
 };
 
 /** @param {import('express').Request} req */
+export const setTestSession = (req) => {
+  req.session.cookie.maxAge = 1000 * 60 * 60 * 2; // 2시간
+};
+
+/** @param {import('express').Request} req */
 export const destroySession = async (req) => {
   await new Promise((resolve, reject) => {
     req.session.destroy((err) => {

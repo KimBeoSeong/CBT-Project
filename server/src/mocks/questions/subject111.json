@@ -1,9 +1,9 @@
 {
-  "qBank_id": "11",
+  "qBank_id": 11,
   "title": "소프트웨어 설계에서 자주 발생하는 문제에 대한 일반적이 고 반복적인 해결 방법을 무엇이라고 하는가?",
   "subject": "subject1",
   "qType": "subjective",
-  "answer": "디자인 패턴",
+  "answer": "디자인패턴",
   "description": "소프트웨어 설계에서 자주 발생하는 문제에 대한 일반적이\r\n고 반복적인 해결 방법을 무엇이라고 하는가?(공백없이 작성)",
   "qScore": "5",
   "qname": "subject111",
