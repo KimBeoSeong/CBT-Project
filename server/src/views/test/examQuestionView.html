@@ -37,7 +37,7 @@
         <form id="submit-form">
           <input type="hidden" id="qNumber" name="qNumber" value="{{qNumber}}"/>
           <input type="hidden" id="application-id" name="application_id" value="{{application_id}}"/>
-          <input type="hidden" id="exam-id" value="{{examId}}"/>
+          <input type="hidden" id="exam-id" name="examId" value="{{examId}}"/>
           <input type="hidden" name="qBank_id" value="{{pd.qBank_id}}" />
           <input type="hidden" name="qType" value="{{pd.qType}}" />
 
@@ -190,11 +190,7 @@
             answer.value = answer.value.replace(/\s+/g, "");
         });
 
-        document.getElementById("submit-button").addEventListener("click", function () {
-            setTimeout(() => {
-                window.location.href = `/test/examQuestionsLoad/{{ examId }}/{{ qNumber + 1 }}`;
-            }, 100); // 0.1초 후 이동
-        });
+        
     </script>
   </body>
 </html>
