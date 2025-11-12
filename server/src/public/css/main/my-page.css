@@ -137,6 +137,22 @@ section h2 {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
 }
 
+.delete-button {
+  padding: 8px 12px;
+  background: #e66969;
+  outline: 0;
+  border: 0;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.delete-button:hover {
+  transform: translateY(-1px);
+  background: #e65858;
+}
+
 .blue-button:hover {
   background-color: var(--color-primary-hover);
 }
