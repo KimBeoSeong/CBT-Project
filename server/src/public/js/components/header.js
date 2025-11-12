@@ -6,8 +6,6 @@ const header = document.querySelector("#top-bar");
     credentials: "include",
   }).then((res) => res.json());
 
-  console.log(response);
-
   const { isLoggedIn, user } = response;
 
   if (isLoggedIn) {

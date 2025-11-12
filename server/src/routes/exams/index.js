@@ -39,7 +39,7 @@ router.get('/detail/:id', getExamDetail);
 
 // router.get('/examinfo/:id', getExamDetail);
 //시험삭제
-router.delete('/:id',deleteExamDetail);
+router.delete('/:id', deleteExamDetail);
 
 
 //router.get('/examApply', getExamDetail);

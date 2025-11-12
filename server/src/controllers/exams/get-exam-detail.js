@@ -13,38 +13,69 @@ export const getExamDetail = async (req, res) => {
   try {
     const examId = Number(req.params.id) || 1
     const page = Number(req.query?.page) || 1;
-    const limit = Number(req.query?.limit) || 10;
+    const limit = Number(req.query?.limit) || 5;
     const offset = (page - 1) * limit;
-   
+
     //DB조회
     const [rows] = await pool.query("SELECT*FROM exam_session WHERE exam_id = ?", [examId])
-    
 
-    if (rows.length === 0 ) {
+    if (rows.length === 0) {
       return res.status(404).json({ error: "해당 시험은 존재하지 않습니다" })
     }
 
     const exam = rows[0]
+    const examtime = (exam.exam_end_time - exam.exam_start_time) / 1000 / 60
 
     const [examinees] = await pool.query(
-      "SELECT*FROM examinee_applies WHERE exam_id = ? limit ? offset ?",
-      [examId,limit,offset]
+      `SELECT * FROM examinee_applies as ea
+        LEFT JOIN exam_status as es
+        ON ea.application_id = es.application_id
+        LEFT JOIN examinee_user as eu
+        ON ea.user_id = eu.user_id
+        WHERE exam_id = ? 
+        limit ? offset ?`,
+      [examId, limit, offset]
     )
 
     const [countRows] = await pool.query(
       "SELECT COUNT(*) AS count FROM examinee_applies WHERE exam_id =?",
       [examId]
     )
-
     const total = countRows[0].count
     const totalPages = Math.ceil(total / limit)
+
+
+    const [rows1] = await pool.query(
+      "SELECT COUNT(*) AS not_tested_person FROM examinee_applies WHERE exam_id =? and test_status = 'not_tested'"
+      ,[examId]
+    );
+    const notTested = rows1[0].not_tested_person;
+
+    const [rows2] = await pool.query(
+      "SELECT COUNT(*) AS finished_person FROM examinee_applies WHERE exam_id =? and test_status = 'finished'"
+      ,[examId]
+    );
+
+    const Finished = rows2[0].finished_person;
+
+    const [rows3] = await pool.query(
+      "SELECT COUNT(*) AS banned_person FROM examinee_applies WHERE exam_id =? and test_status = 'banned'"
+      ,[examId]
+    );
     
-    res.render("admin/exam-detail",{
+    const Banned = rows3[0].banned_person;
+    
+    res.render("admin/exam-detail", {
+      total,
       exam,
+      examtime,
       examinees,
       page,
       limit,
-      totalPages
+      totalPages,
+      notTested,
+      Finished,
+      Banned
     })
   }
   catch (err) {
@@ -54,11 +85,11 @@ export const getExamDetail = async (req, res) => {
 }
 
 //날짜 포맷처리
-    // exam.exam_date = format(new Date(exam.exam_date),"yyyy-mm-dd HH:mm")
-    // exam.apply_start_date = format(new Date(exam.apply_start_date), "yyyy-MM-dd HH:mm")
-    // exam.apply_end_date = format(new Date(exam.apply_end_date), "yyyy-MM-dd HH:mm")
+// exam.exam_date = format(new Date(exam.exam_date),"yyyy-mm-dd HH:mm")
+// exam.apply_start_date = format(new Date(exam.apply_start_date), "yyyy-MM-dd HH:mm")
+// exam.apply_end_date = format(new Date(exam.apply_end_date), "yyyy-MM-dd HH:mm")
 
-    //ajx 요청에 json 응답
+//ajx 요청에 json 응답
 
 // 신청 시험
 /*   const examId = req.query.examNo

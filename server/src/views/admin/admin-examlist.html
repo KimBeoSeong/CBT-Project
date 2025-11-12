@@ -12,8 +12,10 @@
     <section class="content-container">
       {% include "admin/admin-aside.html" %}
       <main>
-        <h1>시험목록</h1>
-        <button id="register-btn">시험등록 하기</button>
+        <div class="head-field">
+          <h1>시험목록</h1>
+          <button id="register-btn">시험등록 하기</button>
+        </div>
 
         <div class="filter-bar">
           <form method="get" action="/admin/examlist" class="filter-form">

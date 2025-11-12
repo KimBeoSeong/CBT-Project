@@ -4,74 +4,91 @@
     <meta charset="UTF-8" />
     <title>마이페이지</title>
     <link rel="stylesheet" href="/public/css/index.css" />
+    <link rel="stylesheet" href="/public/css/main/my-page.css" />
   </head>
-
   <body>
-    <header class="top-bar" id="top-bar"></header>
-    <h1>마이페이지</h1>
+    <div class="top-bar" id="top-bar"></div>
 
-    <section id="examinee-info">
-      <h2>수험생 기본정보</h2>
-      <table id="info-table" border="1">
-        <thead>
-          <tr>
-            <th>이름</th>
-            <td>{{ profile.username }}</td>
-          </tr>
-          <tr>
-            <th>블랙리스트 상태</th>
-            <td>{{ profile.status | bannedLabel }}</td>
-          </tr>
-        </thead>
-      </table>
-    </section>
+    <div class="content-wrapper">
+      <div class="container">
+        <section id="examinee-info">
+          <h2>수험생 기본정보</h2>
+          <p class="description">원하는 직업 정보를 수정할 수 있습니다.</p>
+          <table id="info-table" class="info-table">
+            <tbody>
+              <tr>
+                <th>이메일</th>
+                <td>{{ profile.email }}</td>
+                <th>이름</th>
+                <td>{{ profile.username }}</td>
+              </tr>
+              <tr>
+                <th>블랙리스트 상태</th>
+                <td colspan="3">{{ profile.status | bannedLabel }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
 
-    <button type="button" id="goToPage">수정</button>
+        <button class="blue-button" type="button" id="goToPage">수정</button>
 
+        <section id="applied-exams">
+          <h2>신청 완료된 수험 목록</h2>
+          <table id="exam-table" border="1">
+            <thead>
+              <tr>
+                <th>시험 종류</th>
+                <th>시험명</th>
+                <th>응시일</th>
+                <th>수험번호</th>
+                <th>상태</th>
+                <th>신청 날짜</th>
+                <th>신청 취소</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if appliedExams | length > 0 %}
+                {% for applied in appliedExams %}
+                  {% include "templates/apply-list.html" %}
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="7">신청 정보가 없습니다.</td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </section>
 
-    <section id="applied-exams">
-      <h2>신청 완료된 수험 목록</h2>
-      <table id="exam-table" border="1">
-        <thead>
-          <tr>
-            <th>시험 종류</th>
-            <th>시험명</th>
-            <th>응시일</th>
-            <th>수험번호</th>
-            <th>상태</th>
-            <th>신청 날짜</th>
-            <th>신청 취소</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for applied in appliedExams %}
-            {% include "templates/apply-list.html" %}
-          {% endfor %}
-        </tbody>
-      </table>
-    </section>
-
-    <section id="tested-exams">
-      <h2>응시 완료된 수험 목록</h2>
-      <table id="exam-table" border="1">
-        <thead>
-          <tr>
-            <th>시험 종류</th>
-            <th>시험명</th>
-            <th>응시일</th>
-            <th>수험번호</th>
-            <th>상태</th>
-            <th>점수</th>
-            <th>합격 여부</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for tested in testedExams %}
-            {% include "templates/test-list.html" %}
-          {% endfor %}
-        </tbody>
-      </table>
-    </section>
+        <section id="tested-exams">
+          <h2>응시 완료된 수험 목록</h2>
+          <table id="exam-table" border="1">
+            <thead>
+              <tr>
+                <th>시험 종류</th>
+                <th>시험명</th>
+                <th>응시일</th>
+                <th>수험번호</th>
+                <th>상태</th>
+                <th>점수</th>
+                <th>합격 여부</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if testedExams | length > 0 %}
+                {% for tested in testedExams %}
+                  {% include "templates/test-list.html" %}
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="7">응시 정보가 없습니다.</td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
 
     <script src="/public/js/components/header.js"></script>
     <script>

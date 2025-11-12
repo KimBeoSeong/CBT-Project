@@ -37,18 +37,16 @@ export const insertExamApply = async (req, res) => {
       `SELECT COUNT(*) AS count FROM examinee_applies WHERE exam_id = ?`,
       [examId]
     );
-    
-    const count = rows[0].count + 1;
-    if(count > 1){
-      console.log("신청인원 초과");
-      return res.json( {error: "limit"} );
-    }
-    
+
     const candidateId = `${examCode}-${String(count).padStart(4, "0")}`;
+    const count = rows[0].count + 1;
+    
+    if(count > 20){
+      return res.json({error: "limit"})
+    }
     
     // ✅ 트랜잭션 시작
     await conn.beginTransaction();
-
     // examinee_applies insert
     const [info] = await conn.query(/* sql */
       `INSERT INTO examinee_applies (exam_id, user_id, candidate_id) 

@@ -9,14 +9,14 @@
     <form
       method="post"
       action="/pages/delete-apply"
-      onsubmit="return confirm('해당 항목을 삭제하시겠습니까?');"
+      onsubmit="return confirm('해당 항목 신청을 취소하시겠습니까?');"
     >
       <input
         type="hidden"
         name="application_id"
         value="{{ applied.application_id }}"
       />
-      <button type="submit">삭제</button>
+      <button class="delete-button" type="submit">취소</button>
     </form>
   </td>
 </tr>

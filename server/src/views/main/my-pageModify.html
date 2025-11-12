@@ -4,20 +4,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>마이페이지 상세</title>
-    <link rel="stylesheet" href="/public/css/index.css">
+    <link rel="stylesheet" href="/public/css/index.css" />
+    <link rel="stylesheet" href="/public/css/main/my-page-modify.css" />
   </head>
 
   <body>
     <header class="top-bar" id="top-bar"></header>
     <script src="/public/js/components/header.js"></script>
-    <h1>마이페이지 상세</h1>
-    <form id="personalInformation" name="personalInformation">
-      아이디 : <input type="text" id="id" name="id" /><br />
-      기존 비밀번호 :
-      <input type="text" id="old_password" name="old_password" />
-      비밀번호 : <input type="text" id="password" name="password" />
-      <button type="submit" id="modifyComplete">수정완료</button>
-    </form>
+    
+    <section class="wrapper">
+      <div class="container">
+        <h2 align="center">상세 정보 수정</h2>
+        <form id="personalInformation" name="personalInformation">
+          <label class="form-label">아이디</label>
+          <input type="text" id="id" name="id" placeholder="ID" /><br />
+          <label class="form-label">기존 비밀번호</label>
+          <input
+            type="password"
+            id="old_password"
+            name="old_password"
+            placeholder="****"
+          /><br />
+          <label class="form-label">비밀번호</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="****"
+          />
+          <button type="submit" id="modifyComplete">수정완료</button>
+        </form>
+      </div>
+    </section>
 
     <script>
       document
@@ -32,7 +50,7 @@
             .value.trim();
 
           if (!id || !password || !old_password) {
-            alert("빈칸 좀 채우자 쫌!!!");
+            alert("공란이 있습니다.");
             return;
           }
 
@@ -40,7 +58,7 @@
           const formData = new FormData(form);
           const data = Object.fromEntries(formData);
 
-          console.log("폼 데이터 확인:", data);
+          // console.log("폼 데이터 확인:", data);
 
           const response = await fetch("/auth/update", {
             method: "PUT",

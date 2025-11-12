@@ -11,7 +11,7 @@ export const getMemberProfile = async (userId) => {
   try {
     /** @type {ExamineeUser} */
     const [rows] = await pool.query(/* sql */`
-      SELECT username, status 
+      SELECT username, status, email
       FROM examinee_user where user_id = ?
     `, [userId]);
 
