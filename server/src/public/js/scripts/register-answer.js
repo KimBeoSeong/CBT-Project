@@ -6,6 +6,7 @@ document.querySelector("#submit-form").addEventListener("submit", (e) => {
 
   const formData = Object.fromEntries(new FormData(e.target));
   const qNumber = formData.qNumber - 1;
+  const examId = formData.examId
   let answer
   const qBank_id = formData.qBank_id;
   //배열형일떄 답 합치기
@@ -47,4 +48,6 @@ document.querySelector("#submit-form").addEventListener("submit", (e) => {
 
   console.log("현재 저장 상태:", localStorage.getItem("answers"));
   
+  window.location.href = `/test/examQuestionsLoad/${examId}/${qNumber+2}`;
+           
 });
