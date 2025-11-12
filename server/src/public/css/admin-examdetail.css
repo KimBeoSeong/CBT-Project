@@ -27,45 +27,52 @@ thead tr th {
 
 /* 삭제 버튼*/
 #deleteBtn {
-      padding: 8px 14px;
-      font-size: 15px;
-      
-      text-decoration: none;
-      border: 1px solid #d0e3ff;
-      border-radius: 6px;
-      background-color: #ffffff;
-      transition: all 0.2s ease-in-out;
-      
-      text-align: center;
-     float: right;
-     margin-bottom: 30px;
-     margin-top: 70px;
-     cursor: pointer;
-    }
+  padding: 8px 14px;
+  font-size: 15px;
 
-    #deleteBtn:hover {
-      background-color: #e9f3ff;
-      color: #0056b3;
-      transform: translateY(-1px);
-      box-shadow: 0 1px 3px rgba(0, 123, 255, 0.2);
-    }
-    #nowpage{
-      background: #667eea;
-      border-color: #667eea;
-      color: #ffffff;
-      cursor: default;
-      
-        }
- 
+  text-decoration: none;
+  border: 1px solid #d0e3ff;
+  border-radius: 6px;
+  background-color: #ffffff;
+  transition: all 0.2s ease-in-out;
+
+  text-align: center;
+  float: right;
+  margin-bottom: 30px;
+  margin-top: 70px;
+  cursor: pointer;
+}
+
+#deleteBtn:hover {
+  background-color: #e9f3ff;
+  color: #0056b3;
+  transform: translateY(-1px);
+  box-shadow: 0 1px 3px rgba(0, 123, 255, 0.2);
+}
+#nowpage {
+  background: #667eea;
+  border-color: #667eea;
+  color: #ffffff;
+  cursor: default;
+}
 
 /*시험상세정보*/
-#examlist{
+#examlist {
   margin-bottom: -40px;
 }
 
 /*응시수험생 목록*/
-#nowexamineelist{
+#nowexamineelist {
   margin-top: 70px;
+}
+
+#personnel-info {
+  margin: 20px 0;
+}
+
+#personnel-info tbody th {
+  text-align: left;
+  padding: 16px 20px;
 }
 
 /* 바디 스타일 */
@@ -132,8 +139,6 @@ tbody tr td[data-label="시험명"]:hover {
   color: #ffffff;
   box-shadow: 0 2px 4px rgba(5, 150, 105, 0.3);
 }
-
-
 
 /* 반응형 디자인 */
 @media screen and (max-width: 768px) {

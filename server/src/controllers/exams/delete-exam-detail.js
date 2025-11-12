@@ -41,7 +41,7 @@ export const deleteExamDetail = async (req, res) => {
         .status(400)
         .json({
           error:
-            "시험 시작 3일 이내 혹은 응시 종료된 시험은 삭제가 불가능합니다.",
+            "시험 시작 3일 이내 혹은 응시 중/응시 종료된 시험은 삭제가 불가능합니다.",
         });
     }
 
