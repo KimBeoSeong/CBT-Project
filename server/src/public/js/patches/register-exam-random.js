@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
         console.log("전체 bankIds:", bankIds);
 
-        // 20개 랜덤 추출 (Fisher-Yates Shuffle)
+        //  랜덤 셔플(Fisher-Yates Shuffle)
         for (let i = bankIds.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [bankIds[i], bankIds[j]] = [bankIds[j], bankIds[i]];
