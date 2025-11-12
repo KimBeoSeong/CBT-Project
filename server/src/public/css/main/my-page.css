@@ -224,3 +224,31 @@ tbody tr:hover {
     padding: 10px;
   }
 }
+.delete-button {
+  background-color: #e11d48; /* 세련된 진홍색 (tailwind rose-600) */
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.delete-button:hover {
+  background-color: #be123c; /* hover 시 더 진한 붉은색 */
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.delete-button:active {
+  background-color: #9f1239; /* 클릭 시 */
+  transform: scale(0.98);
+}
+
+.delete-button:disabled {
+  background-color: #fca5a5; /* 비활성화 시 연한 빨강 */
+  cursor: not-allowed;
+  box-shadow: none;
+}
