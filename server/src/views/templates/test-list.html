@@ -4,6 +4,10 @@
   <td>{{ tested.exam_start_time | formatTime }}</td>
   <td>{{ tested.candidate_id }}</td>
   <td>{{ tested.test_status | testStatusLabel }}</td>
-  <td>{{ tested.score }}/100</td>
+  {% if tested.score != null %}
+    <td>{{ tested.score }}/100</td>
+  {% else %}
+    <td>-</td>
+  {% endif %}
   <td>{{ tested.passed | passedLabel }}</td>
 </tr>

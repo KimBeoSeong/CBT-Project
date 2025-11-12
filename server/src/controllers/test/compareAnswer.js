@@ -27,10 +27,12 @@ export async function compareAnswer(req, res) {
       .map((item) => Number(Object.keys(item)[0]));
 
     // ✅ 2️⃣ 문제 정답/배점 한 번에 조회
-    const [questionRows] = await connection.query(
-      `SELECT qBank_id, answer, qScore FROM question_bank WHERE qBank_id IN (?)`,
-      [questionIds]
-    );
+    const [questionRows] = questionIds.length
+      ? await connection.query(
+          `SELECT qBank_id, answer, qScore FROM question_bank WHERE qBank_id IN (?)`,
+          [questionIds]
+        )
+      : [[]];
 
     // 맵으로 변환
     const questionMap = Object.fromEntries(

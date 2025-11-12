@@ -1,57 +1,54 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <title>시험 결과</title>
-  <link rel="stylesheet" href="/public/css/result.css">
-</head>
-<body>
-  <div class="container">
-    <div class="topBar">
-      <div>수험번호: {{ candidate_id }}</div>
-      <div>점수 : {{score}}</div>
-      <div>합격여부 :{{passedMessage}}</div>
-    </div>
-    <div class="main">
-      <div class="title-box">
-        수고하셨습니다.<br/>
-        확인을 눌러 종료해주세요.
+  <head>
+    <meta charset="UTF-8" />
+    <title>시험 결과</title>
+    <link rel="stylesheet" href="/public/css/result.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="topBar">
+        <div>수험번호: {{ candidate_id }}</div>
+        <div>점수 : {{score}}</div>
+        <div>합격여부 :{{passedMessage}}</div>
       </div>
-      <div class="oxBar">
-        {% for start in range(0, 20, 10) %}
-        <div class="row">
-          {% for i in range(start, start + 10) %}
-            {% if i < 20 %}
-              <div class="item top">{{ i + 1 }}</div>
-            {% endif %}
+      <div class="main">
+        <div class="title-box">
+          수고하셨습니다.<br />
+          확인을 눌러 종료해주세요.
+        </div>
+        <div class="oxBar">
+          {% for start in range(0, 20, 10) %}
+          <div class="row">
+            {% for i in range(start, start + 10) %} {% if i < 20 %}
+            <div class="item top">{{ i + 1 }}</div>
+            {% endif %} {% endfor %}
+          </div>
+
+          <div class="row">
+            {% for i in range(start, start + 10) %} {% if i < 20 %}
+            <div class="item">{{ OX[i] }}</div>
+            {% endif %} {% endfor %}
+          </div>
+
           {% endfor %}
         </div>
-
-        <div class="row">
-          {% for i in range(start, start + 10) %}
-            {% if i < 20 %}
-              <div class="item">{{ OX[i] }}</div>
-            {% endif %}
-          {% endfor %}
+      </div>
+      <div class="check">
+        <div>
+          <a href="/pages/examinee/login" class="btn">확인</a>
         </div>
-
-        {% endfor %}
       </div>
     </div>
-    <div class="check">
-      <div>
-        <a href="/pages/examinee/login" class="btn">확인</a>
-      </div>
-      
-    </div>
-  </div>
 
-  
-  
-  
-  <!-- <div>맞춘 갯수: {{ correctAnswers }}</div> -->
-
-
-</body>
+    <!-- <div>맞춘 갯수: {{ correctAnswers }}</div> -->
+    <script>
+      window.addEventListener("popstate", function (event) {
+        // 뒤로가기 버튼이 클릭되었을 때 실행할 로직
+        // 사용자가 뒤로가기를 시도하려 할 때, 원하는 페이지로 다시 이동시키거나 팝업을 띄울 수 있습니다.
+        alert("뒤로가기를 할 수 없습니다!");
+        history.pushState(null, null, location.href); // 현재 페이지 상태를 다시 저장하여 뒤로가지 않게 함
+      });
+    </script>
+  </body>
 </html>
-
