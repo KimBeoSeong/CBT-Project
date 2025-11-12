@@ -1,3 +1,5 @@
+import { initQidScoring } from "./update-sum-score.js";
+
 //  랜덤하게 문제들을 입력 칸에 채우기
 document.addEventListener("DOMContentLoaded",()=>{
     const randomBtn = document.querySelector("#random-btn");
@@ -32,6 +34,7 @@ document.addEventListener("DOMContentLoaded",()=>{
             }
         });
         
+        initQidScoring();
 
     })
 })
