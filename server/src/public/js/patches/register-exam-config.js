@@ -1,6 +1,5 @@
 // src/public/js/patches/register-exam-config.js
 import { fetchExamRegister } from "./fetch-exam-register.js";
-import { subjectMap } from "../data/subject-map.js";
 
 const form = document.querySelector("#examRegisterForm");
 
@@ -20,7 +19,13 @@ form.addEventListener("submit", async (e) => {
   const endTime = new Date(startTime.getTime() + duration * 60 * 1000);
 
   // MySQL DATETIME 형식 변환
-  const formatDateTime = (date) => date.toISOString().slice(0, 19).replace("T", " ");
+  const formatDateTime = (date) => {
+  const offset = date.getTimezoneOffset() * 60000;
+  return new Date(date.getTime() - offset)
+    .toISOString()
+    .slice(0, 19)
+    .replace("T", " ");
+  };
 
   const examData = {
     examName: payload.examName,
