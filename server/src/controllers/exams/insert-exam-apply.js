@@ -38,13 +38,13 @@ export const insertExamApply = async (req, res) => {
       [examId]
     );
 
-    const candidateId = `${examCode}-${String(count).padStart(4, "0")}`;
     const count = rows[0].count + 1;
     
     if(count > 20){
       return res.json({error: "limit"})
     }
     
+    const candidateId = `${examCode}-${String(count).padStart(4, "0")}`;
     // ✅ 트랜잭션 시작
     await conn.beginTransaction();
     // examinee_applies insert
