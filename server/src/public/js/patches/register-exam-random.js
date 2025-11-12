@@ -33,7 +33,8 @@ document.addEventListener("DOMContentLoaded",()=>{
                 input.value = selected[index];
             }
         });
-        
+
+      //랜덤으로 등록시 점수 계산
         initQidScoring();
 
     })
