@@ -1,6 +1,5 @@
 // src/public/js/patches/register-exam-config.js
 import { fetchExamRegister } from "./fetch-exam-register.js";
-import { subjectMap } from "../data/subject-map.js";
 
 const form = document.querySelector("#examRegisterForm");
 

@@ -1,3 +1,6 @@
+import { initQidScoring } from "../patches/update-sum-score.js";
+
+
 //  랜덤하게 문제들을 입력 칸에 채우기
 document.addEventListener("DOMContentLoaded",()=>{
     const randomBtn = document.querySelector("#random-btn");
@@ -30,6 +33,13 @@ document.addEventListener("DOMContentLoaded",()=>{
         input.value = numbers[index] + Number(bankId) - 1
         })    
         console.log("랜덤문제 번호:",numbers)
+
+
+
+        
+      //랜덤으로 등록시 점수 계산
+        initQidScoring();
+
         
 
     })
